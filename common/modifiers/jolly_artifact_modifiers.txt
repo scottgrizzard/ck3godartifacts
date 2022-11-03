@@ -1,0 +1,47 @@
+artifact_jollyroger_modifier = {
+	icon = dread_positive
+	
+	men_at_arms_maintenance = -0.10
+	dread_baseline_add = 30
+	dread_gain_mult = 0.4
+	raid_speed = 1.00
+	naval_movement_speed_mult = 0.75
+	embarkation_cost_mult = -0.75
+	diplomatic_range_mult = 1.25
+	
+}
+
+artifact_horse_ring_modifier = {
+	
+	winter_movement_speed = 0.5
+	movement_speed = 1.25
+	
+	men_at_arms_cap = 2
+	
+	light_cavalry_max_size_add = 2
+	light_cavalry_pursuit_mult = 0.2
+	light_cavalry_maintenance_mult = -0.5
+	
+	heavy_cavalry_max_size_add = 2
+	heavy_cavalry_pursuit_mult = 0.2
+	heavy_cavalry_maintenance_mult = -0.2
+	
+}
+
+artifact_archimedes_modifier = {
+	icon = learning_positive
+	learning = major_skill_bonus
+	
+	monthly_lifestyle_xp_gain_mult = 0.4
+	
+	men_at_arms_cap = 2
+	siege_weapon_siege_value_mult = 1.0
+	siege_weapon_toughness_add = 8
+	siege_phase_time = -0.5
+	
+	heavy_infantry_siege_value_add = 0.5
+	pikemen_siege_value_add = 0.5
+	archers_siege_value_add = 0.5
+	skirmishers_siege_value_add = 0.5
+	
+}
