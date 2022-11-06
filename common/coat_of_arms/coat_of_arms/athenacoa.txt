@@ -1,4 +1,4 @@
-coa_athena={
+vanity_greekgods={
 	custom=yes
 	pattern="pattern__solid_designer.dds"
 	color1=black

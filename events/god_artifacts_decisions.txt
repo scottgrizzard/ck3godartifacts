@@ -1,0 +1,123 @@
+namespace = god_artifacts_decisions
+
+### The Jolly Roger
+#  Waving the Jolly Roger should give you an interface (with
+#  either the banner or the longboat graphic) with the following
+#  options:
+#   * Give Dynasty Modifier: gives fp1_legacy_of_piracy_modifier
+#     to your dynasty, enabling raiding as feudal, ocean raiding,
+#     and river traversing
+#   * Spawn pirate army!  With pirates, hurscarls, vagnarian
+#     vets, bondi, some light horseman raiders (like the celtic
+#     ones), and maybe something else
+#   * Give raiding traits: viking, berserker, shieldmaiden, 
+#     reaver, winter_soldier
+#   * Give raiding knights: spawn two knights with those
+#     raiding traits, with high prowness and a few pirate vices
+#   * Give fp1_mann_pirate_capital_modifier (stolen city) to 
+#     the capital.
+#	* Cancel Truces... we are pirates, after all!
+
+god_artifacts_decisions.0011 = {
+	type = character_event
+
+	title = god_artifacts_decisions.0011.t
+	desc = god_artifacts_decisions.0011.desc
+
+	theme = war
+
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	
+	override_background = { event_background = fp1_beached_longships }
+
+	immediate = {
+		play_music_cue = "mx_cue_war_declared"
+
+	}
+
+	# Give the Piracy Modifier... Time to Go a Viking!
+	option = {
+		name = god_artifacts_decisions.0011.a
+
+		scope:the_waver {
+			dynasty = {
+				add_dynasty_modifier = {
+					modifier = fp1_legacy_of_piracy_modifier
+					years = 10 #  give it a short time, 
+					#             so that dynasty members cannot go nuts
+					#             when you want it peaceful.
+				}
+			}
+		}
+
+	}
+
+	# Give me a pirate army!
+	option = {
+		name = god_artifacts_decisions.0011.b
+
+		scope:the_waver {
+			spawn_army = {
+				levies = 5000
+				men_at_arms = {
+					type = huscarl
+					stacks = 5
+				}
+				men_at_arms = {
+					type = jomsviking_pirates
+					stacks = 5
+				}
+				men_at_arms = {
+					type = varangian_veterans
+					stacks = 5
+				}
+				men_at_arms = {
+					type = bondi
+					stacks = 5
+				}
+				men_at_arms = {
+					type = monaspa
+					stacks = 5
+				}
+				location = scope:the_waver.capital_province
+				name = jolly_roger_troops
+
+				uses_supply = no
+				inheritable = yes
+
+			}
+		}
+	}
+
+	# Give raiding traits
+	option = {
+		name = god_artifacts_decisions.0011.c
+
+		scope:the_waver {
+
+			add_trait = reaver
+			add_trait = viking
+			add_trait = berserker	
+			add_trait = shieldmaiden
+			add_trait = winter_soldier
+
+		}
+		
+	}
+
+	# give raiding knights
+
+	# give stolen city modifier to capital
+	option = {
+		name = god_artifacts_decisions.0011.e
+
+	}
+
+	# cancel truces
+
+
+
+}
