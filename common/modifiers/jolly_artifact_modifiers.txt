@@ -14,12 +14,14 @@ artifact_jollyroger_modifier = {
 
 	coastal_advantage = 25
 	
-	unlock_maa = huscarl
-	unlock_maa = varangian_veterans
-	unlock_maa = jomsviking_pirates
+	#cannot unlock here, so we will make a scripted event
+	#unlock_maa = huscarl
+	#unlock_maa = varangian_veterans
+	#unlock_maa = jomsviking_pirates
 
-	custom = unlocks_naval_raiding
-	custom = unlocks_sailable_major_rivers
+	#These are done with an event
+	#custom = unlocks_naval_raiding
+	#custom = unlocks_sailable_major_rivers
 }
 
 artifact_horse_ring_modifier = {
