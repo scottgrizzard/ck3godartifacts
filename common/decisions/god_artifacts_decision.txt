@@ -1,0 +1,291 @@
+﻿## God Artifacts Decision (Rummage in the Attic)
+#  @author Scott Grizzard <scott@scottgrizzard.com>
+#
+# TODO: Make this an event that generates each artifact on its own
+# TODO: Allow this event to generate other artifacts
+# TODO: Allow this event to generate inspired courtiers
+# TODO: Allow this event to get artifact claims on others
+
+generate_god_artifacts_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+
+	major = yes
+	ai_check_interval = 0
+
+	desc = generate_god_artifacts_decision_desc
+	selection_tooltip = generate_god_artifacts_decision_tooltip
+
+	is_shown = {
+		this = root #only the player
+		NOT = { # Do not already have the artifacts.
+			any_character_artifact = {
+				has_artifact_modifier = artifact_jollyroger_modifier
+			}
+		}
+	}
+
+	is_valid = {
+		this = root #only the player
+		NOT = { # Do not already have the artifacts.
+			any_character_artifact = {
+				has_artifact_modifier = artifact_jollyroger_modifier
+			}
+		}
+	}
+
+	effect = {
+		# Weapon
+		create_artifact = {
+			name = "Harpe"
+			description = "Forged from the finest Wootz steel, this blade is named for the legendary sword of Kronos, Zeus, and Perseus."
+			
+			rarity = illustrious
+			
+			type = sword
+			
+			modifier = artifact_monthly_prestige_50_modifier
+			modifier = artifact_harpesword_modifier
+			
+			visuals = sword
+
+			history = {
+				location = root.capital_province
+				actor = root
+				recipient = root
+				type = created
+			}
+
+			decaying = no
+			
+			save_scope_as = newly_created_artifact
+		}
+		
+		# Armor
+		create_artifact = {
+			name = "Armor of Achilles"
+			description = "Forged from the finest Wootz steel, this armour is outwardly the same as the plate worn by Patroclus when slain by Hector, and by Achilles he slew Hector in return.  Under the bronze gild is solid steel plate and maille, whose equal will never be seen."
+			
+			rarity = illustrious
+			
+			type = armor_plate
+			
+			modifier = artifact_monthly_prestige_50_modifier
+			modifier = artifact_armourachilles_modifier
+			
+			visuals = armor
+
+			history = {
+				location = root.capital_province
+				actor = root
+				recipient = root
+				type = created
+			}
+
+			decaying = no
+
+			save_scope_as = newly_created_artifact
+		}	
+		
+		# Regellia
+		create_artifact = {
+			name = "Asclepius"
+			description = "  "
+			
+			rarity = illustrious
+			
+			type = regalia
+			
+			# big health, fertility, etc boosts
+			
+			visuals = regalia
+
+			modifier = artifact_monthly_prestige_50_modifier
+			modifier = artifact_asclepius_modifier
+
+			history = {
+				location = root.capital_province
+				actor = root
+				recipient = root
+				type = created
+			}
+			
+			decaying = no
+			
+			save_scope_as = newly_created_artifact
+		}	
+		
+		# Crown
+		# TODO add a big domain limit modifier and vassal limit modifier here, then get rid of the others
+		create_artifact = {
+			name = "Diadem of Juno"
+			description = "A simple crown of gold, elaborately engraved in Greek and Latin.  This band quietly projects the authority and unobtainable desirablitly of its wearer."
+			rarity = illustrious
+			visuals = crown
+			type = helmet
+
+			history = {
+				type = created_before_history
+				date = 100.1.1
+			}
+			
+			decaying = no
+			
+			save_scope_as = newly_created_artifact
+			
+			modifier = artifact_monthly_prestige_50_modifier
+			modifier = artifact_junocrown_modifier
+			
+		}	
+
+		
+		# Brooch
+		
+
+		# Some other trinket, like a book
+		create_artifact = {
+			name = "The Iliad and Odyssey"
+			description = "Early scroll of the Iliad and Odyssey by Homer."
+
+			rarity = illustrious
+			visuals = indian_book
+			type = miscellaneous
+
+			history = {
+				type = created_before_history
+				date = 100.1.1
+			}
+			
+			decaying = no
+			
+			save_scope_as = newly_created_artifact		
+
+			modifier = artifact_monthly_prestige_50_modifier
+			modifier = artifact_illiadodysey_modifier
+			
+		}
+
+		create_artifact = {
+			name = "Archimedes Codex"
+			description = "A diligent and insightful monk has copied the mathematical and engineering writings of Archimedes of Syracuse and collected them in a single codex.  Of course, real understandings of the genious of Archimedes will have to wait until an apple falls on the head of a Cambridge student."
+
+			rarity = illustrious
+			visuals = book
+			type = miscellaneous
+
+			history = {
+				type = created_before_history
+				date = 500.1.1
+			}
+			
+			decaying = no
+			
+			save_scope_as = newly_created_artifact		
+
+			modifier = artifact_monthly_prestige_50_modifier
+			
+			modifier = artifact_archimedes_modifier
+			
+		}
+		
+		create_artifact = {
+			name = "Ring of Balius and Xanthos"
+			description = "Forged from the horseshoes of immortal horses of Achilles, this bronze ring is engraved with the iconography of their father, Zepher.  (Never mind that horseshoes had not yet been invented."
+
+			rarity = illustrious
+			visuals = ring
+			type = miscellaneous
+
+			history = {
+				type = created_before_history
+				date = 100.1.1
+			}
+			
+			decaying = no
+			
+			save_scope_as = newly_created_artifact		
+
+			modifier = artifact_monthly_prestige_50_modifier
+			modifier = artifact_knight_limit_2_modifier		
+			modifier = artifact_horse_ring_modifier
+			
+		}	
+		
+		
+		# The Jolly Roger Banner
+		create_artifact = {	
+			name = "Jolly Roger"
+			description = "The infamous pirate flag, for all your raiding needs."
+			rarity = illustrious
+			type = wall_big
+
+			#visuals = banner
+			visuals = jolly_banner_07
+			visuals_source = title:k_pirates
+			#visuals_source = title:d_sunni
+			
+			modifier = artifact_court_grandeur_baseline_add_6_modifier
+			modifier = artifact_jollyroger_modifier
+			
+			save_scope_as = newly_created_artifact
+			decaying = no
+		}
+
+		# Hannibal's Skull
+		create_artifact = {
+			name = "Skull of Hannibal of Carthage"
+			description = "The skull of history's most famous general."
+			rarity = illustrious
+
+			visuals = human_skull
+			#type = pedestal
+			#Start as trinkit
+			type = miscellaneous
+
+			modifier = artifact_court_grandeur_baseline_add_6_modifier
+			modifier = artifact_hannibal_modifier
+
+			save_scope_as = newly_created_artifact
+			decaying = no
+
+			history = {
+				type = created_before_history
+				date = 100.1.1
+			}
+		}
+
+		# Cleopatra's Couch
+		create_artifact = {
+			name = "Chaise Lounge of Cleopatra"
+			description = "Behold, the couch of Cleopatra, where she seduced Julius Caesar and Marc Antony.  I don't know what those stains are... could be blood, or snake venom, or something else."
+
+			rarity = illustrious
+
+			visuals = diwan
+			type = cabinet
+
+			modifier = artifact_court_grandeur_baseline_add_6_modifier
+			modifier = artifact_cleopatra_modifier
+
+			save_scope_as = newly_created_artifact
+			decaying = no
+
+		}
+
+		# Shield of Persus
+		create_artifact = {
+			name = "Shield of Persus"
+			description = "The posessor of this shield, forged by Athena, can make a claim to be the descendants of the gods."
+
+			rarity = illustrious
+
+			visuals = wall_shield
+			visuals_source = title:k_mountolympus
+			type = wall_shield
+
+			modifier = artifact_court_grandeur_baseline_add_6_modifier
+			modifier = artifact_greekgodshield_modifier
+			save_scope_as = newly_created_artifact
+			decaying = no
+		}
+	}
+}
