@@ -1,5 +1,16 @@
 ﻿namespace = god_artifacts_decisions
 
+### Spawn the artifacts
+#
+#	Rummage in the attic
+#god_artifacts_decisions.0001 = {
+#	type = character_event
+
+#	title = god_artifacts_decisions.0001.t
+#	desc = god_artifacts_decisions.0001.desc
+
+
+
 ### The Jolly Roger
 #  Waving the Jolly Roger should give you an interface (with
 #  either the banner or the longboat graphic) with the following
@@ -70,10 +81,17 @@ god_artifacts_decisions.0011 = {
 		}
 
 		#TODO: make the names random.
-		# Name Ideas: Pirates, Pirates of [random title held by owner]
-		# 	Really Bad Eggs, Sea-Wolves, Barnacles, Puffypants Pirates
-		#	Buccaneers, Connie's Cut-Throats, Former Fishmongers
-		#	Darkwater Sharkes, Special Salvage Squad, Vicious Valkyries
+		# Name Ideas: Pirates, Pirates of [random title held by owner],
+		# 	Really Bad Eggs, Sea-Wolves, Barnacles, Puffypants Pirates,
+		#	Buccaneers, Connie's Cut-Throats, Former Fishmongers,
+		#	Darkwater Sharkes, Special Salvage Squad, Vicious Valkyries,
+		#	Fiends, Serpents, Reapers, The White Wolves,
+		#	Pirates of Penzance, Black Sheep, Loved by our Mommies and Dads,
+		#	Hell's Angels - [random title held by owner] Chapter,
+		#	The Banshees
+		#
+		#	Look at ep1_court_position_events to see triggered descriptions.
+		#	Will something like that work?
 		#
 		# also, can you randomize the army you get?
 
@@ -198,6 +216,8 @@ god_artifacts_decisions.0011 = {
 			
 			
 			employer = scope:the_waver
+			dynasty = none
+
 		}
 
 		ai_chance = {
