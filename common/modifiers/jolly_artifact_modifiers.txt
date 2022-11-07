@@ -1,4 +1,4 @@
-artifact_jollyroger_modifier = {
+﻿artifact_jollyroger_modifier = {
 	icon = dread_positive
 	
 	men_at_arms_maintenance = -0.10
@@ -30,7 +30,7 @@ artifact_horse_ring_modifier = {
 	movement_speed = 2.25
 	
 	men_at_arms_cap = 2
-	nen_at_arms_limit = 2
+	men_at_arms_limit = 2
 
 	light_cavalry_max_size_add = 2
 	light_cavalry_pursuit_mult = 0.2
@@ -76,8 +76,8 @@ artifact_archimedes_modifier = {
 	archers_siege_value_add = 1.5
 	skirmishers_siege_value_add = 1.5
 	
-	unlock_maa = trebuchet
-	unlock_maa = crossbowmen
+	#unlock_maa = trebuchet
+	#unlock_maa = crossbowmen
 }
 
 artifact_junocrown_modifier = {
@@ -109,7 +109,7 @@ artifact_junocrown_modifier = {
 	build_speed = -0.85
 	holding_build_gold_cost = -0.85
 
-	flag = can_improve_capital_decision
+	#flag = can_improve_capital_decision
 
 
 }
@@ -137,7 +137,7 @@ artifact_asclepius_modifier = {
 	# Medical knowledge can be used for other purposes
 	murder_scheme_power_mult = 1.25
 
-	flag = can_abandon_hooks_interaction
+	#flag = can_abandon_hooks_interaction
 
 }
 
@@ -150,7 +150,7 @@ artifact_harpesword_modifier = {
 	knight_effectiveness_mult = 2.50
 	knight_limit = 30
 	
-	flag = can_duel_anyone_interaction
+	#flag = can_duel_anyone_interaction
 
 	army_damage_mult = 2.50
 	enemy_hard_casualty_modifier = 2.50
@@ -174,7 +174,7 @@ artifact_armourachilles_modifier = {
 
 	mercenary_hire_cost_mult = -0.99
 
-	flag = lower_chance_of_dying_in_combat
+	#flag = lower_chance_of_dying_in_combat
 
 	levy_reinforcement_rate = 8.00
 
@@ -200,11 +200,11 @@ artifact_cleopatra_modifier = {
 	attraction_opinion = 250
 	seduce_scheme_power_mult = 5.00
 	#max_seduce_schemes_add = 2
-	flag = can_accelerate_schemes_decision
-	flag = can_improve_hostile_schemes_decision
-	flag = can_murder_own_children
-	flag = extra_scheme_power_vs_rivals
-	flag = can_fabricate_hooks_on_rivals
+	#flag = can_accelerate_schemes_decision
+	#flag = can_improve_hostile_schemes_decision
+	#flag = can_murder_own_children
+	#flag = extra_scheme_power_vs_rivals
+	#flag = can_fabricate_hooks_on_rivals
 
 
 }
@@ -230,7 +230,7 @@ artifact_hannibal_modifier = {
 	max_combat_roll = 6
 
 	# War Elephants!
-	unlock_maa = war_elephant
+	#unlock_maa = war_elephant
 	# get all the elephant mods, like size, strength, seige
 	elephant_cavalry_damage_mult = 0.75	
 	elephant_cavalry_toughness_mult = 0.75

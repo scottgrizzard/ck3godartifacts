@@ -1,4 +1,4 @@
-## COA for the Jolly Roger
+﻿## COA for the Jolly Roger
 k_pirates = {
 	pattern="pattern__solid_designer.dds"
 	color1=black

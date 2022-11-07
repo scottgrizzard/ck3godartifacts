@@ -1,4 +1,4 @@
-## Wave the Jolly Roger
+﻿## Wave the Jolly Roger
 #  @author Scott Grizzard <scott@scottgrizzard.com>
 #
 #  Waving the Jolly Roger should give you an interface (with
@@ -23,7 +23,6 @@ wave_jolly_roger_decision = {
 	
 	ai_check_interval = 0
 
-	#TODO fix me
 	desc = wave_jolly_roger_decision_desc
 	selection_tooltip = wave_jolly_roger_decision_tooltip
 

@@ -1,4 +1,4 @@
-jolly_banner_01 = {
+﻿jolly_banner_01 = {
 	default_type = wall_big
 	icon = "artifact_banner.dds"
 	asset = {

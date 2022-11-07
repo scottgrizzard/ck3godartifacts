@@ -1,0 +1,24 @@
+﻿l_english:
+
+any_character_artifact: "Any of your artifacts"
+has_artifact_modifier: "has the modifier"
+artifact_jollyroger_modifier: "Jolly Roger"
+
+wave_jolly_roger_decision: "Wave the Jolly Roger"
+wave_jolly_roger_decision_tooltip: "You stand on the beach and wave the Jolly Roger.  Arrr!"
+wave_jolly_roger_decision_desc: "We pillage, we plunder, we rifle and loot.\nWe kidnap and ravage and don't give a hoot.\nWe extort and pilfer, we filch and sack.\nMaraud and embezzle and even hijack."
+wave_jolly_roger_decision_confirm: "Drink up me 'earties Yo Ho!"
+
+jolly_roger_troops: "Jolly Pirates"
+
+god_artifacts_decisions.0011: "Waving the Jolly Roger"
+god_artifacts_decisions.0011.t: "Standing on the beach, you wave the Jolly Roger!"
+god_artifacts_decisions.0011.desc: ""
+
+god_artifacts_decisions.0011.a: "Time to go a viking!"
+god_artifacts_decisions.0011.b: "Recruit me 'earties!"
+god_artifacts_decisions.0011.c: "Make me an awesome pirate!"
+god_artifacts_decisions.0011.d: "Recruit Pirate Champion"
+god_artifacts_decisions.0011.e: "Give loot to capital!"
+god_artifacts_decisions.0011.f: "Cancel Truces"
+god_artifacts_decisions.0011.g: "Give Pirate Legacies"

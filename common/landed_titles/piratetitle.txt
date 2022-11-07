@@ -1,4 +1,4 @@
-k_pirates = { # King of Pirates
+﻿k_pirates = { # King of Pirates
 	color = { 140 45 165 }
 	landless = yes
 	destroy_on_succession = no
