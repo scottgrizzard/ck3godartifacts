@@ -33,9 +33,80 @@ god_artifacts_decisions.0011 = {
 	type = character_event
 
 	title = god_artifacts_decisions.0011.t
-	desc = god_artifacts_decisions.0011.desc
+
+	immediate = {
+		play_music_cue = "mx_cue_war_declared"
+		#send_interface_toast = {
+		#	type = event_generic_neutral
+		#	title = msg_recruited_guest_to_court_interaction_title
+		#	left_icon = scope:the_waver
+
+		#}
+	}
 
 	theme = war
+	#if = {
+	#	limit = {global_var:jolly_roger_use_counter = 1}
+	#	desc = god_artifacts_decisions.0011.desc.01
+	#}
+
+	desc = { #god_artifacts_decisions.0011.desc
+		first_valid = {
+
+			
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 1 }
+				desc = god_artifacts_decisions.0011.desc.01
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 2 }
+				desc = god_artifacts_decisions.0011.desc.02
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 3 }
+				desc = god_artifacts_decisions.0011.desc.03
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 4 }
+				desc = god_artifacts_decisions.0011.desc.04
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 5 }
+				desc = god_artifacts_decisions.0011.desc.05
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 6 }
+				desc = god_artifacts_decisions.0011.desc.06
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 7 }
+				desc = god_artifacts_decisions.0011.desc.07
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 8 }
+				desc = god_artifacts_decisions.0011.desc.08
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 9 }
+				desc = god_artifacts_decisions.0011.desc.09
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 10 }
+				desc = god_artifacts_decisions.0011.desc.10
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 11 }
+				desc = god_artifacts_decisions.0011.desc.11
+			}
+			triggered_desc = {
+				trigger = { global_var:jolly_roger_use_counter = 12 }
+				desc = god_artifacts_decisions.0011.desc.12
+			}
+		}
+	}
+
+
+
 
 	left_portrait = {
 		character = root
@@ -44,10 +115,7 @@ god_artifacts_decisions.0011 = {
 	
 	override_background = { event_background = fp1_beached_longships }
 
-	immediate = {
-		play_music_cue = "mx_cue_war_declared"
 
-	}
 
 	# Give the Piracy Modifier... Time to Go a Viking!
 	option = {
@@ -80,52 +148,7 @@ god_artifacts_decisions.0011 = {
 			base = 100
 		}
 
-		#TODO: make the names random.
-		# Name Ideas: Pirates, Pirates of [random title held by owner],
-		# 	Really Bad Eggs, Sea-Wolves, Barnacles, Puffypants Pirates,
-		#	Buccaneers, Connie's Cut-Throats, Former Fishmongers,
-		#	Darkwater Sharkes, Special Salvage Squad, Vicious Valkyries,
-		#	Fiends, Serpents, Reapers, The White Wolves,
-		#	Pirates of Penzance, Black Sheep, Loved by our Mommies and Dads,
-		#	Hell's Angels - [random title held by owner] Chapter,
-		#	The Banshees
-		#
-		#	Look at ep1_court_position_events to see triggered descriptions.
-		#	Will something like that work?
-		#
-		# also, can you randomize the army you get?
-
-		scope:the_waver = {
-			spawn_army = {
-				levies = 0
-				men_at_arms = {
-					type = huscarl
-					stacks = 3
-				}
-				men_at_arms = {
-					type = jomsviking_pirates
-					stacks = 3
-				}
-				men_at_arms = {
-					type = varangian_veterans
-					stacks = 3
-				}
-				men_at_arms = {
-					type = bondi
-					stacks = 3
-				}
-				men_at_arms = {
-					type = hobelar
-					stacks = 3
-				}
-				location = scope:the_waver.capital_province
-				name = jolly_roger_troops
-
-				uses_supply = no
-				inheritable = yes
-
-			}
-		}
+		jolly_roger_recruit_pirates_effect = yes
 	}
 
 	# Give raiding traits
@@ -220,6 +243,13 @@ god_artifacts_decisions.0011 = {
 
 		}
 
+		send_interface_toast = {
+			type = event_generic_neutral
+			title = msg_recruited_guest_to_court_interaction_title
+			left_icon = scope:the_raider
+
+		}
+
 		ai_chance = {
 			#Doesn't especially matter.
 			base = 100
@@ -287,6 +317,19 @@ god_artifacts_decisions.0011 = {
 			#Doesn't especially matter.
 			base = 100
 		}
+	}
+
+	# Build Ports
+	option = {
+		name = god_artifacts_decisions.0011.h
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+		
+		jolly_roger_build_ports_effect = yes
+
 	}
 
 }

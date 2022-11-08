@@ -34,10 +34,16 @@ generate_god_artifacts_decision = {
 	}
 
 	effect = {
+		#Set up the variables for the artifacts
+		set_global_variable = {
+			name = jolly_roger_use_counter
+			value = 0
+		}
+
 		# Weapon
 		create_artifact = {
-			name = "Harpe"
-			description = "Forged from the finest Wootz steel, this blade is named for the legendary sword of Kronos, Zeus, and Perseus."
+			name = artifact_harpe_name
+			description = artifact_harpe_desc
 			
 			rarity = illustrious
 			
@@ -62,8 +68,8 @@ generate_god_artifacts_decision = {
 		
 		# Armor
 		create_artifact = {
-			name = "Armor of Achilles"
-			description = "Forged from the finest Wootz steel, this armour is outwardly the same as the plate worn by Patroclus when slain by Hector, and by Achilles he slew Hector in return.  Under the bronze gild is solid steel plate and maille, whose equal will never be seen."
+			name = artifact_achilles_armor_name
+			description = artifact_achilles_armor_desc
 			
 			rarity = illustrious
 			
@@ -87,9 +93,12 @@ generate_god_artifacts_decision = {
 		}	
 		
 		# Regellia
+		# Todo: add artifact decisions to
+		#  recruit doc
+		#  cure ailments
 		create_artifact = {
-			name = "Asclepius"
-			description = "  "
+			name = artifact_asclepius_name
+			description = artifact_asclepius_desc
 			
 			rarity = illustrious
 			
@@ -115,10 +124,9 @@ generate_god_artifacts_decision = {
 		}	
 		
 		# Crown
-		# TODO add a big domain limit modifier and vassal limit modifier here, then get rid of the others
 		create_artifact = {
-			name = "Diadem of Juno"
-			description = "A simple crown of gold, elaborately engraved in Greek and Latin.  This band quietly projects the authority and unobtainable desirablitly of its wearer."
+			name = artifact_juno_diadem_name
+			description = artifact_juno_diadem_desc
 			rarity = illustrious
 			visuals = crown
 			type = helmet
@@ -141,10 +149,12 @@ generate_god_artifacts_decision = {
 		# Brooch
 		
 
-		# Some other trinket, like a book
+		# diplomacy book
+		# TODO create event that recruits diplomat, one that recruits poet
+		#  and one that clears the write epic cooldown
 		create_artifact = {
-			name = "The Iliad and Odyssey"
-			description = "Early scroll of the Iliad and Odyssey by Homer."
+			name = artifact_iliad_scroll_name
+			description = artifact_iliad_scroll_desc
 
 			rarity = illustrious
 			visuals = indian_book
@@ -164,9 +174,12 @@ generate_god_artifacts_decision = {
 			
 		}
 
+		# Learning Book
+		# TODO create event that gives learning perks, recruits scholars,
+		
 		create_artifact = {
-			name = "Archimedes Codex"
-			description = "A diligent and insightful monk has copied the mathematical and engineering writings of Archimedes of Syracuse and collected them in a single codex.  Of course, real understandings of the genious of Archimedes will have to wait until an apple falls on the head of a Cambridge student."
+			name = artifact_archimedes_book_name
+			description = artifact_archimedes_book_desc
 
 			rarity = illustrious
 			visuals = book
@@ -188,8 +201,8 @@ generate_god_artifacts_decision = {
 		}
 		
 		create_artifact = {
-			name = "Ring of Balius and Xanthos"
-			description = "Forged from the horseshoes of immortal horses of Achilles, this bronze ring is engraved with the iconography of their father, Zepher.  (Never mind that horseshoes had not yet been invented."
+			name = artifact_balius_xanthos_ring_name
+			description = artifact_balius_xanthos_ring_desc
 
 			rarity = illustrious
 			visuals = ring
@@ -213,8 +226,8 @@ generate_god_artifacts_decision = {
 		
 		# The Jolly Roger Banner
 		create_artifact = {	
-			name = "Jolly Roger"
-			description = "The infamous pirate flag, for all your raiding needs."
+			name = artifact_jolly_roger_name
+			description = artifact_dolly_roger_desc
 			rarity = illustrious
 			type = wall_big
 
@@ -228,12 +241,13 @@ generate_god_artifacts_decision = {
 			
 			save_scope_as = newly_created_artifact
 			decaying = no
+			unique = yes
 		}
 
 		# Hannibal's Skull
 		create_artifact = {
-			name = "Skull of Hannibal of Carthage"
-			description = "The skull of history's most famous general."
+			name = artifact_hannibal_skull_name
+			description = artifact_hannibal_skull_desc
 			rarity = illustrious
 
 			visuals = human_skull
@@ -255,8 +269,8 @@ generate_god_artifacts_decision = {
 
 		# Cleopatra's Couch
 		create_artifact = {
-			name = "Chaise Lounge of Cleopatra"
-			description = "Behold, the couch of Cleopatra, where she seduced Julius Caesar and Marc Antony.  I don't know what those stains are... could be blood, or snake venom, or something else."
+			name = cleopatra_couch_artifact_name
+			description = cleopatra_couch_artifact_desc
 
 			rarity = illustrious
 
@@ -273,8 +287,8 @@ generate_god_artifacts_decision = {
 
 		# Shield of Persus
 		create_artifact = {
-			name = "Shield of Persus"
-			description = "The posessor of this shield, forged by Athena, can make a claim to be the descendants of the gods."
+			name = persus_shield_artifact_name
+			description = persus_shield_artifact_desc
 
 			rarity = illustrious
 

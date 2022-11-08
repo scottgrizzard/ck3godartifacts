@@ -39,6 +39,30 @@ wave_jolly_roger_decision = {
 	}
 
 	effect = {
+		# first time, set the variable
+		if = {
+			limit = { exists = global_var:jolly_roger_use_counter }
+			change_global_variable = {
+				name = jolly_roger_use_counter
+				add = 1
+			}
+		}
+		else = {
+			set_global_variable = {
+				name = jolly_roger_use_counter
+				value = 1
+			}
+		}
+
+		# restart if we went too far
+		if = {
+			limit = { global_var:jolly_roger_use_counter > 12 }
+			set_global_variable = {
+				name = jolly_roger_use_counter
+				value = 1
+			}
+		}
+		
 		save_scope_as = the_waver
 		
 		trigger_event = { id = god_artifacts_decisions.0011 }

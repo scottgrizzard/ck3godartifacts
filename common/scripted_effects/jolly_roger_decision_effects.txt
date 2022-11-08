@@ -1,1 +1,211 @@
-﻿
+﻿jolly_roger_build_ports_effect = {
+
+	#desc = "Gives free ports."
+	#custom_tooltip = "Ports."
+
+	#builds a free port in the area
+	scope:the_waver = {
+		every_sub_realm_county = {
+			every_county_province = {
+				limit = {
+					building_common_tradeport_requirement_terrain = yes
+					building_requirement_castle_city_church = { LEVEL = 01 }				## does not have tradeport
+					NOT = { has_building_or_higher = common_tradeport_01 }
+				}
+				add_building_slot = 1
+				add_building = common_tradeport_02
+			}
+		}
+	}
+}
+
+jolly_roger_recruit_pirates_effect = {
+	#TODO: make the names random.
+	# Name Ideas: Pirates, Pirates of [random title held by owner],
+	# 	Really Bad Eggs, Sea-Wolves, Barnacles, Puffypants Pirates,
+	#	Buccaneers, Connie's Cut-Throats, Former Fishmongers,
+	#	Darkwater Sharkes, Special Salvage Squad, Vicious Valkyries,
+	#	Fiends, Serpents, Reapers, The White Wolves,
+	#	Pirates of Penzance, Black Sheep, Loved by our Mommies and Dads,
+	#	Hell's Angels - [random title held by owner] Chapter,
+	#	The Banshees, Jolly Jackals, The Salty Scots
+	#
+	#	Look at ep1_court_position_events to see triggered descriptions.
+	#	Will something like that work?
+	#
+	# also, can you randomize the army you get?
+
+	scope:the_waver = {
+		
+		random_list = {
+			10 = {
+				spawn_army = {
+					levies = 0
+					
+					men_at_arms = {
+						type = huscarl
+						stacks = 1
+					}
+					men_at_arms = {
+						type = jomsviking_pirates
+						stacks = 3
+					}
+					men_at_arms = {
+						type = varangian_veterans
+						stacks = 2
+					}
+					men_at_arms = {
+						type = bondi
+						stacks = 1
+					}
+					
+					location = scope:the_waver.capital_province
+					name = jolly_roger_troops.1
+		
+					uses_supply = no
+					inheritable = yes
+		
+				}
+			}
+
+			10 = {
+				spawn_army = {
+					levies = 0
+					
+					men_at_arms = {
+						type = huscarl
+						stacks = 2
+					}
+					men_at_arms = {
+						type = jomsviking_pirates
+						stacks = 2
+					}
+					men_at_arms = {
+						type = varangian_veterans
+						stacks = 1
+					}
+					men_at_arms = {
+						type = bondi
+						stacks = 4
+					}
+					
+					location = scope:the_waver.capital_province
+					name = jolly_roger_troops.2
+		
+					uses_supply = no
+					inheritable = yes
+		
+				}
+			}
+			10 = {
+				spawn_army = {
+					levies = 0
+					
+					men_at_arms = {
+						type = varangian_veterans
+						stacks = 5
+					}
+					men_at_arms = {
+						type = monaspa
+						stacks = 5
+					}
+					
+					location = scope:the_waver.capital_province
+					name = jolly_roger_troops.3
+		
+					uses_supply = no
+					inheritable = yes
+		
+				}
+			}
+			10 = {
+				spawn_army = {
+					levies = 0
+					
+					men_at_arms = {
+						type = horse_archers
+						stacks = 5
+					}
+					men_at_arms = {
+						type = monaspa
+						stacks = 5
+					}
+					men_at_arms = {
+						type = hobelar
+						stacks = 5
+					}					
+					
+					location = scope:the_waver.capital_province
+					name = jolly_roger_troops.4
+		
+					uses_supply = no
+					inheritable = yes
+		
+				}
+			}
+			10 = {
+				spawn_army = {
+					levies = 0
+					
+					men_at_arms = {
+						type = huscarl
+						stacks = 3
+					}
+					men_at_arms = {
+						type = jomsviking_pirates
+						stacks = 3
+					}
+					men_at_arms = {
+						type = varangian_veterans
+						stacks = 3
+					}
+					men_at_arms = {
+						type = bondi
+						stacks = 3
+					}
+
+					location = scope:the_waver.capital_province
+					name = jolly_roger_troops.5
+		
+					uses_supply = no
+					inheritable = yes
+		
+				}
+			}
+			
+			10 = {
+				spawn_army = {
+					levies = 0
+					
+					men_at_arms = {
+						type = huscarl
+						stacks = 3
+					}
+					men_at_arms = {
+						type = jomsviking_pirates
+						stacks = 3
+					}
+					men_at_arms = {
+						type = varangian_veterans
+						stacks = 3
+					}
+					men_at_arms = {
+						type = bondi
+						stacks = 3
+					}
+					men_at_arms = {
+						type = hobelar
+						stacks = 3
+					}
+					location = scope:the_waver.capital_province
+					name = jolly_roger_troops.6
+		
+					uses_supply = no
+					inheritable = yes
+		
+				}
+			}
+
+		}
+	}
+}

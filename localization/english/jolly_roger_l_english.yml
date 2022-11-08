@@ -1,0 +1,29 @@
+﻿l_english:
+### Stuff specific to the Jolly Roger events
+
+artifact_jolly_roger_name: "Jolly Roger"
+artifact_dolly_roger_desc: "The Black Flag of the Jolly Roger"
+
+artifact_jollyroger_modifier: "Jolly Roger"
+
+wave_jolly_roger_decision: "Wave the Jolly Roger"
+wave_jolly_roger_decision_tooltip: "You stand on the beach and wave the Jolly Roger.  Arrr!"
+wave_jolly_roger_decision_desc: "We pillage, we plunder, we rifle and loot.\nWe kidnap and ravage and don't give a hoot.\nWe extort and pilfer, we filch and sack.\nMaraud and embezzle and even hijack."
+wave_jolly_roger_decision_confirm: "Drink up me 'earties Yo Ho!"
+
+
+# Name Ideas: Pirates, Pirates of [random title held by owner],
+# Really Bad Eggs, Sea-Wolves, Barnacles, Puffypants Pirates,
+# Buccaneers, Connie's Cut-Throats, Former Fishmongers,
+# Darkwater Sharkes, Special Salvage Squad, Vicious Valkyries,
+# Fiends, Serpents, Reapers, The White Wolves,
+# Pirates of Penzance, Black Sheep, Loved by our Mommies and Dads,
+# Hell's Angels - [random title held by owner] Chapter,
+# The Banshees, Jolly Jackals, The Salty Scots
+
+jolly_roger_troops.1: "Jolly Pirates"
+jolly_roger_troops.2: "Really Bad Eggs"
+jolly_roger_troops.3: "Sea-Wolves"
+jolly_roger_troops.4: "Horsemen of the Apocalypse"
+jolly_roger_troops.5: "Barnacles"
+jolly_roger_troops.6: "Puffypants Pirates"
