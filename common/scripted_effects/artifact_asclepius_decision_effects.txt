@@ -53,16 +53,18 @@ artifact_asclepius_recruit_doctor = {
 		learning = { 10 20 }
 		prowess = { 0 15 } 
 		
-		employer = scope:the_waver
+		employer = scope:the_starer
 		dynasty = none
 
 	}
 
 	#make my friend
-	scope:the_doctor = {
+	hidden_effect = {
+		scope:the_doctor = {
 		
-		learn_court_langague_of = scope:the_starer
-		set_relation_friend = scope:the_starer
+			learn_language_of_culture = scope:the_starer.culture
+			set_relation_friend = scope:the_starer
+		}
 
 	}
 
@@ -143,12 +145,12 @@ artifact_asclepius_pump_me_up = {
 		}		
 		else_if = {
 			limit = { has_trait = physique_good_1 }
-			remove_trait = physique_good_1
+			hidden_effect = { remove_trait = physique_good_1 }
 			add_trait = physique_good_2
 		}
 		else_if = {
 			limit = { has_trait = physique_good_2 }
-			remove_trait = physique_good_2
+			hidden_effect = { remove_trait = physique_good_2 }
 			add_trait = physique_good_3
 		}
 		else_if = {
@@ -511,6 +513,39 @@ artifact_asclepius_heal_stds = {
 			}
 
 
+		}
+	}
+}
+
+artifact_asclepius_teach_me = {
+	scope:the_starer = {
+		if = {
+			limit = { NOT = { has_trait = lifestyle_herbalist } }
+			add_trait = lifestyle_herbalist
+		}
+		else_if = {
+			limit = { has_trait = physician_1 }
+			hidden_effect = {
+				remove_trait = physician_1
+			}
+			add_trait = physician_2
+		}
+		else_if = {
+			limit = { has_trait = physician_2 }
+			hidden_effect = {
+				remove_trait = physician_2
+			}
+			add_trait = physician_3
+		}
+		else_if = {
+			limit = { 
+				NOT = { has_trait = lifestyle_gardener } 
+				has_trait = physician_3
+			}
+			add_trait = lifestyle_gardener
+		}
+		else = { # If I already have herbalist, and do not have a physician trait already
+			add_trait = physician_1
 		}
 	}
 }

@@ -279,6 +279,7 @@ god_artifacts_decisions.0011 = {
 #	- Make fecund artifact_asclepius_like_rabbits
 #	- Heal my court (remove deseases) artifact_asclepius_heal_court
 #	- Remove stds from lovers, consorts, etc. artifact_asclepius_heal_stds
+#	- Teach me
 god_artifacts_decisions.0021 = {
 	type = character_event
 
@@ -305,7 +306,7 @@ god_artifacts_decisions.0021 = {
 
 	# Recruit doctor (create character) artifact_asclepius_recruit_doctor
 	option = {
-		name = god_artifacts_decisions.0012.a
+		name = god_artifacts_decisions.0021.a
 
 		artifact_asclepius_recruit_doctor = yes
 
@@ -317,7 +318,7 @@ god_artifacts_decisions.0021 = {
 
 	# Heal me (all deseases and injuries) artifact_asclepius_heal_me
 	option = {
-		name = god_artifacts_decisions.0012.b
+		name = god_artifacts_decisions.0021.b
 
 		trigger = {
 			OR = { # you should have something worth curing
@@ -358,7 +359,7 @@ god_artifacts_decisions.0021 = {
 
 	# Fix Mental Issies artifact_asclepius_take_prozac
 	option = {
-		name = god_artifacts_decisions.0012.c
+		name = god_artifacts_decisions.0021.c
 
 		trigger = {
 			OR = { # you should have something worth curing
@@ -393,7 +394,7 @@ god_artifacts_decisions.0021 = {
 
 	#Fix Genetic Issues
 	option = {
-		name = god_artifacts_decisions.0012.d
+		name = god_artifacts_decisions.0021.d
 
 		trigger = {
 			OR = { # you should have something worth curing
@@ -420,7 +421,7 @@ god_artifacts_decisions.0021 = {
 
 	# Make my physique better (remove _bad, then upgrade _good each time) artifact_asclepius_pump_me_up
 	option = {
-		name = god_artifacts_decisions.0012.e
+		name = god_artifacts_decisions.0021.e
 
 		trigger = {
 			OR = { # you should not already be superman
@@ -439,7 +440,7 @@ god_artifacts_decisions.0021 = {
 
 	# Make fecund artifact_asclepius_like_rabbits
 	option = {
-		name = god_artifacts_decisions.0012.f
+		name = god_artifacts_decisions.0021.f
 
 		trigger = {
 			OR = { # you should not already be superman
@@ -459,7 +460,7 @@ god_artifacts_decisions.0021 = {
 
 	# Heal my court (remove deseases) artifact_asclepius_heal_court
 	option = {
-		name = god_artifacts_decisions.0012.g
+		name = god_artifacts_decisions.0021.g
 
 		trigger = { # someone should need curing
 			scope:the_starer = {
@@ -504,7 +505,7 @@ god_artifacts_decisions.0021 = {
 
 	# Remove stds from lovers, consorts, etc. artifact_asclepius_heal_stds
 	option = {
-		name = god_artifacts_decisions.0012.h
+		name = god_artifacts_decisions.0021.h
 
 		trigger = { # someone should need curing
 			scope:the_starer = {
@@ -539,5 +540,33 @@ god_artifacts_decisions.0021 = {
 			base = 100
 		}
 	}	
+	
+	# Teach me physician stuff
+	option = {
+		name = god_artifacts_decisions.0021.i
 
+		trigger = {
+			OR = { # you should have something worth curing
+				NOT = { scope:the_starer = { has_trait = physician_3 } }
+				NOT = { scope:the_starer = { has_trait = lifestyle_herbalist } }
+				NOT = { scope:the_starer = { has_trait = lifestyle_gardener } }
+			}
+		}
+
+		artifact_asclepius_teach_me = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	option = {
+		name = god_artifacts_decisions.never_mind
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
 }
