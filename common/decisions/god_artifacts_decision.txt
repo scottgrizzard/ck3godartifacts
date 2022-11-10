@@ -62,6 +62,7 @@ generate_god_artifacts_decision = {
 			}
 
 			decaying = no
+			unique = yes
 			
 			save_scope_as = newly_created_artifact
 		}
@@ -88,6 +89,7 @@ generate_god_artifacts_decision = {
 			}
 
 			decaying = no
+			unique = yes
 
 			save_scope_as = newly_created_artifact
 		}	
@@ -119,6 +121,7 @@ generate_god_artifacts_decision = {
 			}
 			
 			decaying = no
+			unique = yes
 			
 			save_scope_as = newly_created_artifact
 		}	
@@ -142,6 +145,7 @@ generate_god_artifacts_decision = {
 			
 			modifier = artifact_monthly_prestige_50_modifier
 			modifier = artifact_junocrown_modifier
+			unique = yes
 			
 		}	
 
@@ -171,6 +175,7 @@ generate_god_artifacts_decision = {
 
 			modifier = artifact_monthly_prestige_50_modifier
 			modifier = artifact_illiadodysey_modifier
+			unique = yes
 			
 		}
 
@@ -197,7 +202,9 @@ generate_god_artifacts_decision = {
 			modifier = artifact_monthly_prestige_50_modifier
 			
 			modifier = artifact_archimedes_modifier
-			
+
+			unique = yes
+
 		}
 		
 		create_artifact = {
@@ -220,7 +227,9 @@ generate_god_artifacts_decision = {
 			modifier = artifact_monthly_prestige_50_modifier
 			modifier = artifact_knight_limit_2_modifier		
 			modifier = artifact_horse_ring_modifier
-			
+
+			unique = yes
+
 		}	
 		
 		
@@ -260,6 +269,7 @@ generate_god_artifacts_decision = {
 
 			save_scope_as = newly_created_artifact
 			decaying = no
+			unique = yes
 
 			history = {
 				type = created_before_history
@@ -282,6 +292,7 @@ generate_god_artifacts_decision = {
 
 			save_scope_as = newly_created_artifact
 			decaying = no
+			unique = yes
 
 		}
 
@@ -300,6 +311,7 @@ generate_god_artifacts_decision = {
 			modifier = artifact_greekgodshield_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
+			unique = yes
 		}
 	}
 }

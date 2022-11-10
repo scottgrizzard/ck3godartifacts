@@ -39,8 +39,11 @@ wave_jolly_roger_decision = {
 	}
 
 	effect = {
+		# This variable counts the use of the jolly roger, so the song can change
+		# every time you use it.
+
 		# first time, set the variable
-		if = {
+		if = { # Variable should have already been setup when you initialized the artifact.
 			limit = { exists = global_var:jolly_roger_use_counter }
 			change_global_variable = {
 				name = jolly_roger_use_counter

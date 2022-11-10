@@ -182,73 +182,7 @@ god_artifacts_decisions.0011 = {
 	option = {
 		name = god_artifacts_decisions.0011.d
 		
-		#TODO: make unlanded, and give a chime with character recruited
-		create_character = {
-
-			age = { 16 25 }
-			gender = random
-			
-			save_scope_as = the_raider
-			
-			#good pirate traits
-			trait = reaver
-			trait = viking
-			trait = berserker
-			trait = shieldmaiden
-			
-			#pirate personality
-			random_traits_list = {
-				count = 2
-				vengeful = {}
-				wrathful = {}
-				brave = {}
-				impatient = {}
-				gregarious = {}
-				callus = {}
-				arrogant = {}
-				fickle = {}
-				cynical = {}
-				zealous = {}
-				lustful = {}
-				gluttonous = {}
-				vengeful = {}
-				irritable = {}
-				rakish = {}
-			}
-
-			#make a giant sometimes
-			random_traits_list = {
-				count = 2
-				giant = {}
-				athletic = {}
-				diligent = {}
-				adventurer = {}
-				blademaster_3 = {}
-				physique_good_1 = {}
-				physique_good_2 = {}
-				physique_good_3 = {}
-			}
-
-			# give some nice base stats
-			martial = { 5 15 }
-			diplomacy = { 0 5 }
-			intrigue = { 0 5 }
-			stewardship = { 0 5 }
-			learning = { 0 5 }
-			prowess = { 15 25 } # good knight please
-			
-			
-			employer = scope:the_waver
-			dynasty = none
-
-		}
-
-		send_interface_toast = {
-			type = event_generic_neutral
-			title = msg_recruited_guest_to_court_interaction_title
-			left_icon = scope:the_raider
-
-		}
+		jolly_roger_recruit_champions_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -331,5 +265,21 @@ god_artifacts_decisions.0011 = {
 		jolly_roger_build_ports_effect = yes
 
 	}
+
+}
+
+## The Rod of Asclepius
+#
+#	Options
+#	- Recruit doctor (create character)
+#	- Heal me (all deseases)
+#	- Heal me (injuries)
+#	- Make my physique better (remove _bad, then upgrade _good each time)
+#	- Make fecund
+#	- Heal my court (remove deseases)
+#	- Remove stds from lovers, consorts, etc.
+#
+#
+god_artifacts_decisions.0021 = {
 
 }

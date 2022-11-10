@@ -209,3 +209,73 @@ jolly_roger_recruit_pirates_effect = {
 		}
 	}
 }
+
+jolly_roger_recruit_champions_effect = {
+	
+	create_character = {
+
+		age = { 16 25 }
+		gender = random
+		
+		save_scope_as = the_raider
+		
+		#good pirate traits
+		trait = reaver
+		trait = viking
+		trait = berserker
+		trait = shieldmaiden
+		
+		#pirate personality
+		random_traits_list = {
+			count = 2
+			vengeful = {}
+			wrathful = {}
+			brave = {}
+			impatient = {}
+			gregarious = {}
+			callus = {}
+			arrogant = {}
+			fickle = {}
+			cynical = {}
+			zealous = {}
+			lustful = {}
+			gluttonous = {}
+			vengeful = {}
+			irritable = {}
+			rakish = {}
+		}
+
+		#make a giant sometimes
+		random_traits_list = {
+			count = 2
+			giant = {}
+			athletic = {}
+			diligent = {}
+			adventurer = {}
+			blademaster_3 = {}
+			physique_good_1 = {}
+			physique_good_2 = {}
+			physique_good_3 = {}
+		}
+
+		# give some nice base stats
+		martial = { 5 15 }
+		diplomacy = { 0 5 }
+		intrigue = { 0 5 }
+		stewardship = { 0 5 }
+		learning = { 0 5 }
+		prowess = { 15 25 } # good knight please
+		
+		
+		employer = scope:the_waver
+		dynasty = none
+
+	}
+
+	send_interface_toast = {
+		type = event_generic_neutral
+		title = msg_recruited_guest_to_court_interaction_title
+		left_icon = scope:the_raider
+
+	}
+}

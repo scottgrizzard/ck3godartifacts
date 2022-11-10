@@ -3,5 +3,6 @@ tags={
 	"Gameplay"
 	"Historical"
 }
-name="Cheat Artifacts"
+name="God Artifacts"
 supported_version="1.7.2"
+remote_file_id="2886198939"
