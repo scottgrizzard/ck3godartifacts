@@ -44,10 +44,26 @@ artifact_asclepius_pump_me_up = {
 	}
 }
 
+# add fecund (little blue pill)
 artifact_asclepius_like_rabbits = {
 	scope:the_starer = {
-		add_trait = fecund
+		if = {
+			limit = { has_trait = infertile }
+			remove_trait = infertile
+		}
+		else_if = {
+			limit = { has_trait = impotent }
+			remove_trait = impotent
+		}
+		else = {
+			add_trait = fecund
+		}
 	}
+}
+
+# take prozac (happy pills)
+artifact_asclepius_take_prozac = {
+	
 }
 
 artifact_asclepius_heal_me = {
