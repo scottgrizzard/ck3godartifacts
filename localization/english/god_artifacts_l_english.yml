@@ -46,3 +46,11 @@ consult_rod_of_asclepius_desc: "Asclepius is the Greek god of Medicine.  His sta
 consult_rod_of_asclepius_tooltip: "The snake looks at you expectantly."
 consult_rod_of_asclepius_confirm: "Stare at the Snake"
 
+god_artifacts_decisions.0012.a: "Recruit Therapeutes of Asclepius"
+god_artifacts_decisions.0012.b: "Heal Me"
+god_artifacts_decisions.0012.c: "Seek Mental Health"
+god_artifacts_decisions.0012.d: "Fix my Genes"
+god_artifacts_decisions.0012.e: "Pump <clap> ME UP!"
+god_artifacts_decisions.0012.f: "Little Blue Plant Extract?"
+god_artifacts_decisions.0012.g: "Heal Court"
+god_artifacts_decisions.0012.h: "Heal Partner STD's"

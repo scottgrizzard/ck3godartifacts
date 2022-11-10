@@ -35,7 +35,8 @@ god_artifacts_decisions.0011 = {
 	title = god_artifacts_decisions.0011.t
 
 	immediate = {
-		play_music_cue = "mx_cue_war_declared"
+		#play_music_cue = "mx_cue_war_declared"
+		play_music_cue = "mx_raid"
 		#send_interface_toast = {
 		#	type = event_generic_neutral
 		#	title = msg_recruited_guest_to_court_interaction_title
@@ -269,17 +270,274 @@ god_artifacts_decisions.0011 = {
 }
 
 ## The Rod of Asclepius
-#
 #	Options
-#	- Recruit doctor (create character)
-#	- Heal me (all deseases)
-#	- Heal me (injuries)
-#	- Make my physique better (remove _bad, then upgrade _good each time)
-#	- Make fecund
-#	- Heal my court (remove deseases)
-#	- Remove stds from lovers, consorts, etc.
-#
-#
+#	- Recruit doctor (create character) artifact_asclepius_recruit_doctor
+#	- Heal me (all deseases and injuries) artifact_asclepius_heal_me
+#	- Fix Mental Issies artifact_asclepius_take_prozac
+#	- Heal me (fix genes) artifact_asclepius_fix_genes
+#	- Make my physique better (remove _bad, then upgrade _good each time) artifact_asclepius_pump_me_up
+#	- Make fecund artifact_asclepius_like_rabbits
+#	- Heal my court (remove deseases) artifact_asclepius_heal_court
+#	- Remove stds from lovers, consorts, etc. artifact_asclepius_heal_stds
 god_artifacts_decisions.0021 = {
+	type = character_event
+
+	title = god_artifacts_decisions.0021.t
+	desc = god_artifacts_decisions.0021.desc
+
+	immediate = {
+		play_music_cue = "mx_cue_positive_effect"
+		#send_interface_toast = {
+		#	type = event_generic_neutral
+		#	title = msg_recruited_guest_to_court_interaction_title
+		#	left_icon = scope:the_waver
+
+		#}
+	}
+
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	
+	override_background = { event_background = study }
+
+	# Recruit doctor (create character) artifact_asclepius_recruit_doctor
+	option = {
+		name = god_artifacts_decisions.0012.a
+
+		artifact_asclepius_recruit_doctor = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	# Heal me (all deseases and injuries) artifact_asclepius_heal_me
+	option = {
+		name = god_artifacts_decisions.0012.b
+
+		trigger = {
+			OR = { # you should have something worth curing
+				scope:the_starer = { has_trait = pneumonic }
+				scope:the_starer = { has_trait = great_pox }
+				scope:the_starer = { has_trait = early_great_pox }
+				scope:the_starer = { has_trait = lovers_pox }
+				scope:the_starer = { has_trait = leper }
+				scope:the_starer = { has_trait = wounded_1 }
+				scope:the_starer = { has_trait = wounded_2 }
+				scope:the_starer = { has_trait = wounded_3 }
+				scope:the_starer = { has_trait = maimed }
+				scope:the_starer = { has_trait = one_eyed }
+				scope:the_starer = { has_trait = one_legged }
+				scope:the_starer = { has_trait = disfigured }
+				scope:the_starer = { has_trait = infirm }
+				scope:the_starer = { has_trait = incapable }
+				scope:the_starer = { has_trait = gout_ridden }
+				scope:the_starer = { has_trait = consumption }
+
+				scope:the_starer = { has_trait = cancer }
+				scope:the_starer = { has_trait = typhus }
+				scope:the_starer = { has_trait = bubonic_plague }
+				scope:the_starer = { has_trait = smallpox }
+				scope:the_starer = { has_trait = sickly }
+				scope:the_starer = { has_trait = blind }
+				scope:the_starer = { has_trait = ill }
+			}
+		}
+
+		artifact_asclepius_heal_me = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	# Fix Mental Issies artifact_asclepius_take_prozac
+	option = {
+		name = god_artifacts_decisions.0012.c
+
+		trigger = {
+			OR = { # you should have something worth curing
+				scope:the_starer = { has_trait = drunkard }
+				scope:the_starer = { has_trait = hashishiyah }
+				scope:the_starer = { has_trait = rakish }
+				scope:the_starer = { has_trait = reclusive }
+				scope:the_starer = { has_trait = irritable }
+				scope:the_starer = { has_trait = flagellant }
+				scope:the_starer = { has_trait = profligate }
+				scope:the_starer = { has_trait = improvident }
+				scope:the_starer = { has_trait = contrite }
+				scope:the_starer = { has_trait = comfort_eater }
+				scope:the_starer = { has_trait = inappetetic }
+				scope:the_starer = { has_trait = depressed_1 }
+				scope:the_starer = { has_trait = depressed_genetic }
+				scope:the_starer = { has_trait = lunatic_1 }
+				scope:the_starer = { has_trait = lunatic_genetic }
+				scope:the_starer = { has_trait = possessed_1 }
+				scope:the_starer = { has_trait = possessed_genetic }
+				scope:the_starer = { stress_level > 0 }
+			}
+		}
+
+		artifact_asclepius_take_prozac = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#Fix Genetic Issues
+	option = {
+		name = god_artifacts_decisions.0012.d
+
+		trigger = {
+			OR = { # you should have something worth curing
+				scope:the_starer = { has_trait = clubfooted }
+				scope:the_starer = { has_trait = hunchbacked }
+				scope:the_starer = { has_trait = lisping }
+				scope:the_starer = { has_trait = stuttering }
+				scope:the_starer = { has_trait = inbred }
+				scope:the_starer = { has_trait = spindly }
+				scope:the_starer = { has_trait = wheezing }
+				scope:the_starer = { has_trait = bleeder }
+	
+				NOT = { scope:the_starer = { has_trait = pure_blooded } }
+			}
+		}
+
+		artifact_asclepius_fix_genes = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	# Make my physique better (remove _bad, then upgrade _good each time) artifact_asclepius_pump_me_up
+	option = {
+		name = god_artifacts_decisions.0012.e
+
+		trigger = {
+			OR = { # you should not already be superman
+				NOT = { scope:the_starer = { has_trait = physique_good_3 } }
+				NOT = { scope:the_starer = { has_trait = strong } }	
+			}
+		}
+
+		artifact_asclepius_pump_me_up = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	# Make fecund artifact_asclepius_like_rabbits
+	option = {
+		name = god_artifacts_decisions.0012.f
+
+		trigger = {
+			OR = { # you should not already be superman
+				scope:the_starer = { has_trait = infertile }
+				scope:the_starer = { has_trait = impotent }
+				NOT = { scope:the_starer = { has_trait = fecund } }	
+			}
+		}
+
+		artifact_asclepius_like_rabbits = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	# Heal my court (remove deseases) artifact_asclepius_heal_court
+	option = {
+		name = god_artifacts_decisions.0012.g
+
+		trigger = { # someone should need curing
+			scope:the_starer = {
+				any_courtier_or_guest = {
+					OR = { 
+						has_trait = pneumonic 
+						has_trait = great_pox 
+						has_trait = early_great_pox 
+						has_trait = lovers_pox 
+						has_trait = leper 
+						has_trait = wounded_1 
+						has_trait = wounded_2
+						has_trait = wounded_3
+						has_trait = maimed
+						has_trait = one_eyed
+						has_trait = one_legged
+						has_trait = disfigured
+						has_trait = infirm
+						has_trait = incapable
+						has_trait = gout_ridden
+						has_trait = consumption
+		
+						has_trait = cancer
+						has_trait = typhus
+						has_trait = bubonic_plague
+						has_trait = smallpox
+						has_trait = sickly
+						has_trait = blind
+						has_trait = ill
+					}
+				}
+			} 	
+		}
+
+		artifact_asclepius_heal_court = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	# Remove stds from lovers, consorts, etc. artifact_asclepius_heal_stds
+	option = {
+		name = god_artifacts_decisions.0012.h
+
+		trigger = { # someone should need curing
+			scope:the_starer = {
+				OR = {
+					any_relation = {
+						type = lover
+						type = soulmate
+
+						OR = {
+							has_trait = great_pox
+							has_trait = early_great_pox
+							has_trait = lovers_pox
+							has_trait = leper
+						}
+					}
+					any_consort = {
+						OR = {
+							has_trait = great_pox
+							has_trait = early_great_pox
+							has_trait = lovers_pox
+							has_trait = leper
+						}
+					}
+				}
+			} 	
+		}
+
+		artifact_asclepius_heal_stds = yes
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}	
 
 }

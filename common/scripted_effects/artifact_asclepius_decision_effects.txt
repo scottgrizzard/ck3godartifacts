@@ -1,11 +1,133 @@
-﻿artifact_asclepius_recruit_doctor = {
+﻿
 
+
+# Recruit Doctor
+artifact_asclepius_recruit_doctor = {
+	create_character = {
+
+		age = { 16 25 }
+		gender = female
+		
+		save_scope_as = the_doctor
+		
+		#good doctor traits
+		trait = education_learning_4
+		trait = whole_of_body
+		trait = scholar
+		trait = mystic_3
+		trait = physician_3
+		trait = lifestyle_gardener
+		trait = lifestyle_herbalist
+		
+		random_traits_list = {
+			count = 1
+			intellect_good_1 = {}
+			intellect_good_2 = {}
+			intellect_good_3 = {}
+			shrewd = {}
+		}
+
+		# personality
+		trait = compassionate
+		trait = patient
+		random_traits_list = {
+			count = 2
+			temperate = {}
+			diligent = {}
+			content = {}
+			calm = {}
+			arrogant = {}
+			humble = {}
+			honest = {}
+			cynical = {}
+			shy = {}
+			athletic = {}
+			forgiving = {}
+		}
+
+		# give some nice base stats
+		martial = { 0 10 }
+		diplomacy = { 5 10 }
+		intrigue = { 0 5 }
+		stewardship = { 0 10 }
+		learning = { 10 20 }
+		prowess = { 0 15 } 
+		
+		employer = scope:the_waver
+		dynasty = none
+
+	}
+
+	#make my friend
+	scope:the_doctor = {
+		
+		learn_court_langague_of = scope:the_starer
+		set_relation_friend = scope:the_starer
+
+	}
+
+	# send a toast
+	send_interface_toast = {
+		type = event_generic_neutral
+		title = msg_recruited_guest_to_court_interaction_title
+		left_icon = scope:the_doctor
+
+	}
 }
+
+# Make pure blooded / remove some bad genes
+# Should only be availible if you have one of the bad genes, or do not have pure blood.
+artifact_asclepius_fix_genes = {
+	scope:the_starer = {
+		if = {
+			limit = { has_trait = clubfooted }
+			remove_trait = clubfooted
+		}
+		else_if = {
+			limit = { has_trait = hunchbacked }
+			remove_trait = hunchbacked
+		}
+		else_if = {
+			limit = { has_trait = lisping }
+			remove_trait = lisping
+		}
+		else_if = {
+			limit = { has_trait = stuttering }
+			remove_trait = stuttering
+		}
+		# dwarf and giant are okay
+		else_if = {
+			limit = { has_trait = inbred }
+			remove_trait = inbred
+		}
+		else_if = {
+			limit = { has_trait = spindly }
+			remove_trait = spindly
+		}
+		#albino and scaly are okay
+		else_if = {
+			limit = { has_trait = wheezing }
+			remove_trait = wheezing
+		}
+		else_if = {
+			limit = { has_trait = bleeder }
+			remove_trait = bleeder
+		}
+		else = {
+			add_trait = pure_blooded
+		}
+	}
+}
+
 
 # Adds one level of good physique
 artifact_asclepius_pump_me_up = {
 	scope:the_starer = {
 		if = {
+			limit = { has_trait = weak }
+			remove_trait = weak
+		}
+		else_if = {
 			limit = { has_trait = physique_bad_1 }
 			remove_trait = physique_bad_1
 		}
@@ -63,21 +185,332 @@ artifact_asclepius_like_rabbits = {
 
 # take prozac (happy pills)
 artifact_asclepius_take_prozac = {
-	
+	scope:the_starer = {
+		else_if = {
+			limit = { has_trait = drunkard }
+			remove_trait = drunkard
+		}
+		else_if = {
+			limit = { has_trait = hashishiyah }
+			remove_trait = hashishiyah
+		}
+		else_if = {
+			limit = { has_trait = rakish }
+			remove_trait = rakish
+		}
+		else_if = {
+			limit = { has_trait = reclusive }
+			remove_trait = reclusive
+		}
+		else_if = {
+			limit = { has_trait = irritable }
+			remove_trait = irritable
+		}
+		else_if = {
+			limit = { has_trait = flagellant }
+			remove_trait = flagellant
+		}
+		else_if = {
+			limit = { has_trait = profligate }
+			remove_trait = profligate
+		}
+		else_if = {
+			limit = { has_trait = improvident }
+			remove_trait = improvident
+		}
+		else_if = {
+			limit = { has_trait = contrite }
+			remove_trait = contrite
+		}
+		else_if = {
+			limit = { has_trait = comfort_eater }
+			remove_trait = comfort_eater
+		}
+		else_if = {
+			limit = { has_trait = inappetetic }
+			remove_trait = inappetetic
+		}
+		# Journaller, confider, and athletic are okay
+		else_if = {
+			limit = { has_trait = depressed_1 }
+			remove_trait = depressed_1
+		}
+		else_if = {
+			limit = { has_trait = depressed_genetic }
+			remove_trait = depressed_genetic
+		}
+		else_if = {
+			limit = { has_trait = lunatic_1 }
+			remove_trait = lunatic_1
+		}
+		else_if = {
+			limit = { has_trait = lunatic_genetic }
+			remove_trait = lunatic_genetic
+		}
+		else_if = {
+			limit = { has_trait = possessed_1 }
+			remove_trait = possessed_1
+		}
+		else_if = {
+			limit = { has_trait = possessed_genetic }
+			remove_trait = possessed_genetic
+		}
+		else = {
+			add_stress = -300
+		}
+	}
 }
 
 artifact_asclepius_heal_me = {
-
-}
-
-artifact_asclepius_heal_consorts = {
-
+	scope:the_starer = {
+		if = {
+			limit = { has_trait = pneumonic }
+			remove_trait = pneumonic
+		}
+		else_if = {
+			limit = { has_trait = great_pox }
+			remove_trait = great_pox
+		}
+		else_if = {
+			limit = { has_trait = early_great_pox }
+			remove_trait = early_great_pox
+		}
+		else_if = {
+			limit = { has_trait = lovers_pox }
+			remove_trait = lovers_pox
+		}
+		else_if = {
+			limit = { has_trait = leper }
+			remove_trait = leper
+		}
+		else_if = {
+			limit = { has_trait = wounded_1 }
+			remove_trait = wounded_1
+			add_trait = scarred
+		}
+		else_if = {
+			limit = { has_trait = wounded_2 }
+			remove_trait = wounded_2
+			add_trait = wounded_1
+		}
+		else_if = {
+			limit = { has_trait = wounded_3 }
+			remove_trait = wounded_3
+			add_trait = wounded_2
+		}
+		else_if = {
+			limit = { has_trait = maimed }
+			remove_trait = maimed
+			add_trait = scarred
+		}
+		else_if = {
+			limit = { has_trait = one_eyed }
+			remove_trait = one_eyed
+			add_trait = scarred
+		}
+		else_if = {
+			limit = { has_trait = one_legged }
+			remove_trait = one_legged
+			add_trait = scarred
+		}
+		else_if = {
+			limit = { has_trait = disfigured }
+			remove_trait = disfigured
+			add_trait = scarred
+		}
+		else_if = {
+			limit = { has_trait = infirm }
+			remove_trait = infirm
+		}
+		else_if = {
+			limit = { has_trait = incapable }
+			remove_trait = incapable
+			add_trait = scarred
+		}
+		else_if = {
+			limit = { has_trait = gout_ridden }
+			remove_trait = gout_ridden
+		}
+		else_if = {
+			limit = { has_trait = consumption }
+			remove_trait = consumption
+		}
+		else_if = {
+			limit = { has_trait = cancer }
+			remove_trait = cancer
+		}
+		else_if = {
+			limit = { has_trait = typhus }
+			remove_trait = typhus
+		}
+		else_if = {
+			limit = { has_trait = bubonic_plague }
+			remove_trait = bubonic_plague
+		}
+		else_if = {
+			limit = { has_trait = smallpox }
+			remove_trait = smallpox
+		}
+		else_if = {
+			limit = { has_trait = sickly }
+			remove_trait = sickly
+		}
+		else_if = {
+			limit = { has_trait = blind }
+			remove_trait = blind
+			add_trait = one_eyed
+		}
+		else_if = {
+			limit = { has_trait = ill }
+			remove_trait = ill
+		}
+	}
 }
 
 artifact_asclepius_heal_court = {
-
+	scope:the_starer = {
+		every_courtier = {
+			if = {
+				limit = { has_trait = pneumonic }
+				remove_trait = pneumonic
+			}
+			else_if = {
+				limit = { has_trait = great_pox }
+				remove_trait = great_pox
+			}
+			else_if = {
+				limit = { has_trait = early_great_pox }
+				remove_trait = early_great_pox
+			}
+			else_if = {
+				limit = { has_trait = lovers_pox }
+				remove_trait = lovers_pox
+			}
+			else_if = {
+				limit = { has_trait = leper }
+				remove_trait = leper
+			}
+			else_if = {
+				limit = { has_trait = wounded_1 }
+				remove_trait = wounded_1
+				add_trait = scarred
+			}
+			else_if = {
+				limit = { has_trait = wounded_2 }
+				remove_trait = wounded_2
+				add_trait = wounded_1
+			}
+			else_if = {
+				limit = { has_trait = wounded_3 }
+				remove_trait = wounded_3
+				add_trait = wounded_2
+			}
+			else_if = {
+				limit = { has_trait = maimed }
+				remove_trait = maimed
+			}
+			else_if = {
+				limit = { has_trait = one_eyed }
+				remove_trait = one_eyed
+			}
+			else_if = {
+				limit = { has_trait = one_legged }
+				remove_trait = one_legged
+			}
+			else_if = {
+				limit = { has_trait = disfigured }
+				remove_trait = disfigured
+			}
+			else_if = {
+				limit = { has_trait = infirm }
+				remove_trait = infirm
+			}
+			else_if = {
+				limit = { has_trait = incapable }
+				remove_trait = incapable
+			}
+			else_if = {
+				limit = { has_trait = gout_ridden }
+				remove_trait = gout_ridden
+			}
+			else_if = {
+				limit = { has_trait = consumption }
+				remove_trait = consumption
+			}
+			else_if = {
+				limit = { has_trait = cancer }
+				remove_trait = cancer
+			}
+			else_if = {
+				limit = { has_trait = typhus }
+				remove_trait = typhus
+			}
+			else_if = {
+				limit = { has_trait = bubonic_plague }
+				remove_trait = bubonic_plague
+			}
+			else_if = {
+				limit = { has_trait = smallpox }
+				remove_trait = smallpox
+			}
+			else_if = {
+				limit = { has_trait = sickly }
+				remove_trait = sickly
+			}
+			else_if = {
+				limit = { has_trait = blind }
+				remove_trait = blind
+			}
+			else_if = {
+				limit = { has_trait = ill }
+				remove_trait = ill
+			}
+		}
+	}
 }
 
 artifact_asclepius_heal_stds = {
+	scope:the_starer = {
+		every_consort = {
+			if = {
+				limit = { has_trait = great_pox }
+				remove_trait = great_pox
+			}
+			else_if = {
+				limit = { has_trait = early_great_pox }
+				remove_trait = early_great_pox
+			}
+			else_if = {
+				limit = { has_trait = lovers_pox }
+				remove_trait = lovers_pox
+			}
+			else_if = {
+				limit = { has_trait = leper }
+				remove_trait = leper
+			}
+		}
+		every_relation = {
+			type = lover
+			type = soulmate
 
+			if = {
+				limit = { has_trait = great_pox }
+				remove_trait = great_pox
+			}
+			else_if = {
+				limit = { has_trait = early_great_pox }
+				remove_trait = early_great_pox
+			}
+			else_if = {
+				limit = { has_trait = lovers_pox }
+				remove_trait = lovers_pox
+			}
+			else_if = {
+				limit = { has_trait = leper }
+				remove_trait = leper
+			}
+
+
+		}
+	}
 }
