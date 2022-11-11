@@ -1,4 +1,4 @@
-﻿jolly_roger_build_ports_effect = {
+﻿artifact_jolly_roger_build_ports_effect = {
 
 	#desc = "Gives free ports."
 	#custom_tooltip = "Ports."
@@ -17,6 +17,57 @@
 			}
 		}
 	}
+}
+
+artifact_jolly_roger_train_me_effect = {
+	scope:the_waver = {
+		random_list = {
+			20 = {
+				trigger = { NOT = { has_trait = reaver }}
+				add_trait = reaver
+			}
+			20 = {
+				trigger = { NOT = { has_trait = viking }}
+				add_trait = viking
+			}
+			20 = {
+				trigger = { NOT = { has_trait = berserker }}
+				add_trait = berserker
+			}
+			10 = {
+				trigger = { NOT = { has_trait = shieldmaiden }}
+				add_trait = shieldmaiden
+			}
+			10 = {
+				trigger = { NOT = { has_trait = winter_soldier }}
+				add_trait = winter_soldier
+			}
+			10 = {
+				trigger = { NOT = { has_trait = blademaster_1 }}
+				add_trait = blademaster_1				
+			}
+			10 = {
+				trigger = { has_trait = blademaster_1 }
+				add_trait_force_tooltip = blademaster_2
+				remove_trait = blademaster_1
+				add_trait = blademaster_2			
+			}
+			5 = {
+				trigger = { has_trait = blademaster_3 }
+				add_trait_force_tooltip = blademaster_3
+				remove_trait = blademaster_2
+				add_trait = blademaster_3		
+			}
+			10 = {
+				trigger = { prowess < 90 }
+				add_prowess_skill = 10
+			}
+			5 = {
+				trigger = { prowess < 100 }
+				add_prowess_skill = 1
+			}
+		}
+	}	
 }
 
 jolly_roger_recruit_pirates_effect = {
@@ -252,6 +303,8 @@ jolly_roger_recruit_champions_effect = {
 			athletic = {}
 			diligent = {}
 			adventurer = {}
+			blademaster_1 = {}
+			blademaster_2 = {}
 			blademaster_3 = {}
 			physique_good_1 = {}
 			physique_good_2 = {}
@@ -277,5 +330,12 @@ jolly_roger_recruit_champions_effect = {
 		title = msg_recruited_guest_to_court_interaction_title
 		left_icon = scope:the_raider
 
+	}
+}
+
+# adds dread
+jolly_dread_effect = {
+	scope:the_waver = {
+		add_dread = 100
 	}
 }

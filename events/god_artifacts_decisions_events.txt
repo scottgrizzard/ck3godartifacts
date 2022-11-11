@@ -53,8 +53,6 @@ god_artifacts_decisions.0011 = {
 
 	desc = { #god_artifacts_decisions.0011.desc
 		first_valid = {
-
-			
 			triggered_desc = {
 				trigger = { global_var:jolly_roger_use_counter = 1 }
 				desc = god_artifacts_decisions.0011.desc.01
@@ -106,17 +104,12 @@ god_artifacts_decisions.0011 = {
 		}
 	}
 
-
-
-
 	left_portrait = {
 		character = root
 		animation = war_attacker
 	}
 	
 	override_background = { event_background = fp1_beached_longships }
-
-
 
 	# Give the Piracy Modifier... Time to Go a Viking!
 	option = {
@@ -164,18 +157,10 @@ god_artifacts_decisions.0011 = {
 		}
 
 		trigger = {
-			NOT = { scope:the_waver ={ has_trait = reaver } }
-			NOT = { scope:the_waver ={ has_trait = viking } }
-			NOT = { scope:the_waver ={ has_trait = berserker } }
-			NOT = { scope:the_waver ={ has_trait = shieldmaiden } }
-			NOT = { scope:the_waver ={ has_trait = winter_soldier } }
+			artifact_jolly_roger_train_me_trigger = yes
 		}
 
-		add_trait = reaver
-		add_trait = viking
-		add_trait = berserker	
-		add_trait = shieldmaiden
-		add_trait = winter_soldier
+		artifact_jolly_roger_train_me_effect = yes
 		
 	}
 
@@ -221,11 +206,16 @@ god_artifacts_decisions.0011 = {
 	option = {
 		name = god_artifacts_decisions.0011.f
 		
+		#do not show if you have no truces
+		trigger = {
+			artifact_jolly_roger_cancel_truces_trigger = yes
+		}
+
 		every_truce_target = { 
 			save_temporary_scope_as = dude
 			scope:the_waver = { cancel_truce_one_way = scope:dude }
 		}
-		#do not show if you have no truces
+		
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -258,13 +248,44 @@ god_artifacts_decisions.0011 = {
 	option = {
 		name = god_artifacts_decisions.0011.h
 
+		trigger = {
+			artifact_jolly_roger_build_ports_trigger = yes
+		}
+
 		ai_chance = {
 			#Doesn't especially matter.
 			base = 100
 		}
 		
-		jolly_roger_build_ports_effect = yes
+		artifact_jolly_roger_build_ports_effect = yes
 
+	}
+
+	# Add Dread
+	option = {
+		name = god_artifacts_decisions.0011.i
+		
+		trigger = {
+			dread < 100
+		}
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+		
+		jolly_dread_effect = yes
+
+	}
+
+	#	never mind
+	option = {
+		name = god_artifacts_decisions.never_mind
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
 	}
 
 }
@@ -279,7 +300,7 @@ god_artifacts_decisions.0011 = {
 #	- Make fecund artifact_asclepius_like_rabbits
 #	- Heal my court (remove deseases) artifact_asclepius_heal_court
 #	- Remove stds from lovers, consorts, etc. artifact_asclepius_heal_stds
-#	- Teach me
+#	- Teach me artifact_asclepius_teach_me
 god_artifacts_decisions.0021 = {
 	type = character_event
 
@@ -308,7 +329,7 @@ god_artifacts_decisions.0021 = {
 	option = {
 		name = god_artifacts_decisions.0021.a
 
-		artifact_asclepius_recruit_doctor = yes
+		artifact_asclepius_recruit_doctor_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -321,35 +342,12 @@ god_artifacts_decisions.0021 = {
 		name = god_artifacts_decisions.0021.b
 
 		trigger = {
-			OR = { # you should have something worth curing
-				scope:the_starer = { has_trait = pneumonic }
-				scope:the_starer = { has_trait = great_pox }
-				scope:the_starer = { has_trait = early_great_pox }
-				scope:the_starer = { has_trait = lovers_pox }
-				scope:the_starer = { has_trait = leper }
-				scope:the_starer = { has_trait = wounded_1 }
-				scope:the_starer = { has_trait = wounded_2 }
-				scope:the_starer = { has_trait = wounded_3 }
-				scope:the_starer = { has_trait = maimed }
-				scope:the_starer = { has_trait = one_eyed }
-				scope:the_starer = { has_trait = one_legged }
-				scope:the_starer = { has_trait = disfigured }
-				scope:the_starer = { has_trait = infirm }
-				scope:the_starer = { has_trait = incapable }
-				scope:the_starer = { has_trait = gout_ridden }
-				scope:the_starer = { has_trait = consumption }
-
-				scope:the_starer = { has_trait = cancer }
-				scope:the_starer = { has_trait = typhus }
-				scope:the_starer = { has_trait = bubonic_plague }
-				scope:the_starer = { has_trait = smallpox }
-				scope:the_starer = { has_trait = sickly }
-				scope:the_starer = { has_trait = blind }
-				scope:the_starer = { has_trait = ill }
-			}
+			# you should have something worth curing
+			artifact_asclepius_heal_me_trigger = yes
+			
 		}
 
-		artifact_asclepius_heal_me = yes
+		artifact_asclepius_heal_me_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -362,29 +360,10 @@ god_artifacts_decisions.0021 = {
 		name = god_artifacts_decisions.0021.c
 
 		trigger = {
-			OR = { # you should have something worth curing
-				scope:the_starer = { has_trait = drunkard }
-				scope:the_starer = { has_trait = hashishiyah }
-				scope:the_starer = { has_trait = rakish }
-				scope:the_starer = { has_trait = reclusive }
-				scope:the_starer = { has_trait = irritable }
-				scope:the_starer = { has_trait = flagellant }
-				scope:the_starer = { has_trait = profligate }
-				scope:the_starer = { has_trait = improvident }
-				scope:the_starer = { has_trait = contrite }
-				scope:the_starer = { has_trait = comfort_eater }
-				scope:the_starer = { has_trait = inappetetic }
-				scope:the_starer = { has_trait = depressed_1 }
-				scope:the_starer = { has_trait = depressed_genetic }
-				scope:the_starer = { has_trait = lunatic_1 }
-				scope:the_starer = { has_trait = lunatic_genetic }
-				scope:the_starer = { has_trait = possessed_1 }
-				scope:the_starer = { has_trait = possessed_genetic }
-				scope:the_starer = { stress_level > 0 }
-			}
+			artifact_asclepius_take_prozac_trigger = yes
 		}
 
-		artifact_asclepius_take_prozac = yes
+		artifact_asclepius_take_prozac_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -397,21 +376,10 @@ god_artifacts_decisions.0021 = {
 		name = god_artifacts_decisions.0021.d
 
 		trigger = {
-			OR = { # you should have something worth curing
-				scope:the_starer = { has_trait = clubfooted }
-				scope:the_starer = { has_trait = hunchbacked }
-				scope:the_starer = { has_trait = lisping }
-				scope:the_starer = { has_trait = stuttering }
-				scope:the_starer = { has_trait = inbred }
-				scope:the_starer = { has_trait = spindly }
-				scope:the_starer = { has_trait = wheezing }
-				scope:the_starer = { has_trait = bleeder }
-	
-				NOT = { scope:the_starer = { has_trait = pure_blooded } }
-			}
+			artifact_asclepius_fix_genes_trigger = yes
 		}
 
-		artifact_asclepius_fix_genes = yes
+		artifact_asclepius_fix_genes_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -424,13 +392,10 @@ god_artifacts_decisions.0021 = {
 		name = god_artifacts_decisions.0021.e
 
 		trigger = {
-			OR = { # you should not already be superman
-				NOT = { scope:the_starer = { has_trait = physique_good_3 } }
-				NOT = { scope:the_starer = { has_trait = strong } }	
-			}
+			artifact_asclepius_pump_me_up_trigger = yes
 		}
 
-		artifact_asclepius_pump_me_up = yes
+		artifact_asclepius_pump_me_up_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -438,19 +403,15 @@ god_artifacts_decisions.0021 = {
 		}
 	}
 
-	# Make fecund artifact_asclepius_like_rabbits
+	# Make fecund artifact_asclepius_like_rabbits_effect
 	option = {
 		name = god_artifacts_decisions.0021.f
 
 		trigger = {
-			OR = { # you should not already be superman
-				scope:the_starer = { has_trait = infertile }
-				scope:the_starer = { has_trait = impotent }
-				NOT = { scope:the_starer = { has_trait = fecund } }	
-			}
+			artifact_asclepius_like_rabbits_trigger = yes
 		}
 
-		artifact_asclepius_like_rabbits = yes
+		artifact_asclepius_like_rabbits_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -463,39 +424,10 @@ god_artifacts_decisions.0021 = {
 		name = god_artifacts_decisions.0021.g
 
 		trigger = { # someone should need curing
-			scope:the_starer = {
-				any_courtier_or_guest = {
-					OR = { 
-						has_trait = pneumonic 
-						has_trait = great_pox 
-						has_trait = early_great_pox 
-						has_trait = lovers_pox 
-						has_trait = leper 
-						has_trait = wounded_1 
-						has_trait = wounded_2
-						has_trait = wounded_3
-						has_trait = maimed
-						has_trait = one_eyed
-						has_trait = one_legged
-						has_trait = disfigured
-						has_trait = infirm
-						has_trait = incapable
-						has_trait = gout_ridden
-						has_trait = consumption
-		
-						has_trait = cancer
-						has_trait = typhus
-						has_trait = bubonic_plague
-						has_trait = smallpox
-						has_trait = sickly
-						has_trait = blind
-						has_trait = ill
-					}
-				}
-			} 	
+			artifact_asclepius_heal_court_trigger = yes
 		}
 
-		artifact_asclepius_heal_court = yes
+		artifact_asclepius_heal_court_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -508,32 +440,10 @@ god_artifacts_decisions.0021 = {
 		name = god_artifacts_decisions.0021.h
 
 		trigger = { # someone should need curing
-			scope:the_starer = {
-				OR = {
-					any_relation = {
-						type = lover
-						type = soulmate
-
-						OR = {
-							has_trait = great_pox
-							has_trait = early_great_pox
-							has_trait = lovers_pox
-							has_trait = leper
-						}
-					}
-					any_consort = {
-						OR = {
-							has_trait = great_pox
-							has_trait = early_great_pox
-							has_trait = lovers_pox
-							has_trait = leper
-						}
-					}
-				}
-			} 	
+			artifact_asclepius_heal_stds_trigger = yes
 		}
 
-		artifact_asclepius_heal_stds = yes
+		artifact_asclepius_heal_stds_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.
@@ -545,15 +455,11 @@ god_artifacts_decisions.0021 = {
 	option = {
 		name = god_artifacts_decisions.0021.i
 
-		trigger = {
-			OR = { # you should have something worth curing
-				NOT = { scope:the_starer = { has_trait = physician_3 } }
-				NOT = { scope:the_starer = { has_trait = lifestyle_herbalist } }
-				NOT = { scope:the_starer = { has_trait = lifestyle_gardener } }
-			}
+		trigger = { # Have something worth learining
+			artifact_asclepius_teach_me_trigger = yes
 		}
 
-		artifact_asclepius_teach_me = yes
+		artifact_asclepius_teach_me_effect = yes
 
 		ai_chance = {
 			#Doesn't especially matter.

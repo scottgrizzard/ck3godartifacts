@@ -1,0 +1,84 @@
+﻿# Make sure we don't already have all the military traits
+artifact_hannibal_teach_me_trigger = {
+	scope:the_starer = {
+		NOR = {
+			has_trait = education_martial_4
+			has_trait = logistician
+			has_trait = military_engineer
+			has_trait = aggressive_attacker
+			has_trait = unyielding_defender
+			has_trait = forder
+			has_trait = flexible_leader
+			has_trait = desert_warrior
+			has_trait = jungle_stalker
+			has_trait = reaver
+			has_trait = reckless
+			has_trait = holy_warrior
+			has_trait = open_terrain_expert
+			has_trait = rough_terrain_expert
+			has_trait = forest_fighter
+			has_trait = organizer
+			has_trait = winter_soldier
+			has_trait = faith_warrior
+			has_trait = viking
+			has_trait = warlike_court_2
+			has_perk = strategist_perk
+			has_perk = overseer_perk
+			has_perk = gallant_perk
+		}
+		martial < 100
+	}
+}
+
+artifact_hannibal_build_camps_trigger = {
+	scope:the_starer = {
+		any_sub_realm_county = {
+			any_county_province = {
+				OR = {
+					AND = {
+						# could build longhouses
+						has_holding_type = tribal_holding
+						NOT = { has_building_or_higher = longhouses_01 }
+						NOT = { free_building_slots = 0 }
+					}
+					AND = {
+						# could build war camps
+						has_holding_type = tribal_holding
+						NOT = { has_building_or_higher = war_camps_01 }
+						NOT = { free_building_slots = 0 }
+					}					
+					AND = {
+						# Military Camps
+						NOT = { has_building_or_higher = military_camps_01 }
+						building_military_camps_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					AND = {
+						# Regimental Grounds
+						NOT = { has_building_or_higher = regimental_grounds_01 }
+						building_regimental_grounds_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }		
+					}
+					AND = {
+						# Barracks
+						NOT = { has_building_or_higher = barracks_01 }
+						building_barracks_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					AND = {
+						# Camel Farms
+						NOT = { has_building_or_higher = camel_farms_01 }
+						building_camel_farms_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					AND = {
+						# Elephant Pens
+						NOT = { has_building_or_higher = elephant_pens_01 }
+						building_elephant_pens_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }	
+					}
+				}
+			}
+		}
+	}
+}

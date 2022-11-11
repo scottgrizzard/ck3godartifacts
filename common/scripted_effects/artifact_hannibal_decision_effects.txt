@@ -1,0 +1,396 @@
+﻿# add general
+artifact_hannibal_recruit_general_effect = {
+	create_character = {
+
+		age = { 16 25 }
+		
+		gender_female_chance = root_soldier_female_chance
+		
+		save_scope_as = the_general
+		
+		#good general traits
+		trait = logistician
+		trait = shieldmaiden
+		trait = strategist
+		trait = education_martial_4
+		
+		# major general traits
+		random_traits_list = {
+			count = 5
+			military_engineer = {}
+			aggressive_attacker = {}
+			unyielding_defender = {}
+			forder = {}
+			flexible_leader = {}
+			desert_warrior = {}
+			jungle_stalker = {}
+			reaver = {}
+			reckless = {}
+			holy_warrior = {}
+			open_terrain_expert = {}
+			rough_terrain_expert = {}
+			forest_fighter = {}
+			organizer = {}
+			winter_soldier = {}
+			faith_warrior = {}
+			pilgrim = {}
+			viking = {}
+			berserker = {}
+			blademaster_1 = {}
+			blademaster_2 = {}
+			blademaster_3 = {}
+		}
+		
+		random_traits_list = {
+			count = 1
+			intellect_good_1 = {}
+			intellect_good_2 = {}
+			intellect_good_3 = {}
+			shrewd = {}
+		}
+
+
+		# personality
+		trait = content
+		trait = loyal
+		random_traits_list = {
+			count = 3
+			reveler_1 = {}
+			hunter_1 = {}
+			temperate = {}
+			lustful = {}
+			gluttonous = {}
+			patient = {}
+			brave = {}
+			diligent = {}
+			calm = {}
+			gregarious = {}
+			just = {}
+			wrathful = {}
+			arrogant = {}
+			humble = {}
+			honest = {}
+			cynical = {}
+			zealous = {}
+			compassionate = {}
+			vengeful = {}
+			athletic = {}
+			forgiving = {}
+			poet = {}
+		}
+
+		# give some nice base stats
+		martial = { 10 20 }
+		diplomacy = { 0 5 }
+		intrigue = { 0 5 }
+		stewardship = { 0 10 }
+		learning = { 0 10 }
+		prowess = { 5 20 } 
+		
+		employer = scope:the_starer
+		dynasty = none
+
+	}
+
+	#make my friend
+	hidden_effect = {
+		scope:the_general = {
+			learn_language_of_culture = scope:the_starer.culture
+			set_relation_friend = scope:the_starer
+		}
+
+	}
+
+	# send a toast
+	send_interface_toast = {
+		type = event_generic_neutral
+		title = msg_recruited_guest_to_court_interaction_title
+		left_icon = scope:the_general
+
+	}
+}
+
+# add military traits
+artifact_hannibal_teach_me_effect = {
+	scope:the_starer = {
+		random_list = {
+			50 = {
+				trigger = {
+					NOT = { has_trait = education_martial_4 }
+					NOT = { has_trait = education_martial_3 }
+					NOT = { has_trait = education_martial_2 }
+					NOT = { has_trait = education_martial_1 }
+				}
+				add_trait = education_martial_1
+			}
+			40 = {
+				trigger = {
+					has_trait = education_martial_1 
+				}
+				# can you put a custom tooltip here about upgrading your martial education?
+				add_trait_force_tooltip = { education_martial_2 }
+				hidden_effect = { remove_trait = education_martial_1 }
+				add_trait = education_martial_2
+			}
+			30 = {
+				trigger = {
+					has_trait = education_martial_2 
+				}
+				add_trait_force_tooltip = { education_martial_3 }
+				hidden_effect = { remove_trait = education_martial_2 }
+				add_trait = education_martial_3
+			}			
+			20 = {
+				trigger = {
+					has_trait = education_martial_3 
+				}
+				add_trait_force_tooltip = { education_martial_4 }
+				hidden_effect = { remove_trait = education_martial_3 }
+				add_trait = education_martial_4
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = logistician }}
+				add_trait = logistician
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = military_engineer }}
+				add_trait = military_engineer
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = aggressive_attacker }}
+				add_trait = aggressive_attacker
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = unyielding_defender }}
+				add_trait = unyielding_defender
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = forder }}
+				add_trait = forder
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = flexible_leader }}
+				add_trait = flexible_leader
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = desert_warrior }}
+				add_trait = desert_warrior
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = jungle_stalker }}
+				add_trait = jungle_stalker
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = reaver }}
+				add_trait = reaver
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = reckless }}
+				add_trait_force_tooltip = { reckless }
+				hidden_effect = { remove_trait = cautious_leader }				
+				add_trait = reckless
+			}
+
+			10 = { 
+				trigger = { NOT = { has_trait = holy_warrior }}
+				add_trait = holy_warrior
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = open_terrain_expert }}
+				add_trait = open_terrain_expert
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = rough_terrain_expert }}
+				add_trait = rough_terrain_expert
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = forest_fighter }}
+				add_trait = forest_fighter
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = organizer }}
+				add_trait = organizer
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = winter_soldier }}
+				add_trait = winter_soldier
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = faith_warrior }}
+				add_trait = faith_warrior
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = viking }}
+				add_trait = viking
+			}
+			10 = { 
+				trigger = { NOT = { has_trait = warlike_court_2 }}
+				add_trait = warlike_court_2
+			}
+			30 = { 
+				trigger = { martial < 90 }
+				add_martial_skill = 5
+			}
+			50 = { 
+				trigger = { martial < 95 }
+				add_martial_skill = 2
+			}
+			100 = { 
+				trigger = { martial < 100 }
+				add_martial_skill = 1
+			}						
+			100 = {
+				trigger = {
+					NOT = { has_perk = strategist_perk }
+					NOT = { has_perk = overseer_perk }
+					NOT = { has_perk = gallant_perk }
+				}
+				add_martial_lifestyle_perk_points = 1
+			}
+
+		}
+	}
+}
+
+# add elephant unit
+artifact_hannibal_recruit_elephants_effect = {
+	spawn_army = {
+		levies = 0
+		
+		men_at_arms = {
+			type = war_elephant
+			stacks = 3
+		}
+		men_at_arms = {
+			type = praetorian
+			stacks = 3
+		}
+		men_at_arms = {
+			type = caballero
+			stacks = 2
+		}
+		men_at_arms = {
+			type = cataphract
+			stacks = 2
+		}		
+		location = scope:the_waver.capital_province
+		name = hannibal_troops.1
+
+		uses_supply = no
+		inheritable = yes
+
+	}
+}
+
+# add barracks and camps
+artifact_hannibal_build_camps_effect = {
+	scope:the_starer = {
+		every_sub_realm_county = {
+			every_county_province = {
+				# Tribals first
+				if = {
+					limit = {
+						has_holding_type = tribal_holding				
+					}
+					if = {
+						limit = {
+							NOT = { has_building_or_higher = longhouses_01 }
+							NOT = { free_building_slots = 0 }
+						}
+						add_building = longhouses_02
+					}
+					if = {
+						limit = {
+							NOT = { has_building_or_higher = war_camps_01 }
+							NOT = { free_building_slots = 0 }
+						}
+						add_building = war_camps_02
+					}
+				}
+
+				# Military Camps
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = military_camps_01 }
+						building_military_camps_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						OR = {
+							limit = { free_building_slots = 0 }
+							building_slots < 6
+						}
+						add_building_slot = 1
+					}
+					add_building = military_camps_02
+				}
+
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = regimental_grounds_01 }
+						building_regimental_grounds_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						OR = {
+							limit = { free_building_slots = 0 }
+							building_slots < 6
+						}
+						add_building_slot = 1
+					}
+					add_building = regimental_grounds_02
+				}
+
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = barracks_01 }
+						building_barracks_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						OR = {
+							limit = { free_building_slots = 0 }
+							building_slots < 6
+						}
+						add_building_slot = 1
+					}
+					add_building = barracks_02
+				}
+
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = camel_farms_01 }
+						building_camel_farms_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						OR = {
+							limit = { free_building_slots = 0 }
+							building_slots < 6
+						}
+						add_building_slot = 1
+					}
+					add_building = camel_farms_02
+				}
+
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = elephant_pens_01 }
+						building_elephant_pens_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						OR = {
+							limit = { free_building_slots = 0 }
+							building_slots < 6
+						}
+						add_building_slot = 1
+					}
+					add_building = elephant_pens_02
+				}
+			}
+		}
+	}
+}
+
+# improve my marshall

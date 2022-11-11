@@ -1,0 +1,36 @@
+﻿artifact_jolly_roger_build_ports_trigger = {
+	# somewhere needs a port
+	scope:the_waver = {
+		any_sub_realm_county = {
+			any_county_province = {
+				building_common_tradeport_requirement_terrain = yes
+				building_requirement_castle_city_church = { LEVEL = 01 }				## does not have tradeport
+				NOT = { has_building_or_higher = common_tradeport_01 }
+			}
+		}
+	}
+}
+
+artifact_jolly_roger_train_me_trigger = {
+	scope:the_waver = {
+		NOT = { has_trait = reaver }
+		NOT = { has_trait = viking }
+		NOT = { has_trait = berserker }
+		NOT = { has_trait = shieldmaiden }
+		NOT = { has_trait = winter_soldier }
+		NOT = { has_trait = blademaster_3 }
+		prowess < 100
+	}
+}
+
+#artifact_jolly_roger_legacy_of_piracy_trigger = {
+#
+#}
+
+artifact_jolly_roger_cancel_truces_trigger = {
+	scope:the_waver = {
+		any_truce_target = {
+			realm_size > 0 # should always return true, if the character has any truce targets.
+		}
+	}
+}

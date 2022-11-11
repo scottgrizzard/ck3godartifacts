@@ -19,9 +19,6 @@
 	#unlock_maa = varangian_veterans
 	#unlock_maa = jomsviking_pirates
 
-	#These are done with an event
-	#custom = unlocks_naval_raiding
-	#custom = unlocks_sailable_major_rivers
 }
 
 artifact_horse_ring_modifier = {
