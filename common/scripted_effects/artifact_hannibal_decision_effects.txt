@@ -393,4 +393,151 @@ artifact_hannibal_build_camps_effect = {
 	}
 }
 
-# improve my marshall
+# improve my marshal
+artifact_hannibal_improve_marshal_effect = {
+	# add martial, or add a marshal effect
+	
+	scope:the_starer = {
+		# get marshal
+		cp:councillor_marshal = {
+			random_list = {
+				50 = {
+					trigger = {
+						NOT = { has_trait = education_martial_4 }
+						NOT = { has_trait = education_martial_3 }
+						NOT = { has_trait = education_martial_2 }
+						NOT = { has_trait = education_martial_1 }
+					}
+					add_trait = education_martial_1
+				}
+				40 = {
+					trigger = {
+						has_trait = education_martial_1 
+					}
+					# can you put a custom tooltip here about upgrading your martial education?
+					add_trait_force_tooltip = { education_martial_2 }
+					hidden_effect = { remove_trait = education_martial_1 }
+					add_trait = education_martial_2
+				}
+				30 = {
+					trigger = {
+						has_trait = education_martial_2 
+					}
+					add_trait_force_tooltip = { education_martial_3 }
+					hidden_effect = { remove_trait = education_martial_2 }
+					add_trait = education_martial_3
+				}			
+				20 = {
+					trigger = {
+						has_trait = education_martial_3 
+					}
+					add_trait_force_tooltip = { education_martial_4 }
+					hidden_effect = { remove_trait = education_martial_3 }
+					add_trait = education_martial_4
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = logistician }}
+					add_trait = logistician
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = military_engineer }}
+					add_trait = military_engineer
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = aggressive_attacker }}
+					add_trait = aggressive_attacker
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = unyielding_defender }}
+					add_trait = unyielding_defender
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = forder }}
+					add_trait = forder
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = flexible_leader }}
+					add_trait = flexible_leader
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = desert_warrior }}
+					add_trait = desert_warrior
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = jungle_stalker }}
+					add_trait = jungle_stalker
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = reaver }}
+					add_trait = reaver
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = reckless }}
+					add_trait_force_tooltip = { reckless }
+					hidden_effect = { remove_trait = cautious_leader }				
+					add_trait = reckless
+				}
+	
+				10 = { 
+					trigger = { NOT = { has_trait = holy_warrior }}
+					add_trait = holy_warrior
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = open_terrain_expert }}
+					add_trait = open_terrain_expert
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = rough_terrain_expert }}
+					add_trait = rough_terrain_expert
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = forest_fighter }}
+					add_trait = forest_fighter
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = organizer }}
+					add_trait = organizer
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = winter_soldier }}
+					add_trait = winter_soldier
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = faith_warrior }}
+					add_trait = faith_warrior
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = viking }}
+					add_trait = viking
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = warlike_court_2 }}
+					add_trait = warlike_court_2
+				}
+				30 = { 
+					trigger = { martial < 90 }
+					add_martial_skill = 5
+				}
+				50 = { 
+					trigger = { martial < 95 }
+					add_martial_skill = 2
+				}
+				100 = { 
+					trigger = { martial < 100 }
+					add_martial_skill = 1
+				}
+				1 = {} # Nothing, just in case there are mods that affect the councillor position in some weird way.
+			}
+		}
+	}
+}
+
+# Finish Marshal Task
+artifact_hannibal_marshal_finish_effect = {
+	scope:the_starer = {
+		# get marshal
+		cp:councillor_marshal = {
+			finish_council_task = yes
+		}
+	}
+}

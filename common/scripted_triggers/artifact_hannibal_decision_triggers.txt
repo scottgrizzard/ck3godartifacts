@@ -82,3 +82,44 @@ artifact_hannibal_build_camps_trigger = {
 		}
 	}
 }
+
+artifact_hannibal_improve_marshal_trigger = {
+	scope:the_starer = {
+		exists = cp:councillor_marshal
+		cp:councillor_marshal = {
+			NOR = {
+				has_trait = education_martial_4
+				has_trait = logistician
+				has_trait = military_engineer
+				has_trait = aggressive_attacker
+				has_trait = unyielding_defender
+				has_trait = forder
+				has_trait = flexible_leader
+				has_trait = desert_warrior
+				has_trait = jungle_stalker
+				has_trait = reaver
+				has_trait = reckless
+				has_trait = holy_warrior
+				has_trait = open_terrain_expert
+				has_trait = rough_terrain_expert
+				has_trait = forest_fighter
+				has_trait = organizer
+				has_trait = winter_soldier
+				has_trait = faith_warrior
+				has_trait = viking
+				has_trait = warlike_court_2
+			}
+			martial < 100
+		}
+	}
+}
+
+# Finish increase control
+artifact_hannibal_marshal_finish_trigger = {
+	scope:the_starer = {
+		exists = cp:councillor_marshal
+		cp:councillor_marshal = {
+			is_performing_council_task = task_increase_control
+		}
+	}
+}

@@ -137,10 +137,7 @@ god_artifacts_decisions.0011 = {
 	option = {
 		name = god_artifacts_decisions.0011.b
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
 
 		jolly_roger_recruit_pirates_effect = yes
 	}
@@ -151,10 +148,8 @@ god_artifacts_decisions.0011 = {
 
 		# if you have all these traits, do not show
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 
 		trigger = {
 			artifact_jolly_roger_train_me_trigger = yes
@@ -170,10 +165,8 @@ god_artifacts_decisions.0011 = {
 		
 		jolly_roger_recruit_champions_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# give stolen city modifier to capital
@@ -196,10 +189,8 @@ god_artifacts_decisions.0011 = {
 			}
 		}
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# cancel truces
@@ -211,37 +202,23 @@ god_artifacts_decisions.0011 = {
 			artifact_jolly_roger_cancel_truces_trigger = yes
 		}
 
-		every_truce_target = { 
-			save_temporary_scope_as = dude
-			scope:the_waver = { cancel_truce_one_way = scope:dude }
-		}
-		
+		artifact_jolly_roger_cancel_truces_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# Get first tier dynasty perks for raiders
 	option = {
 		name = god_artifacts_decisions.0011.g
 		
-		dynasty = {
-			add_dynasty_perk = fp1_adventure_legacy_1
-			add_dynasty_perk = fp1_pillage_legacy_1		
-		}
+		artifact_jolly_roger_add_dynasty_perks_effect = yes
 
 		# do not show if you already have them
-
 		trigger = {
-			NOT = {dynasty = {has_dynasty_perk = fp1_adventure_legacy_1}}
-			NOT = {dynasty = {has_dynasty_perk = fp1_pillage_legacy_1}}
+			artifact_jolly_roger_add_dynasty_perks_trigger = yes
 		}
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
 	}
 
 	# Build Ports
@@ -252,10 +229,7 @@ god_artifacts_decisions.0011 = {
 			artifact_jolly_roger_build_ports_trigger = yes
 		}
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
 		
 		artifact_jolly_roger_build_ports_effect = yes
 
@@ -269,23 +243,17 @@ god_artifacts_decisions.0011 = {
 			dread < 100
 		}
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
 		
 		jolly_dread_effect = yes
-
 	}
 
 	#	never mind
 	option = {
 		name = god_artifacts_decisions.never_mind
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 }
@@ -323,7 +291,7 @@ god_artifacts_decisions.0021 = {
 		animation = personality_content
 	}
 	
-	override_background = { event_background = study }
+	override_background = { event_background = physicians_study }
 
 	# Recruit doctor (create character) artifact_asclepius_recruit_doctor
 	option = {
@@ -331,10 +299,8 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_recruit_doctor_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# Heal me (all deseases and injuries) artifact_asclepius_heal_me
@@ -349,10 +315,8 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_heal_me_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# Fix Mental Issies artifact_asclepius_take_prozac
@@ -365,10 +329,8 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_take_prozac_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	#Fix Genetic Issues
@@ -381,10 +343,8 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_fix_genes_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# Make my physique better (remove _bad, then upgrade _good each time) artifact_asclepius_pump_me_up
@@ -397,10 +357,8 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_pump_me_up_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# Make fecund artifact_asclepius_like_rabbits_effect
@@ -413,10 +371,8 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_like_rabbits_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# Heal my court (remove deseases) artifact_asclepius_heal_court
@@ -429,10 +385,8 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_heal_court_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	# Remove stds from lovers, consorts, etc. artifact_asclepius_heal_stds
@@ -445,10 +399,8 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_heal_stds_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}	
 	
 	# Teach me physician stuff
@@ -461,18 +413,109 @@ god_artifacts_decisions.0021 = {
 
 		artifact_asclepius_teach_me_effect = yes
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
-		}
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 
 	option = {
 		name = god_artifacts_decisions.never_mind
 
-		ai_chance = {
-			#Doesn't especially matter.
-			base = 100
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
+	}
+}
+
+## The Skull of Hannibal
+#	Options
+#	- Recruit general
+#	- Teach Me
+#	- Recruit War Elephants
+#	- Add Barracks and Camps
+#	- Improve Marshal
+#	- Finish Marshal Task
+#	- Never Mind
+god_artifacts_decisions.0031 = {
+	type = character_event
+
+	title = god_artifacts_decisions.0031.t
+	desc = god_artifacts_decisions.0031.desc
+
+	immediate = {
+		play_music_cue = "mx_cue_positive_effect"
+	}
+
+	theme = war
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	
+	override_background = { event_background = sitting_room }
+
+	# Recruit doctor (create character) artifact_asclepius_recruit_doctor
+	option = {
+		name = god_artifacts_decisions.0031.a
+
+		artifact_asclepius_recruit_doctor_effect = yes
+
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
+	}
+
+	# Recruit War Elephants
+	option = {
+		name = god_artifacts_decisions.0031.b
+
+		artifact_hannibal_recruit_elephants_effect = yes
+
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
+	}	
+
+	# Build Camps and Barracks
+	option = {
+		name = god_artifacts_decisions.0031.c
+
+		trigger = {
+			artifact_hannibal_build_camps_trigger = yes
 		}
+
+		artifact_hannibal_build_camps_effect = yes
+
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	# Improve my Marshal
+	option = {
+		name = god_artifacts_decisions.0031.d
+
+		trigger = {
+			artifact_hannibal_improve_marshal_trigger = yes
+		}
+
+		artifact_hannibal_improve_marshal_effect = yes
+
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	# Marshal finish task (Hurry my Marshal)
+	option = {
+		name = god_artifacts_decisions.0031.e
+
+		trigger = {
+			artifact_hannibal_marshal_finish_trigger = yes
+		}
+
+		artifact_hannibal_marshal_finish_effect = yes
+
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}	
+
+
+	option = {
+		name = god_artifacts_decisions.never_mind
+
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
 	}
 }

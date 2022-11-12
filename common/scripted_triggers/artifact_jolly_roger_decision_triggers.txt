@@ -19,6 +19,7 @@ artifact_jolly_roger_train_me_trigger = {
 		NOT = { has_trait = shieldmaiden }
 		NOT = { has_trait = winter_soldier }
 		NOT = { has_trait = blademaster_3 }
+		NOT = { has_trait = education_martial_prowess_4 }
 		prowess < 100
 	}
 }
@@ -32,5 +33,12 @@ artifact_jolly_roger_cancel_truces_trigger = {
 		any_truce_target = {
 			realm_size > 0 # should always return true, if the character has any truce targets.
 		}
+	}
+}
+
+artifact_jolly_roger_add_dynasty_perks_trigger = {
+	scope:the_waver.dynasty ={
+		has_dynasty_perk = fp1_adventure_legacy_1
+		has_dynasty_perk = fp1_pillage_legacy_1
 	}
 }

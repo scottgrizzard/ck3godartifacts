@@ -1,0 +1,29 @@
+﻿## Consult the Rod of Asclepius
+#  @author Scott Grizzard <scott@scottgrizzard.com>
+
+consult_hannibal_skull_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+
+	ai_check_interval = 0
+
+	desc = consult_hannibal_skull_decision_desc
+	selection_tooltip = consult_hannibal_skull_decision_tooltip
+
+	is_shown = {
+		any_character_artifact = {
+			has_artifact_modifier = artifact_hannibal_modifier
+		}
+	}
+
+	is_valid = {
+		any_character_artifact = {
+			has_artifact_modifier = artifact_hannibal_modifier
+		}
+	}
+
+	effect = {
+		save_scope_as = the_starer
+
+		trigger_event = { id = god_artifacts_decisions.0031 }
+	}
+}

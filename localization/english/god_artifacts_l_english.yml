@@ -59,3 +59,12 @@ god_artifacts_decisions.0021.g: "Heal Court"
 god_artifacts_decisions.0021.h: "Heal Partner STD's"
 god_artifacts_decisions.0021.i: "Teach me, O Asclepius"
 god_artifacts_decisions.never_mind: "Never Mind"
+
+god_artifacts_decisions.0031.t: "Talk to Hannibal's Skull"
+god_artifacts_decisions.0031.desc: "Strangely, Hannibal talks back accross the ages."
+
+god_artifacts_decisions.0031.a: "Recruit New General"
+god_artifacts_decisions.0031.b: "Recruit War Elephants"
+god_artifacts_decisions.0031.c: "Build Barracks and Camps"
+god_artifacts_decisions.0031.d: "Improve my Marshal"
+god_artifacts_decisions.0031.e: "Hurry my Marshal"
