@@ -13,14 +13,16 @@
 
 artifact_jolly_roger_train_me_trigger = {
 	scope:the_waver = {
-		NOT = { has_trait = reaver }
-		NOT = { has_trait = viking }
-		NOT = { has_trait = berserker }
-		NOT = { has_trait = shieldmaiden }
-		NOT = { has_trait = winter_soldier }
-		NOT = { has_trait = blademaster_3 }
-		NOT = { has_trait = education_martial_prowess_4 }
-		prowess < 100
+		OR = {
+			NOT = { has_trait = reaver }
+			NOT = { has_trait = viking }
+			NOT = { has_trait = berserker }
+			NOT = { has_trait = shieldmaiden }
+			NOT = { has_trait = winter_soldier }
+			NOT = { has_trait = blademaster_3 }
+			NOT = { has_trait = education_martial_prowess_4 }
+			prowess < 100
+		}
 	}
 }
 
@@ -38,7 +40,9 @@ artifact_jolly_roger_cancel_truces_trigger = {
 
 artifact_jolly_roger_add_dynasty_perks_trigger = {
 	scope:the_waver.dynasty ={
-		has_dynasty_perk = fp1_adventure_legacy_1
-		has_dynasty_perk = fp1_pillage_legacy_1
+		OR = {
+			NOT = { has_dynasty_perk = fp1_adventure_legacy_1 }
+			NOT = { has_dynasty_perk = fp1_pillage_legacy_1 }
+		}
 	}
 }

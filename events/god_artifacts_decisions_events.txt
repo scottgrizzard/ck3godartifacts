@@ -452,15 +452,17 @@ god_artifacts_decisions.0031 = {
 	
 	override_background = { event_background = sitting_room }
 
-	# Recruit doctor (create character) artifact_asclepius_recruit_doctor
+	# Recruit general
 	option = {
 		name = god_artifacts_decisions.0031.a
 
-		artifact_asclepius_recruit_doctor_effect = yes
+		artifact_hannibal_recruit_general_effect = yes
 
 		ai_chance = { base = 100 } #Doesn't especially matter.
 
 	}
+
+
 
 	# Recruit War Elephants
 	option = {
@@ -471,10 +473,22 @@ god_artifacts_decisions.0031 = {
 		ai_chance = { base = 100 } #Doesn't especially matter.
 
 	}	
+	# Teach me
+	option = {
+		name = god_artifacts_decisions.0031.c
+
+		trigger = {
+			artifact_hannibal_teach_me_trigger = yes
+		}
+
+		artifact_hannibal_teach_me_effect = yes
+
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}	
 
 	# Build Camps and Barracks
 	option = {
-		name = god_artifacts_decisions.0031.c
+		name = god_artifacts_decisions.0031.d
 
 		trigger = {
 			artifact_hannibal_build_camps_trigger = yes
@@ -487,7 +501,7 @@ god_artifacts_decisions.0031 = {
 
 	# Improve my Marshal
 	option = {
-		name = god_artifacts_decisions.0031.d
+		name = god_artifacts_decisions.0031.e
 
 		trigger = {
 			artifact_hannibal_improve_marshal_trigger = yes
@@ -500,7 +514,7 @@ god_artifacts_decisions.0031 = {
 
 	# Marshal finish task (Hurry my Marshal)
 	option = {
-		name = god_artifacts_decisions.0031.e
+		name = god_artifacts_decisions.0031.f
 
 		trigger = {
 			artifact_hannibal_marshal_finish_trigger = yes
