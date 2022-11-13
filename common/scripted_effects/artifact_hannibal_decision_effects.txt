@@ -116,6 +116,7 @@ artifact_hannibal_teach_me_effect = {
 		random_list = {
 			50 = {
 				trigger = {
+					age >= 16
 					NOT = { has_trait = education_martial_4 }
 					NOT = { has_trait = education_martial_3 }
 					NOT = { has_trait = education_martial_2 }
@@ -125,6 +126,7 @@ artifact_hannibal_teach_me_effect = {
 			}
 			40 = {
 				trigger = {
+					age >= 16
 					has_trait = education_martial_1 
 				}
 				# this forces you to see education_martial_2 gain in the tooltip, even though you have an opposite trait right now.
@@ -136,6 +138,7 @@ artifact_hannibal_teach_me_effect = {
 			}
 			30 = {
 				trigger = {
+					age >= 16
 					has_trait = education_martial_2 
 				}
 				add_trait_force_tooltip = education_martial_3 
@@ -147,6 +150,7 @@ artifact_hannibal_teach_me_effect = {
 			}			
 			20 = {
 				trigger = {
+					age >= 16
 					has_trait = education_martial_3 
 				}
 				add_trait_force_tooltip = education_martial_4 
@@ -266,8 +270,8 @@ artifact_hannibal_teach_me_effect = {
 					}
 				}
 			}
-
 		}
+		force_character_skill_recalculation = yes
 	}
 }
 

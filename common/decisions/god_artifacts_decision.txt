@@ -95,9 +95,6 @@ generate_god_artifacts_decision = {
 		}	
 		
 		# Regellia
-		# Todo: add artifact decisions to
-		#  recruit doc
-		#  cure ailments
 		create_artifact = {
 			name = artifact_asclepius_name
 			description = artifact_asclepius_desc
@@ -182,30 +179,7 @@ generate_god_artifacts_decision = {
 		# Learning Book
 		# TODO create event that gives learning perks, recruits scholars,
 		
-		create_artifact = {
-			name = artifact_archimedes_book_name
-			description = artifact_archimedes_book_desc
-
-			rarity = illustrious
-			visuals = book
-			type = miscellaneous
-
-			history = {
-				type = created_before_history
-				date = 500.1.1
-			}
-			
-			decaying = no
-			
-			save_scope_as = newly_created_artifact		
-
-			modifier = artifact_monthly_prestige_50_modifier
-			
-			modifier = artifact_archimedes_modifier
-
-			unique = yes
-
-		}
+		artifact_archimedes_book_create_effect = yes
 		
 		create_artifact = {
 			name = artifact_balius_xanthos_ring_name

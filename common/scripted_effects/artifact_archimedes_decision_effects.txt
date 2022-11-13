@@ -1,0 +1,314 @@
+﻿### The Archimedes Codex #########
+#
+#   Learning and Engineering Themed Artifact
+#	Decision Options:
+#	- Recruit Tutor (knows four languages, genius, patient, also poet, and journaler, with high traits,	intellect_good_3, shrewd)
+#	- Teach me (learning traits)
+#	- Build Siege Engines (Trebs and Crossbows)
+#	- Build Walls (builds defensive structures all over realm)
+#	- Develop university area (add 20 development if development is < 40, for the university zones)
+
+artifact_archimedes_book_create_effect = {
+	create_artifact = {
+		name = artifact_archimedes_book_name
+		description = artifact_archimedes_book_desc
+
+		rarity = illustrious
+		visuals = book
+		type = miscellaneous
+
+		history = {
+			type = created_before_history
+			date = 200.12.1
+		}
+				
+		save_scope_as = newly_created_artifact		
+
+		modifier = artifact_monthly_prestige_50_modifier
+		modifier = artifact_archimedes_modifier
+
+		unique = yes
+		decaying = no
+	}
+}
+
+artifact_archimedes_book_recruit_tutor_effect = {
+	
+	scope:the_reader = {
+		create_character = {
+
+			age = { 16 25 }
+	
+			gender = female	
+			
+			save_scope_as = the_tutor
+			
+			#good tutor traits
+			trait = education_learning_4
+			trait = education_martial_4
+			trait = education_stewardship_4
+			trait = education_diplomacy_4
+			trait = education_intrigue_4
+
+			trait = scholar
+
+			trait = patient
+			trait = loyal
+			trait = content
+			trait = journaller
+
+			trait = intellect_good_3
+			trait = shrewd
+			trait = scholarly_court_2
+
+			#some random traits
+			random_traits_list = {
+				count = 3
+				lustful = {}
+				chaste = {}
+				temperate = {}
+				generous = {}
+				gregarious = {}
+				diligent = {}
+				calm = {}
+				humble = {}
+				cynical = {}
+				honest = {}
+				just = {}
+				compassionate = {}
+				forgiving = {}
+				athletic = {}
+				poet = {}
+				beauty_good_1 = {}
+			}
+	
+			# give some nice base stats
+			martial = { 5 15 }
+			diplomacy = { 5 15 }
+			intrigue = { 5 15 }
+			stewardship = { 5 15 }
+			learning = { 15 25 }
+			prowess = { 5 15 }
+			
+			
+			employer = scope:the_reader
+			dynasty = none
+			# Tutor should be greek, or some child culture.  Don't know how to do child cultures yet.
+			culture = culture:greek
+		}
+	
+		hidden_effect = {
+			scope:the_tutor = {
+				#learn some languages
+				learn_language_of_culture = scope:the_reader.culture
+				learn_language = language_arabic
+				learn_language = language_latin
+				learn_language = language_italian
+				learn_language = language_aramaic
+				set_relation_friend = scope:the_reader
+			}
+
+			#Something interesting
+			scope:the_tutor = {
+					random_list = {
+					10 = {
+						give_witch_secret_or_trait_effect = yes
+					}
+					10 = {
+						give_deviant_secret_or_trait_effect = yes
+					}
+					10 = {
+						add_trait = mystic_1
+					}
+					10 = {
+						add_trait = mystic_2
+					}
+					10 = {
+						add_trait = mystic_3
+					}
+					10 = {
+						add_trait = shieldmaiden
+					}
+					10 = {
+						add_trait = adventurer
+					}			
+				}
+			}
+		}
+	
+		send_interface_toast = {
+			type = event_generic_neutral
+			title = msg_recruited_guest_to_court_interaction_title
+			left_icon = scope:the_tutor
+		}
+	}
+}
+
+artifact_archimedes_book_teach_me_effect = {
+
+	scope:the_reader = {
+		if = {
+			limit = {
+				has_trait = intellect_bad_3
+			}
+			add_trait_force_tooltip = intellect_bad_2
+			remove_trait = intellect_bad_3
+			add_trait = intellect_bad_2
+		}
+		else_if = {
+			limit = {
+				has_trait = intellect_bad_2
+			}
+			add_trait_force_tooltip = intellect_bad_1
+			remove_trait = intellect_bad_2
+			add_trait = intellect_bad_1
+		}
+		else_if = {
+			limit = {
+				has_trait = intellect_bad_1
+			}
+			remove_trait = intellect_bad_1
+		}
+		else_if = {
+			limit = {
+				has_trait = dull
+			}
+			remove_trait = dull
+		}
+		else = {
+			random_list = {
+				10 = {
+					trigger = {
+						NOT = { has_trait = intellect_good_1 }
+						NOT = { has_trait = intellect_good_2 }
+						NOT = { has_trait = intellect_good_3 }
+					}
+					add_trait = intellect_good_1
+				}
+				10 = {
+					trigger = { has_trait = intellect_good_1 }
+					add_trait_force_tooltip = intellect_good_2
+					hidden_effect = {
+						remove_trait = intellect_good_1
+						add_trait = intellect_good_2
+					}
+				}
+				10 = {
+					trigger = { has_trait = intellect_good_2 }
+					add_trait_force_tooltip = intellect_good_3
+					hidden_effect = {
+						remove_trait = intellect_good_2
+						add_trait = intellect_good_3
+					}
+				}			
+				10 = {
+					trigger = { 
+						OR = {
+							has_trait = intellect_good_1 
+							has_trait = intellect_good_2
+							has_trait = intellect_good_3
+						}
+						NOT = {
+							has_trait = shrewd
+						}
+					}
+					add_trait = shrewd
+				}
+				10 = {
+					trigger = {
+						NOT = { has_trait = scholarly_court_1 }
+						NOT = { has_trait = scholarly_court_2 }
+					}
+					add_trait = scholarly_court_1
+				}
+				10 = {
+					trigger = {
+						has_trait = scholarly_court_1
+					}
+					add_trait_force_tooltip = scholarly_court_2
+					hidden_effect = {
+						remove_trait = scholarly_court_1
+						add_trait = scholarly_court_2
+					}
+				}
+				50 = {
+					trigger = {
+						age >= 16
+						NOT = { has_trait = education_learning_4 }
+						NOT = { has_trait = education_learning_3 }
+						NOT = { has_trait = education_learning_2 }
+						NOT = { has_trait = education_learning_1 }
+					}
+					add_trait = education_learning_1
+				}
+				40 = {
+					trigger = {
+						age >= 16
+						has_trait = education_learning_1 
+					}
+					add_trait_force_tooltip = education_learning_2
+					hidden_effect = { 
+						remove_trait = education_learning_1
+						add_trait = education_learning_2
+					}
+				}
+				30 = {
+					trigger = {
+						age >= 16
+						has_trait = education_learning_2 
+					}
+					add_trait_force_tooltip = education_learning_3 
+					hidden_effect = { 
+						remove_trait = education_learning_2 
+						add_trait = education_learning_3
+					}
+					
+				}			
+				20 = {
+					trigger = {
+						age >= 16
+						has_trait = education_learning_3 
+					}
+					add_trait_force_tooltip = education_learning_4 
+					hidden_effect = { 
+						remove_trait = education_learning_3 
+						add_trait = education_learning_4
+					}
+					
+				}
+				20 = { 
+					trigger = { learning < 100 }
+					send_interface_toast = {
+						title = artifact_archimedes_decision
+						scope:the_reader = {
+							add_learning_skill = 10
+						}
+					}					
+				}					
+				20 = {
+					trigger = {
+						OR = {
+							NOT = { has_perk = whole_of_body_perk }
+							NOT = { has_perk = scholar_perk }
+							NOT = { has_perk = theologian_perk }
+						}
+					}
+					send_interface_toast = {
+						title = artifact_archimedes_decision
+						scope:the_reader = {
+							add_learning_lifestyle_perk_points = 1
+						}
+					}
+				}
+			}
+		}
+		
+		force_character_skill_recalculation = yes
+	}
+
+}
+
+# Trebuchets and Crossbows
+artifact_archimedes_book_toy_army_effect = {
+
+}
