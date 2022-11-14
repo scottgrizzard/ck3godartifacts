@@ -1,4 +1,34 @@
-﻿# Recruit Doctor
+﻿artifact_asclepius_create_effect = {
+	create_artifact = {
+		name = artifact_asclepius_name
+		description = artifact_asclepius_desc
+		
+		rarity = illustrious
+		
+		type = regalia
+		
+		# big health, fertility, etc boosts
+		
+		visuals = regalia
+
+		modifier = artifact_monthly_prestige_8_modifier
+		modifier = artifact_asclepius_modifier
+
+		history = {
+			location = root.capital_province
+			actor = root
+			recipient = root
+			type = created
+		}
+		
+		decaying = no
+		
+		save_scope_as = newly_created_artifact
+	}	
+}
+
+
+# Recruit Doctor
 artifact_asclepius_recruit_doctor_effect = {
 	create_character = {
 

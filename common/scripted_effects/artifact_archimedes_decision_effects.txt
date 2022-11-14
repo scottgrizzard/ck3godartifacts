@@ -6,6 +6,8 @@
 #	- Teach me (learning traits)
 #	- Build Siege Engines (Trebs and Crossbows)
 #	- Build Walls (builds defensive structures all over realm)
+#	- Build Quarries and Sawmills
+#	- Build a Greenhouse
 #	- Develop university area (add 20 development if development is < 40, for the university zones)
 
 artifact_archimedes_book_create_effect = {
@@ -24,123 +26,117 @@ artifact_archimedes_book_create_effect = {
 				
 		save_scope_as = newly_created_artifact		
 
-		modifier = artifact_monthly_prestige_50_modifier
+		modifier = artifact_monthly_prestige_8_modifier
 		modifier = artifact_archimedes_modifier
 
-		unique = yes
 		decaying = no
 	}
 }
 
 artifact_archimedes_book_recruit_tutor_effect = {
-	
-	scope:the_reader = {
-		create_character = {
+	create_character = {
 
-			age = { 16 25 }
-	
-			gender = female	
-			
-			save_scope_as = the_tutor
-			
-			#good tutor traits
-			trait = education_learning_4
-			trait = education_martial_4
-			trait = education_stewardship_4
-			trait = education_diplomacy_4
-			trait = education_intrigue_4
+		age = { 16 25 }
 
-			trait = scholar
+		gender = female	
+		
+		save_scope_as = the_tutor
+		
+		#good tutor traits
+		trait = education_learning_4
+		trait = education_martial_4
+		trait = education_stewardship_4
+		trait = education_diplomacy_4
+		trait = education_intrigue_4
 
-			trait = patient
-			trait = loyal
-			trait = content
-			trait = journaller
+		trait = scholar
 
-			trait = intellect_good_3
-			trait = shrewd
-			trait = scholarly_court_2
+		trait = patient
+		trait = loyal
+		trait = content
+		trait = journaller
 
-			#some random traits
-			random_traits_list = {
-				count = 3
-				lustful = {}
-				chaste = {}
-				temperate = {}
-				generous = {}
-				gregarious = {}
-				diligent = {}
-				calm = {}
-				humble = {}
-				cynical = {}
-				honest = {}
-				just = {}
-				compassionate = {}
-				forgiving = {}
-				athletic = {}
-				poet = {}
-				beauty_good_1 = {}
-			}
-	
-			# give some nice base stats
-			martial = { 5 15 }
-			diplomacy = { 5 15 }
-			intrigue = { 5 15 }
-			stewardship = { 5 15 }
-			learning = { 15 25 }
-			prowess = { 5 15 }
-			
-			
-			employer = scope:the_reader
-			dynasty = none
-			# Tutor should be greek, or some child culture.  Don't know how to do child cultures yet.
-			culture = culture:greek
+		trait = intellect_good_3
+		trait = shrewd
+		trait = scholarly_court_2
+
+		#some random traits
+		random_traits_list = {
+			count = 3
+			lustful = {}
+			chaste = {}
+			temperate = {}
+			generous = {}
+			gregarious = {}
+			diligent = {}
+			calm = {}
+			humble = {}
+			cynical = {}
+			honest = {}
+			just = {}
+			compassionate = {}
+			forgiving = {}
+			athletic = {}
+			poet = {}
+			beauty_good_1 = {}
 		}
-	
+
+		# give some nice base stats
+		martial = { 5 15 }
+		diplomacy = { 5 15 }
+		intrigue = { 5 15 }
+		stewardship = { 5 15 }
+		learning = { 15 25 }
+		prowess = { 5 15 }
+		
+		
+		employer = scope:the_reader
+		dynasty = none
+		# Tutor should be greek, or some child culture.  Don't know how to do child cultures yet.
+		culture = culture:greek
+	}
+
+	scope:the_tutor = {
 		hidden_effect = {
-			scope:the_tutor = {
-				#learn some languages
-				learn_language_of_culture = scope:the_reader.culture
-				learn_language = language_arabic
-				learn_language = language_latin
-				learn_language = language_italian
-				learn_language = language_aramaic
-				set_relation_friend = scope:the_reader
-			}
+			#learn some languages
+			learn_language_of_culture = scope:the_reader.culture
+			learn_language = language_arabic
+			learn_language = language_latin
+			learn_language = language_italian
+			learn_language = language_aramaic
+			set_relation_friend = scope:the_reader
+		}
+#
+#		#Something interesting
+#		random_list = {
+#			10 = {
+#				give_witch_secret_or_trait_effect = yes
+#			}
+#			10 = {
+#				give_deviant_secret_or_trait_effect = yes
+#			}
+#			10 = {
+#				add_trait = mystic_1
+#			}
+#			10 = {
+#				add_trait = mystic_2
+#			}
+#			10 = {
+#				add_trait = mystic_3
+#			}
+#			10 = {
+#				add_trait = shieldmaiden
+#			}
+#			10 = {
+#				add_trait = adventurer
+#			}			
+#		}
+	}
 
-			#Something interesting
-			scope:the_tutor = {
-					random_list = {
-					10 = {
-						give_witch_secret_or_trait_effect = yes
-					}
-					10 = {
-						give_deviant_secret_or_trait_effect = yes
-					}
-					10 = {
-						add_trait = mystic_1
-					}
-					10 = {
-						add_trait = mystic_2
-					}
-					10 = {
-						add_trait = mystic_3
-					}
-					10 = {
-						add_trait = shieldmaiden
-					}
-					10 = {
-						add_trait = adventurer
-					}			
-				}
-			}
-		}
-	
-		send_interface_toast = {
-			type = event_generic_neutral
-			title = msg_recruited_guest_to_court_interaction_title
-			left_icon = scope:the_tutor
-		}
+	send_interface_toast = {
+		type = event_generic_neutral
+		title = msg_recruited_guest_to_court_interaction_title
+		left_icon = scope:the_tutor
 	}
 }
 
@@ -310,5 +306,225 @@ artifact_archimedes_book_teach_me_effect = {
 
 # Trebuchets and Crossbows
 artifact_archimedes_book_toy_army_effect = {
+	scope:the_reader = {
+		spawn_army = {
+			levies = 0
+			
+			men_at_arms = {
+				type = trebuchet
+				stacks = 5
+			}
+			men_at_arms = {
+				type = crossbowmen
+				stacks = 5
+			}
+			men_at_arms = {
+				type = chu_ko_nu
+				stacks = 5
+			}	
+			location = scope:the_reader.capital_province
+			name = archimedes_troops.1
 
+			uses_supply = no
+			inheritable = yes
+		}
+	}
+}
+
+artifact_archimedes_book_build_walls_effect = {
+	scope:the_reader = {
+		every_sub_realm_county = {
+			every_county_province = {
+				# Tribals first
+				if = {
+					limit = {
+						has_holding_type = tribal_holding
+						NOT = { has_building_or_higher = palisades_01 }
+						NOT = { free_building_slots = 0 }				
+					}
+					add_building = palisades_02
+				}
+
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = ramparts_01 }
+						has_holding_type = castle_holding
+						building_ramparts_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						limit = {
+							OR = {
+								free_building_slots = 0
+								building_slots < 6
+							}
+						}
+						add_building_slot = 1
+					}
+					add_building = ramparts_02
+				}			
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = curtain_walls_01 }
+						has_holding_type = castle_holding
+						building_curtain_walls_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						limit = {
+							OR = {
+								free_building_slots = 0
+								building_slots < 6
+							}
+						}
+						add_building_slot = 1
+					}
+					add_building = curtain_walls_02
+				}
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = watchtowers_01 }
+						building_watchtowers_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						limit = {
+							OR = {
+								free_building_slots = 0
+								building_slots < 6
+							}
+						}
+						add_building_slot = 1
+					}
+					add_building = watchtowers_02
+				}
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = outposts_01 }
+						building_outposts_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						limit = {
+							OR = {
+								free_building_slots = 0
+								building_slots < 6
+							}
+						}
+						add_building_slot = 1
+					}
+					add_building = outposts_02
+				}
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = hill_forts_01 }
+						has_holding_type = castle_holding
+						building_hill_forts_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						limit = {
+							OR = {
+								free_building_slots = 0
+								building_slots < 6
+							}
+						}
+						add_building_slot = 1
+					}
+					add_building = hill_forts_02
+				}
+			}
+		}
+	}
+}
+
+artifact_archimedes_book_build_mines_effect = {
+	scope:the_reader = {
+		every_sub_realm_county = {
+			every_county_province = {	
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = quarries_01 }
+						building_quarries_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						limit = {
+							OR = {
+								free_building_slots = 0
+								building_slots < 6
+							}
+						}
+						add_building_slot = 1
+					}
+					add_building = quarries_02
+				}
+				if = {
+					limit = {
+						NOT = { has_building_or_higher = logging_camps_01 }
+						building_logging_camps_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					if = {
+						limit = {
+							OR = {
+								free_building_slots = 0
+								building_slots < 6
+							}
+						}
+						add_building_slot = 1
+					}
+					add_building = logging_camps_04
+				}
+			}
+		}
+	}
+}
+
+artifact_archimedes_book_build_glass_effect = {
+	scope:the_reader = {
+		random_sub_realm_county = {
+			limit = {
+				holder = scope:the_reader # must be mine
+				any_county_province = {
+					#is_county_capital = yes # must be capital barony of county
+					NOT = { has_building_or_higher = special_greenhouse_01 }
+				}
+			}
+			random_county_province = {
+				limit = { NOT = { has_building_or_higher = special_greenhouse_01 } }
+				set_variable = { name = variable_greenhouse value = yes }
+				add_building_slot = 1 
+				add_building = special_greenhouse_01
+			}
+		}
+	}
+}
+
+artifact_archimedes_book_develop_university_areas_effect = {
+	scope:the_reader = {
+		every_sub_realm_county = {
+			if = {
+				limit = {
+					development_level < 40
+					OR = { # one of the counties with a university barony
+						this = title:c_fes
+						this = title:c_cairo
+						this = title:c_bologna
+						this = title:c_salamanca
+						this = title:c_madrid
+						this = title:c_oxfordshire
+						this = title:c_cambridgeshire
+						this = title:c_padua
+						this = title:c_siena
+						this = title:c_coimbra
+						this = title:c_napoli
+						this = title:c_tirakka
+					}
+				}
+				# Add 10 to development level
+				change_development_level = minor_development_level_gain
+			}
+		}
+	}
 }

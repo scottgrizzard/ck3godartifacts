@@ -1,5 +1,5 @@
 ﻿artifact_archimedes_book_teach_me_trigger = {
-	scope:the_starer = {
+	scope:the_reader = {
 		OR = {
 			NOT = { has_trait = intellect_good_3 }
 			NOT = { has_trait = shrewd }
@@ -9,6 +9,105 @@
 			NOT = { has_perk = scholar_perk }
 			NOT = { has_perk = theologian_perk }
 			learning < 100
+		}
+	}
+}
+
+artifact_archimedes_book_build_walls_trigger = {
+	scope:the_reader = {
+		any_sub_realm_county = {
+			any_county_province = {
+				OR = {
+					AND = {
+						has_holding_type = tribal_holding
+						NOT = { has_building_or_higher = palisades_01 }
+						NOT = { free_building_slots = 0 }
+					}
+					AND = {
+						NOT = { has_building_or_higher = ramparts_01 }
+						has_holding_type = castle_holding
+						building_ramparts_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}					
+					AND = {
+						NOT = { has_building_or_higher = curtain_walls_01 }
+						has_holding_type = castle_holding
+						building_curtain_walls_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					AND = {
+						NOT = { has_building_or_higher = watchtowers_01 }
+						building_watchtowers_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }		
+					}
+					AND = {
+						NOT = { has_building_or_higher = outposts_01 }
+						building_outposts_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					AND = {
+						NOT = { has_building_or_higher = hill_forts_01 }
+						has_holding_type = castle_holding
+						building_hill_forts_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+				}
+			}
+		}
+	}
+}
+
+artifact_archimedes_book_build_mines_trigger = {
+	scope:the_reader = {
+		any_sub_realm_county = {
+			any_county_province = {
+				OR = {
+					AND = {
+						NOT = { has_building_or_higher = quarries_01 }
+						building_quarries_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+					AND = {
+						NOT = { has_building_or_higher = logging_camps_01 }
+						building_logging_camps_requirement_terrain = yes
+						building_requirement_castle_city_church = { LEVEL = 01 }
+					}
+				}
+			}
+		}
+	}
+}
+
+
+artifact_archimedes_book_build_glass_trigger = {
+	scope:the_reader = {
+		any_sub_realm_county = {
+			holder = scope:the_reader # must be mine
+			any_county_province = {
+				NOT = { has_building_or_higher = special_greenhouse_01 }
+			}
+		}
+	}
+}
+
+artifact_archimedes_book_develop_university_areas_trigger = {
+	scope:the_reader = {
+		any_sub_realm_county = {
+			development_level < 40
+			OR = { # one of the counties with a university barony
+				this = title:c_fes
+				this = title:c_cairo
+				this = title:c_bologna
+				this = title:c_salamanca
+				this = title:c_madrid
+				this = title:c_oxfordshire
+				this = title:c_cambridgeshire
+				this = title:c_padua
+				this = title:c_siena
+				this = title:c_coimbra
+				this = title:c_napoli
+				this = title:c_tirakka
+			}
 		}
 	}
 }

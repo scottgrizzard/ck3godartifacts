@@ -1,4 +1,30 @@
-﻿# add general
+﻿# Skull of Hannibal
+artifact_hannibal_create_effect = {
+	create_artifact = {
+		name = artifact_hannibal_skull_name
+		description = artifact_hannibal_skull_desc
+		rarity = illustrious
+
+		visuals = human_skull
+		#type = pedestal
+		#Start as trinkit
+		type = miscellaneous
+
+		modifier = artifact_monthly_prestige_8_modifier
+		#modifier = artifact_court_grandeur_baseline_add_6_modifier
+		modifier = artifact_hannibal_modifier
+
+		save_scope_as = newly_created_artifact
+		decaying = no
+
+		history = {
+			type = created_before_history
+			date = 100.1.1
+		}
+	}
+}
+
+# add general
 artifact_hannibal_recruit_general_effect = {
 	create_character = {
 

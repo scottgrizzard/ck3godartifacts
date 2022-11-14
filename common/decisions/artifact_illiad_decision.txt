@@ -1,0 +1,6 @@
+﻿###	Illiad and Odysey Artifact
+#	Options
+# 	- Recruit Poet
+#	- Learn Language (of courtier, or neighbor, or one of the biggies... this will need a script to make a list,
+#		and then pick one off the list)
+#	- Increase cultural acceptance (random culture in realm, or neighboring culture)

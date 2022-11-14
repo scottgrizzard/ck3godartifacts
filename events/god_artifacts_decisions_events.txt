@@ -533,3 +533,92 @@ god_artifacts_decisions.0031 = {
 
 	}
 }
+
+### The Archimedes Codex #########
+#
+#   Learning and Engineering Themed Artifact
+#	Decision Options:
+#	- Recruit Tutor (knows four languages, genius, patient, also poet, and journaler, with high traits,	intellect_good_3, shrewd)
+#	- Teach me (learning traits)
+#	- Build Siege Engines (Trebs and Crossbows)
+#	- Build Walls (builds defensive structures all over realm)
+#	- Build Quarries and Sawmills
+#	- Build a Greenhouse
+#	- Develop university area (add 20 development if development is < 40, for the university zones)
+god_artifacts_decisions.0041 = {
+	type = character_event
+	title = god_artifacts_decisions.0041.title
+	desc = god_artifacts_decisions.0041.desc
+	#immediate = {
+	#	play_music_cue = "mx_cue_positive_effect"
+	#}
+	theme = learning_scholarship_focus
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	#override_background = { event_background = sitting_room }
+	# Recruit Tutor
+	option = {
+		name = god_artifacts_decisions.0041.a
+		artifact_archimedes_book_recruit_tutor_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+	# Teach me
+	option = {
+		name = god_artifacts_decisions.0041.b
+		trigger = {
+			artifact_archimedes_book_teach_me_trigger = yes
+		}
+		artifact_archimedes_book_teach_me_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}	
+
+	# Recruit Toy Army
+	option = {
+		name = god_artifacts_decisions.0041.c
+		artifact_archimedes_book_toy_army_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = god_artifacts_decisions.0041.d
+		trigger = {
+			artifact_archimedes_book_build_walls_trigger = yes
+		}
+		artifact_archimedes_book_build_walls_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = god_artifacts_decisions.0041.e
+		trigger = {
+			artifact_archimedes_book_build_mines_trigger = yes
+		}
+		artifact_archimedes_book_build_mines_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = god_artifacts_decisions.0041.f
+		trigger = {
+			artifact_archimedes_book_build_glass_trigger = yes
+		}
+		artifact_archimedes_book_build_glass_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = god_artifacts_decisions.0041.g
+		trigger = {
+			artifact_archimedes_book_develop_university_areas_trigger = yes
+		}
+		artifact_archimedes_book_develop_university_areas_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = god_artifacts_decisions.never_mind
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+}

@@ -1,4 +1,6 @@
-﻿artifact_archimedes_book_name: "Archimedes Codex"
+﻿l_english:
+
+artifact_archimedes_book_name: "Archimedes Codex"
 artifact_archimedes_book_desc: "A diligent and insightful monk has copied the mathematical and engineering writings of Archimedes of Syracuse and collected them in a single codex.  Of course, real understandings of the genious of Archimedes will have to wait until an apple falls on the head of a Cambridge student."
 
 artifact_archimedes_decision: "Read Archimedes Codex"
@@ -13,6 +15,8 @@ god_artifacts_decisions.0041.a: "Recruit Court Tutor"
 god_artifacts_decisions.0041.b: "Improve My Brain"
 god_artifacts_decisions.0041.c: "Build Siege Engines"
 god_artifacts_decisions.0041.d: "Build Defenses"
-god_artifacts_decisions.0041.e: "Develop University County"
+god_artifacts_decisions.0041.e: "Build Mines and Sawmills"
+god_artifacts_decisions.0041.f: "Build a Glass House"
+god_artifacts_decisions.0041.g: "Develop University County"
 
 archimedes_troops.1: "Archimedes Siege Engines"

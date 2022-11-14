@@ -206,7 +206,7 @@ artifact_cleopatra_modifier = {
 
 }
 
-artifact_illiadodysey_modifier = {
+artifact_illiad_scroll_modifier = {
 	#languages, diplomacy, and reach
 	diplomacy = 70
 	monthly_diplomacy_lifestyle_xp_gain_mult = 2.5

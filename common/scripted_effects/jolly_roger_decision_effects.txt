@@ -1,4 +1,34 @@
-﻿artifact_jolly_roger_build_ports_effect = {
+﻿## The Jolly Roger Artifact!
+
+
+artifact_jolly_roger_create_effect = {
+	# Sets up the variable that changes the description for the jolly roger event,
+	#	so it can cycle between several different songs.
+	set_global_variable = {
+		name = jolly_roger_use_counter
+		value = 0
+	}
+
+	create_artifact = {	
+		name = artifact_jolly_roger_name
+		description = artifact_dolly_roger_desc
+		rarity = illustrious
+		type = wall_big
+
+		#visuals = banner
+		visuals = jolly_banner_07 # This makes it always the triangular banner
+		visuals_source = title:k_pirates
+		#visuals_source = title:d_sunni
+		
+		modifier = artifact_court_grandeur_baseline_add_6_modifier
+		modifier = artifact_jollyroger_modifier
+		
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+}
+
+artifact_jolly_roger_build_ports_effect = {
 
 	#desc = "Gives free ports."
 	#custom_tooltip = "Ports."
