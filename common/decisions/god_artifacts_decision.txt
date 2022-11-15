@@ -141,56 +141,28 @@ generate_god_artifacts_decision = {
 
 	effect = {
 		# Weapon
-		create_artifact = {
-			name = artifact_harpe_name
-			description = artifact_harpe_desc
-			
-			rarity = illustrious
-			
-			type = sword
-			
-			modifier = artifact_monthly_prestige_8_modifier
-			modifier = artifact_harpesword_modifier
-			
-			visuals = sword
-
-			history = {
-				location = root.capital_province
-				actor = root
-				recipient = root
-				type = created
+		if = {
+			limit = {
+				NOT = {
+					any_character_artifact = {
+						has_artifact_modifier = artifact_harpesword_modifier
+					}
+				}
 			}
-
-			decaying = no
-			
-			save_scope_as = newly_created_artifact
+			artifact_harpe_create_effect = yes
 		}
 		
 		# Armor
-		create_artifact = {
-			name = artifact_achilles_armor_name
-			description = artifact_achilles_armor_desc
-			
-			rarity = illustrious
-			
-			type = armor_plate
-			
-			modifier = artifact_monthly_prestige_8_modifier
-			modifier = artifact_armourachilles_modifier
-			
-			visuals = armor
-
-			history = {
-				location = root.capital_province
-				actor = root
-				recipient = root
-				type = created
+		if = {
+			limit = {
+				NOT = {
+					any_character_artifact = {
+						has_artifact_modifier = artifact_armourachilles_modifier
+					}
+				}
 			}
-
-			decaying = no
-
-			save_scope_as = newly_created_artifact
-		}	
+			artifact_achilles_armor_create_effect = yes
+		}		
 		
 		# Regellia
 		if = {
@@ -205,26 +177,16 @@ generate_god_artifacts_decision = {
 		}
 		
 		# Crown
-		create_artifact = {
-			name = artifact_juno_diadem_name
-			description = artifact_juno_diadem_desc
-			rarity = illustrious
-			visuals = crown
-			type = helmet
-
-			history = {
-				type = created_before_history
-				date = 100.1.1
+		if = {
+			limit = {
+				NOT = {
+					any_character_artifact = {
+						has_artifact_modifier = artifact_junocrown_modifier
+					}
+				}
 			}
-			
-			decaying = no
-			
-			save_scope_as = newly_created_artifact
-			
-			modifier = artifact_monthly_prestige_8_modifier
-			modifier = artifact_junocrown_modifier
-			
-		}	
+			artifact_juno_diadem_create_effect = yes
+		}
 
 		
 		# Brooch
@@ -256,27 +218,16 @@ generate_god_artifacts_decision = {
 			artifact_archimedes_book_create_effect = yes
 		}
 		
-		create_artifact = {
-			name = artifact_balius_xanthos_ring_name
-			description = artifact_balius_xanthos_ring_desc
-
-			rarity = illustrious
-			visuals = ring
-			type = miscellaneous
-
-			history = {
-				type = created_before_history
-				date = 100.1.1
+		if = {
+			limit = {
+				NOT = {
+					any_character_artifact = {
+						has_artifact_modifier = artifact_horse_ring_modifier
+					}
+				}
 			}
-			
-			decaying = no
-			
-			save_scope_as = newly_created_artifact		
-
-			modifier = artifact_monthly_prestige_8_modifier
-			modifier = artifact_knight_limit_2_modifier		
-			modifier = artifact_horse_ring_modifier
-		}	
+			artifact_balius_xanthos_ring_create_effect = yes
+		}
 		
 		
 		# The Jolly Roger Banner
@@ -304,37 +255,27 @@ generate_god_artifacts_decision = {
 		}
 
 		# Cleopatra's Couch
-		create_artifact = {
-			name = cleopatra_couch_artifact_name
-			description = cleopatra_couch_artifact_desc
-
-			rarity = illustrious
-
-			visuals = diwan
-			type = cabinet
-
-			modifier = artifact_court_grandeur_baseline_add_6_modifier
-			modifier = artifact_cleopatra_modifier
-
-			save_scope_as = newly_created_artifact
-			decaying = no
+		if = {
+			limit = {
+				NOT = {
+					any_character_artifact = {
+						has_artifact_modifier = artifact_cleopatra_modifier
+					}
+				}
+			}
+			artifact_cleopatra_couch_create_effect = yes
 		}
 
 		# Shield of Persus
-		create_artifact = {
-			name = persus_shield_artifact_name
-			description = persus_shield_artifact_desc
-
-			rarity = illustrious
-
-			visuals = wall_shield
-			visuals_source = title:k_mountolympus
-			type = wall_shield
-
-			modifier = artifact_court_grandeur_baseline_add_6_modifier
-			modifier = artifact_greekgodshield_modifier
-			save_scope_as = newly_created_artifact
-			decaying = no
+		if = {
+			limit = {
+				NOT = {
+					any_character_artifact = {
+						has_artifact_modifier = artifact_greekgodshield_modifier
+					}
+				}
+			}
+			artifact_persus_shield_create_effect = yes
 		}
 	}
 }

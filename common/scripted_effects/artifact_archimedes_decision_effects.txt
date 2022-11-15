@@ -105,32 +105,32 @@ artifact_archimedes_book_recruit_tutor_effect = {
 			learn_language = language_italian
 			learn_language = language_aramaic
 			set_relation_friend = scope:the_reader
-		}
-#
+		
 #		#Something interesting
-#		random_list = {
-#			10 = {
-#				give_witch_secret_or_trait_effect = yes
-#			}
-#			10 = {
-#				give_deviant_secret_or_trait_effect = yes
-#			}
-#			10 = {
-#				add_trait = mystic_1
-#			}
-#			10 = {
-#				add_trait = mystic_2
-#			}
-#			10 = {
-#				add_trait = mystic_3
-#			}
-#			10 = {
-#				add_trait = shieldmaiden
-#			}
-#			10 = {
-#				add_trait = adventurer
-#			}			
-#		}
+			random_list = {
+				10 = {
+					give_witch_secret_or_trait_effect = yes
+				}
+				10 = {
+					give_deviant_secret_or_trait_effect = yes
+				}
+				10 = {
+					add_trait = mystic_1
+				}
+				10 = {
+					add_trait = mystic_2
+				}
+				10 = {
+					add_trait = mystic_3
+				}
+				10 = {
+					add_trait = shieldmaiden
+				}
+				10 = {
+					add_trait = adventurer
+				}
+			}			
+		}
 	}
 
 	send_interface_toast = {

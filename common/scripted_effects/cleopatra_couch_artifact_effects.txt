@@ -1,0 +1,17 @@
+﻿artifact_cleopatra_couch_create_effect = {
+	create_artifact = {
+		name = cleopatra_couch_artifact_name
+		description = cleopatra_couch_artifact_desc
+
+		rarity = illustrious
+
+		visuals = diwan
+		type = cabinet
+
+		modifier = artifact_court_grandeur_baseline_add_6_modifier
+		modifier = artifact_cleopatra_modifier
+
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+}

@@ -1,0 +1,26 @@
+﻿artifact_achilles_armor_create_effect = {
+	create_artifact = {
+		name = artifact_achilles_armor_name
+		description = artifact_achilles_armor_desc
+		
+		rarity = illustrious
+		
+		type = armor_plate
+		
+		modifier = artifact_monthly_prestige_8_modifier
+		modifier = artifact_armourachilles_modifier
+		
+		visuals = armor
+
+		history = {
+			location = root.capital_province
+			actor = root
+			recipient = root
+			type = created
+		}
+
+		decaying = no
+
+		save_scope_as = newly_created_artifact
+	}	
+}

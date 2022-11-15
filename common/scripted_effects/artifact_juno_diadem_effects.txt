@@ -1,0 +1,19 @@
+﻿artifact_juno_diadem_create_effect = {
+	create_artifact = {
+		name = artifact_juno_diadem_name
+		description = artifact_juno_diadem_desc
+		rarity = illustrious
+		visuals = crown
+		type = helmet
+
+		history = {
+			type = created_before_history
+			date = 100.1.1
+		}
+		decaying = no
+		
+		save_scope_as = newly_created_artifact
+		modifier = artifact_monthly_prestige_8_modifier
+		modifier = artifact_junocrown_modifier
+	}
+}
