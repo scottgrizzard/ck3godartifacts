@@ -1,75 +1,9 @@
 ﻿l_english:
 
-#Note: much of the stuff relating to the Jolly Roger is in the jolly_roger file
-
 generate_god_artifacts_decision: "Rummage in the Attic"
 generate_god_artifacts_decision_desc: "Rummaging in the attic, you find several old artifacts once owned by your family."
 generate_god_artifacts_decision_tooltip: "Rummage in the Attic"
 generate_god_artifacts_decision_confirm: "Rummage in the Attic"
 
-artifact_harpe_name: "Harpe"
-artifact_harpe_desc: "Forged from the finest Wootz steel, this blade is named for the legendary sword of Kronos, Zeus, and Perseus."
-
-
-artifact_hannibal_skull_name: "Skull of Hannibal of Carthage"
-artifact_hannibal_skull_desc: "The skull of history's most famous general."
-
-artifact_achilles_armor_name: "Armor of Achilles"
-artifact_achilles_armor_desc: "Forged from the finest Wootz steel, this armour is outwardly the same as the plate worn by Patroclus when slain by Hector, and by Achilles he slew Hector in return.  Under the bronze gild is solid steel plate and maille, whose equal will never be seen."
-
-artifact_juno_diadem_name: "Diadem of Juno"
-artifact_juno_diadem_desc: "A simple crown of gold, elaborately engraved in Greek and Latin.  This band quietly projects the authority and unobtainable desirablitly of its wearer."
-
-artifact_asclepius_name: "Rod of Asclepius"
-artifact_asclepius_desc: "Known alternatively as the Asklepain or the Staff of Medicine, the Rod of Asclepius features a single serpant wrapping around a simple wooden staff.  As you stare at the rod, you swear the snake stares back."
-
-artifact_iliad_scroll_name: "The Iliad and Odyssey"
-artifact_iliad_scroll_desc: "Early scroll of the Iliad and Odyssey by Homer."
-
-artifact_balius_xanthos_ring_name: "Ring of Balius and Xanthos"
-artifact_balius_xanthos_ring_desc: "Forged from the horseshoes of immortal horses of Achilles, this bronze ring is engraved with the iconography of their father, Zepher.  (Never mind that horseshoes had not yet been invented."
-
-cleopatra_couch_artifact_name: "Chaise Lounge of Cleopatra"
-cleopatra_couch_artifact_desc: "Behold, the couch of Cleopatra, where she seduced Julius Caesar and Marc Antony.  I don't know what those stains are... could be blood, or snake venom, or something else."
-
-persus_shield_artifact_name: "Shield of Persus"
-persus_shield_artifact_desc: "The posessor of this shield, forged by Athena, can make a claim to be the descendants of the gods."
-
 any_character_artifact: "Any of your artifacts"
 has_artifact_modifier: "has the modifier"
-
-consult_rod_of_asclepius: "Consult the Rod of Asclepius"
-consult_rod_of_asclepius_desc: "Asclepius is the Greek god of Medicine.  His staff, entwined by a single snake, represents the healing arts."
-consult_rod_of_asclepius_tooltip: "The snake looks at you expectantly."
-consult_rod_of_asclepius_confirm: "Stare at the Snake"
-
-god_artifacts_decisions.0021.t: "Consult the Rod of Asclepius"
-god_artifacts_decisions.0021.desc: "The snake whispers in your ear, "What do you wish of the God of Medicine?""
-
-god_artifacts_decisions.0021.a: "Recruit Therapeutes of Asclepius"
-god_artifacts_decisions.0021.b: "Heal Me"
-god_artifacts_decisions.0021.c: "Seek Mental Health"
-god_artifacts_decisions.0021.d: "Fix my Genes"
-god_artifacts_decisions.0021.e: "Pump <clap> ME UP!"
-god_artifacts_decisions.0021.f: "Little Blue Plant Extract?"
-god_artifacts_decisions.0021.g: "Heal Court"
-god_artifacts_decisions.0021.h: "Heal Partner STD's"
-god_artifacts_decisions.0021.i: "Teach me, O Asclepius"
-god_artifacts_decisions.never_mind: "Never Mind"
-
-consult_hannibal_skull_decision: "Consult Hannibal's Skull"
-consult_hannibal_skull_decision_desc: "Hannibal's Skull looks at you, expectantly."
-consult_hannibal_skull_decision_tooltip: "Talk to the skull of Hannibal."
-consult_hannibal_skull_decision_confirm: "Talk to the skull."
-
-god_artifacts_decisions.0031.t: "Talk to Hannibal's Skull"
-god_artifacts_decisions.0031.desc: "Strangely, Hannibal talks back accross the ages."
-
-god_artifacts_decisions.0031.a: "Recruit New General"
-god_artifacts_decisions.0031.b: "Recruit War Elephants"
-god_artifacts_decisions.0031.c: "Teach me Strategy"
-god_artifacts_decisions.0031.d: "Build Barracks and Camps"
-god_artifacts_decisions.0031.e: "Improve my Marshal"
-god_artifacts_decisions.0031.f: "Hurry my Marshal"
-
-hannibal_troops.1: "Hannibal's Elephants"

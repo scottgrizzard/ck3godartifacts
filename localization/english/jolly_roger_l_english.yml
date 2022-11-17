@@ -42,6 +42,14 @@ god_artifacts_decisions.0011.g: "Give Pirate Legacies"
 god_artifacts_decisions.0011.h: "Add Tradeports to Counties"
 god_artifacts_decisions.0011.i: "Add Dread"
 
+jolly_roger_recruit_champions_effect_tooltip: "Recruit a pirate champion."
+msg_artifact_jolly_roger_raider_title: "Excellent Raider Recruited"
+msg_artifact_jolly_roger_raider_desc: "[the_raider.GetFirstName] has flocked to the Jolly Roger.  [the_raider.GetSheHe|U] would make an excellent $knight_culture_player$!"
+
+
+
+
+
 # Name Ideas: Pirates, Pirates of [random title held by owner],
 # Really Bad Eggs, Sea-Wolves, Barnacles, Puffypants Pirates,
 # Buccaneers, Connie's Cut-Throats, Former Fishmongers,
