@@ -12,6 +12,9 @@
 		
 		visuals = armor
 
+		quality = 1000
+		wealth = 1000
+		
 		history = {
 			location = root.capital_province
 			actor = root

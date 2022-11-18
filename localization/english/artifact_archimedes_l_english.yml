@@ -8,10 +8,16 @@ artifact_archimedes_decision_desc: "You open the codex, reveling in the knowledg
 artifact_archimedes_decision_tooltip: "Read Archimedes Codex"
 artifact_archimedes_decision_confirm: "Eureka!"
 
+artifact_archimedes_decision_effect_tooltip: "Mathematics reveals its secrets only to those who approach it with pure love, for its own beauty.\n     - Archimedes"
+
 god_artifacts_decisions.0041.title: "Read Archimedes Codex"
 god_artifacts_decisions.0041.desc: "You flip through the pages of great learning."
 
+# Recruit Court Tutor
 god_artifacts_decisions.0041.a: "Recruit Court Tutor"
+msg_artifact_archimedes_recruited_tutor_title: "Potential Tutor Recruited"
+msg_artifact_archimedes_recruited_tutor_desc: "[the_tutor.GetFirstName] has heard of your facination with Archimedes, and has journeyed to your court.  [the_tutor.GetSheHe|U] would make a good [GetCourtPositionType('court_tutor_court_position').GetName()]."
+
 god_artifacts_decisions.0041.b: "Improve My Brain"
 god_artifacts_decisions.0041.c: "Build Siege Engines"
 god_artifacts_decisions.0041.d: "Build Defenses"

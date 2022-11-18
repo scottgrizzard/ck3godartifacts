@@ -12,6 +12,9 @@
 		}
 		decaying = no
 		
+		quality = 100
+		wealth = 100
+
 		save_scope_as = newly_created_artifact
 		modifier = artifact_monthly_prestige_8_modifier
 		modifier = artifact_junocrown_modifier

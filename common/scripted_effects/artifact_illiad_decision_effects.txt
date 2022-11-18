@@ -1,9 +1,19 @@
 ﻿###	Illiad and Odysey Artifact
+#  @author Scott Grizzard <scott@scottgrizzard.com>
+#
 #	Options
 # 	- Recruit Poet
-#	- Learn Language (of courtier, or neighbor, or one of the biggies... this will need a script to make a list,
+#	- Learn Language (of courtier, or neighbor, or one of the biggies... 
+#		this will need a script to make a list,
 #		and then pick one off the list)
+#	- Add progress to language scheme
+#	- Finish "convert culture"
+#	- Teach me Diplomacy
+#	- Improve my Chanceller
+#	- Reset Epic Cooldown
+#	- Remove General Challenge Cooldown
 #	- Increase cultural acceptance (random culture in realm, or neighboring culture)
+#	- Recruit Adventurer
 
 artifact_iliad_scroll_create_effect = {
 	create_artifact = {
@@ -18,7 +28,8 @@ artifact_iliad_scroll_create_effect = {
 			type = created_before_history
 			date = 100.1.1
 		}
-		
+		quality = 100
+		wealth = 100
 		decaying = no
 		
 		save_scope_as = newly_created_artifact		
@@ -26,5 +37,327 @@ artifact_iliad_scroll_create_effect = {
 		modifier = artifact_monthly_prestige_8_modifier
 		modifier = artifact_illiad_scroll_modifier
 		
+	}
+}
+
+## Somewhere here, you need to create a list of potential cultures.
+# Do NOT check for duplicates, since the number of duplicates should
+#	raise the chances.
+artifact_iliad_scroll_list_cultures_effect = {
+	# Grab the cultures in your realm
+	root = {
+		every_sub_realm_county = {
+			this.culture = {
+				add_to_list = nearby_cultures	
+			}
+			
+		}
+		every_character_to_title_neighboring_and_across_water_county = {
+			this.culture = {
+				add_to_list = nearby_cultures
+			}
+		}
+		random_in_list = {
+			list = nearby_cultures
+			save_scope_as = poet_culture
+		}
+
+	}
+}
+
+
+artifact_iliad_scroll_recruit_poet_effect = {
+	# Poet should come from poetic culture
+	random_culture_global = {
+		limit = {
+			has_cultural_parameter = characters_are_better_court_poets
+		}
+		save_scope_as = poet_culture
+	}
+
+	create_character = {
+
+		age = { 16 20 }
+
+		gender = female	
+		
+		save_scope_as = the_poet
+		
+		#good poet traits
+		trait = education_learning_4
+		trait = gregarious
+		trait = loyal
+		trait = content
+		trait = journaller
+
+		trait = scholarly_court_2
+
+		trait = poet
+
+		#some random traits
+		random_traits_list = {
+			count = 4
+			journaller = {}
+			scholar = {}
+			intellect_good_1 = {}
+			intellect_good_2 = {}
+			intellect_good_3 = {}
+			shrewd = {}
+			lustful = {}
+			chaste = {}
+			temperate = {}
+			generous = {}
+			patient = {}
+			diligent = {}
+			calm = {}
+			humble = {}
+			cynical = {}
+			honest = {}
+			just = {}
+			brave = {}
+			compassionate = {}
+			forgiving = {}
+			athletic = {}
+			poet = {}
+			beauty_good_1 = {}
+			physique_good_1 = {}
+		}
+
+		# give some nice base stats
+		martial = { 0 10 }
+		diplomacy = { 10 20 }
+		intrigue = { 0 10 }
+		stewardship = { 0 10 }
+		learning = { 10 20 }
+		prowess = { 0 10 }
+		
+		
+		employer = scope:the_reader
+		dynasty = none
+		culture = scope:poet_culture
+	}
+
+	scope:the_poet = {
+		hidden_effect = {
+			#learn some languages
+			if = {
+				limit = {
+					NOT = {
+						knows_language_of_culture = scope:the_reader.culture
+					}
+				}
+				learn_language_of_culture = scope:the_reader.culture
+			}
+			if = {
+				limit = {
+					NOT = {
+						knows_language = language_arabic
+					}
+				}
+				learn_language = language_arabic
+			}
+			if = {
+				limit = {
+					NOT = {
+						knows_language = language_latin
+					}
+				}
+				learn_language = language_latin
+			}			
+			if = {
+				limit = {
+					NOT = {
+						knows_language = language_italian
+					}
+				}
+				learn_language = language_italian
+			}
+			if = {
+				limit = {
+					NOT = {
+						knows_language = language_aramaic
+					}
+				}
+				learn_language = language_aramaic
+			}
+
+			set_relation_friend = scope:the_reader
+		
+			# Something interesting
+			random_list = {
+				10 = {
+					scope:the_poet = {
+						give_witch_secret_or_trait_effect = yes
+					}
+				}
+				10 = {
+					scope:the_poet = {
+						give_deviant_secret_or_trait_effect = yes
+					}
+				}
+				10 = {
+					scope:the_poet = {
+						add_trait = mystic_1
+					}
+				}
+				10 = {
+					scope:the_poet = {
+						add_trait = mystic_2
+					}
+				}
+				10 = {
+					scope:the_poet = {
+						add_trait = mystic_3
+					}
+				}
+				10 = {
+					scope:the_poet = {
+						add_trait = shieldmaiden
+					}
+				}
+				10 = {
+					scope:the_poet = {
+						add_trait = adventurer
+					}
+				}
+			}			
+		}
+	}
+	scope:the_reader = {
+		send_interface_toast = {
+			type = character_arrived
+			title = msg_artifact_iliad_recruited_poet_title
+			desc = msg_artifact_iliad_recruited_poet_desc
+			left_icon = scope:the_poet
+		}		
+	}
+
+}
+
+# Set a random culture's acceptance to 100
+artifact_iliad_scroll_increase_cultural_acceptance_effect = {
+	scope:the_reader = {
+		culture = {
+			save_scope_as = the_reader_culture # For localization
+		}
+		# If one of our realm's cultures is not 100, do that one
+		if = {
+			limit = {
+				any_sub_realm_county = {
+					NOT = { culture = scope:the_reader.culture }
+					culture = {
+						cultural_acceptance = {
+							target = scope:the_reader.culture
+							value < 100
+						}
+					}
+				}
+			}
+			random_sub_realm_county = {
+				# current acceptance is not yet 100
+				limit = {
+					NOT = { culture = scope:the_reader.culture }
+					culture = {
+						cultural_acceptance = {
+							target = scope:the_reader.culture
+							value < 100
+						}
+					}
+				}
+				culture = {
+					save_scope_as = target_culture
+					scope:the_reader = {
+						send_interface_message = {
+							type = iliad_cultural_acceptance_msg
+							title = msg_artifact_iliad_improve_cultural_acceptance_title
+							right_icon = scope:target_culture.culture_head	
+							left_icon = scope:the_reader
+							desc = msg_artifact_iliad_improve_cultural_acceptance_desc
+							culture = {
+								set_cultural_acceptance = {
+									target = scope:target_culture
+									value = 100
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		# otherwise, pick a neighbor
+		else_if = {
+			limit = {
+				any_character_to_title_neighboring_and_across_water_county = {
+					NOT = { culture = scope:the_reader.culture }
+					culture = {
+						cultural_acceptance = {
+							target = scope:the_reader.culture
+							value < 100
+						}
+					}
+				}
+			}
+			random_character_to_title_neighboring_and_across_water_county = {
+				limit = {
+					NOT = { culture = scope:the_reader.culture }
+					culture = {
+						cultural_acceptance = {
+							target = scope:the_reader.culture
+							value < 100
+						}
+					}
+				}
+				culture = {
+					save_scope_as = target_culture
+					scope:the_reader = {
+						send_interface_message = {
+							type = iliad_cultural_acceptance_msg
+							title = msg_artifact_iliad_improve_cultural_acceptance_title
+							right_icon = scope:target_culture.culture_head
+							left_icon = scope:the_reader
+							desc = msg_artifact_iliad_improve_cultural_acceptance_desc
+							tooltip = msg_artifact_iliad_improve_cultural_acceptance_desc
+							culture = {
+								set_cultural_acceptance = {
+									target = scope:target_culture
+									value = 100
+								}
+							}
+							
+						}
+					}
+				}				
+			}
+
+		}
+		# Otherwise, pick a random culture
+		else = {
+			random_culture_global = {
+				limit = {
+					NOT = { this = scope:the_reader.culture }
+					cultural_acceptance = {
+						target = scope:the_reader.culture
+						value < 100
+					}
+				}
+				save_scope_as = target_culture
+				scope:the_reader = {
+					send_interface_message = {
+						type = iliad_cultural_acceptance_msg
+						title = msg_artifact_iliad_improve_cultural_acceptance_title
+						right_icon = scope:target_culture.culture_head	
+						left_icon = scope:the_reader
+						desc = msg_artifact_iliad_improve_cultural_acceptance_desc
+						tooltip = msg_artifact_iliad_improve_cultural_acceptance_desc
+						culture = {
+							set_cultural_acceptance = {
+								target = scope:target_culture
+								value = 100
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }

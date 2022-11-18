@@ -18,6 +18,8 @@
 			recipient = root
 			type = created
 		}
+		quality = 100
+		wealth = 100
 
 		decaying = no
 		

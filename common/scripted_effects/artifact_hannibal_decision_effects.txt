@@ -14,6 +14,9 @@ artifact_hannibal_create_effect = {
 		#modifier = artifact_court_grandeur_baseline_add_6_modifier
 		modifier = artifact_hannibal_modifier
 
+		quality = 100
+		wealth = 100
+
 		save_scope_as = newly_created_artifact
 		decaying = no
 
@@ -26,6 +29,46 @@ artifact_hannibal_create_effect = {
 
 # add general
 artifact_hannibal_recruit_general_effect = {
+
+	custom_tooltip = artifact_hannibal_recruit_general_effect_tooltip
+
+	#Compute culture
+	hidden_effect = {
+		scope:the_starer = {
+			random_list = {
+				10 = {
+					scope:the_starer.culture = {
+						save_scope_as = the_general_culture
+					}
+				}
+				10 = {
+					random_character_to_title_neighboring_and_across_water_county = {
+						this.culture = {
+							save_scope_as = the_general_culture
+						}
+					}
+				}
+				20 = {
+					random_culture_global = {
+						limit = { # Traits with better commanders
+							has_cultural_parameter = commanders_likelier_to_gain_commander_traits				
+						}
+						save_scope_as = the_general_culture
+					}				
+				}				
+				10 = {
+					random_culture_global = {
+						limit = {
+							has_cultural_parameter = has_access_to_shieldmaidens
+						}
+						save_scope_as = the_general_culture
+					}				
+				}
+			}
+		}		
+	}	
+
+
 	create_character = {
 
 		age = { 16 25 }
@@ -115,24 +158,30 @@ artifact_hannibal_recruit_general_effect = {
 		
 		employer = scope:the_starer
 		dynasty = none
-
+		culture = scope:the_general_culture
 	}
 
 	#make my friend
 	hidden_effect = {
 		scope:the_general = {
-			learn_language_of_culture = scope:the_starer.culture
+			if = {
+				limit = {
+					NOT = {
+						knows_language_of_culture = scope:the_starer.culture
+					}
+				}
+				learn_language_of_culture = scope:the_starer.culture
+			}
 			set_relation_friend = scope:the_starer
 		}
-
 	}
 
 	# send a toast
 	send_interface_toast = {
-		type = event_generic_neutral
-		title = msg_recruited_guest_to_court_interaction_title
+		type = character_arrived
+		title = msg_artifact_hannibal_general_title
+		desc = msg_artifact_hannibal_general_desc
 		left_icon = scope:the_general
-
 	}
 }
 

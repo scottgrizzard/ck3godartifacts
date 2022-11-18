@@ -535,16 +535,6 @@ god_artifacts_decisions.0031 = {
 }
 
 ### The Archimedes Codex #########
-#
-#   Learning and Engineering Themed Artifact
-#	Decision Options:
-#	- Recruit Tutor (knows four languages, genius, patient, also poet, and journaler, with high traits,	intellect_good_3, shrewd)
-#	- Teach me (learning traits)
-#	- Build Siege Engines (Trebs and Crossbows)
-#	- Build Walls (builds defensive structures all over realm)
-#	- Build Quarries and Sawmills
-#	- Build a Greenhouse
-#	- Develop university area (add 20 development if development is < 40, for the university zones)
 god_artifacts_decisions.0041 = {
 	type = character_event
 	title = god_artifacts_decisions.0041.title
@@ -615,6 +605,44 @@ god_artifacts_decisions.0041 = {
 		}
 		artifact_archimedes_book_develop_university_areas_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = god_artifacts_decisions.never_mind
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+}
+
+# Iliad and Odyssey
+god_artifacts_decisions.0051 = {
+	type = character_event
+	title = god_artifacts_decisions.0051.title
+	desc = god_artifacts_decisions.0051.desc
+	#immediate = {
+	#	play_music_cue = "mx_cue_positive_effect"
+	#}
+	theme = court
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+
+	# Recruit Poet
+	option = {
+		name = god_artifacts_decisions.0051.a
+		artifact_iliad_scroll_recruit_poet_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	
+	# Increase cultural acceptance
+	option = {
+		name = god_artifacts_decisions.0051.i
+		trigger = {
+			artifact_iliad_scroll_increase_cultural_acceptance_trigger = yes
+		}
+		artifact_iliad_scroll_increase_cultural_acceptance_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.		
 	}
 
 	option = {

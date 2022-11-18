@@ -8,7 +8,10 @@
 		visuals = wall_shield
 		visuals_source = title:k_mountolympus
 		type = wall_shield
-
+	
+		quality = 100
+		wealth = 100
+	
 		modifier = artifact_court_grandeur_baseline_add_6_modifier
 		modifier = artifact_greekgodshield_modifier
 		save_scope_as = newly_created_artifact

@@ -7,7 +7,10 @@
 
 		visuals = diwan
 		type = cabinet
-
+	
+		quality = 100
+		wealth = 100
+	
 		modifier = artifact_court_grandeur_baseline_add_6_modifier
 		modifier = artifact_cleopatra_modifier
 

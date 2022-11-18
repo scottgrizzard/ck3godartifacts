@@ -32,7 +32,7 @@ wave_jolly_roger_decision = {
 		}
 	}
 
-	is_valid = {
+	is_valid_showing_failures_only = {
 		any_character_artifact = {
 			has_artifact_modifier = artifact_jollyroger_modifier
 		}

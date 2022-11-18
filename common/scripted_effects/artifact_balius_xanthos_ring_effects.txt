@@ -11,7 +11,8 @@
 			type = created_before_history
 			date = 100.1.1
 		}
-		
+		quality = 100
+		wealth = 100
 		decaying = no
 		
 		save_scope_as = newly_created_artifact		

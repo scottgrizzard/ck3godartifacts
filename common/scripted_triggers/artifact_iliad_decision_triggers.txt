@@ -1,0 +1,11 @@
+﻿# there exists some culture where relations could be improved... because
+#	someone will manage to cycle through them all.
+artifact_iliad_scroll_increase_cultural_acceptance_trigger = {
+	any_culture_global = {
+		NOT = { this = scope:the_reader.culture }
+		cultural_acceptance = {
+			target = scope:the_reader.culture
+			value < 100
+		}
+	}
+}

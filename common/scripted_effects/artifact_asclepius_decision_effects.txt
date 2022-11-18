@@ -3,6 +3,8 @@
 		name = artifact_asclepius_name
 		description = artifact_asclepius_desc
 		
+		decoration_material_wire_gold = yes
+
 		rarity = illustrious
 		
 		type = regalia
@@ -13,6 +15,9 @@
 
 		modifier = artifact_monthly_prestige_8_modifier
 		modifier = artifact_asclepius_modifier
+
+		quality = 1000
+		wealth = 1000
 
 		history = {
 			location = root.capital_province
@@ -30,75 +35,168 @@
 
 # Recruit Doctor
 artifact_asclepius_recruit_doctor_effect = {
-	create_character = {
 
-		age = { 16 25 }
-		gender = female
-		
-		save_scope_as = the_doctor
-		
-		#good doctor traits
-		trait = education_learning_4
-		trait = whole_of_body
-		trait = scholar
-		trait = mystic_3
-		trait = physician_3
-		trait = lifestyle_gardener
-		trait = lifestyle_herbalist
-		
-		random_traits_list = {
-			count = 1
-			intellect_good_1 = {}
-			intellect_good_2 = {}
-			intellect_good_3 = {}
-			shrewd = {}
-		}
+	custom_tooltip = artifact_asclepius_recruit_doctor_effect_tooltip
 
-		# personality
-		trait = compassionate
-		trait = patient
-		random_traits_list = {
-			count = 2
-			temperate = {}
-			diligent = {}
-			content = {}
-			calm = {}
-			arrogant = {}
-			humble = {}
-			honest = {}
-			cynical = {}
-			shy = {}
-			athletic = {}
-			forgiving = {}
-		}
-
-		# give some nice base stats
-		martial = { 0 10 }
-		diplomacy = { 5 10 }
-		intrigue = { 0 5 }
-		stewardship = { 0 10 }
-		learning = { 10 20 }
-		prowess = { 0 15 } 
-		
-		employer = scope:the_starer
-		dynasty = none
-
-	}
-
-	#make my friend
 	hidden_effect = {
-		scope:the_doctor = {
+		# Grab a culture for the doctor
+		#	This should favor close cultures, cultures with compassion, and cultures
+		#	with herbalists
+		scope:the_starer = {
+			every_sub_realm_county = {
+				this.culture = {
+					add_to_list = nearby_cultures	
+				}
+				
+			}
+			every_character_to_title_neighboring_and_across_water_county = {
+				this.culture = {
+					add_to_list = nearby_cultures
+				}
+			}
+			every_culture_global = {
+				limit = {
+					OR = {
+						has_cultural_parameter = herbalist_traits_more_common
+						has_cultural_parameter = compassionate_trait_more_common
+					}
+				}
+				add_to_list = nearby_cultures
+			}
+
+			random_in_list = {
+				list = nearby_cultures
+				save_scope_as = doctor_culture
+			}
+			
+			# clear the list
+			clear_variable_list = nearby_cultures
+
+		}
 		
-			learn_language_of_culture = scope:the_starer.culture
-			set_relation_friend = scope:the_starer
+		create_character = {
+
+			age = { 16 19 }
+			gender = female
+			
+			save_scope_as = the_doctor
+			
+			#good doctor traits
+			trait = education_learning_4
+			trait = whole_of_body
+			trait = scholar
+			trait = mystic_3
+			trait = physician_3
+			trait = lifestyle_gardener
+			trait = lifestyle_herbalist
+			trait = loyal
+
+			random_traits_list = {
+				count = 1
+				intellect_good_1 = {}
+				intellect_good_2 = {}
+				intellect_good_3 = {}
+				shrewd = {}
+			}
+
+			# personality
+			trait = compassionate
+			trait = patient
+			random_traits_list = {
+				count = 3
+				temperate = {}
+				diligent = {}
+				content = {}
+				calm = {}
+				arrogant = {}
+				humble = {}
+				honest = {}
+				cynical = {}
+				shy = {}
+				gregarious = {}
+				athletic = {}
+				forgiving = {}
+				pure_blooded = {}
+				fecund = {}
+				physique_good_1 = {}
+				physique_good_2 = {}
+				beauty_good_1 = {}
+				beauty_bad_1 = {}
+			}
+
+			# give some nice base stats
+			martial = { 0 10 }
+			diplomacy = { 5 10 }
+			intrigue = { 0 5 }
+			stewardship = { 0 10 }
+			learning = { 10 20 }
+			prowess = { 0 15 } 
+			
+			culture = scope:doctor_culture
+			employer = scope:the_starer
+			dynasty = none
+
 		}
 
+		scope:the_doctor = {
+			if = {
+				limit = {
+					NOT = {
+						knows_language_of_culture = scope:the_starer.culture
+					}
+				}
+				learn_language_of_culture = scope:the_starer.culture
+			}
+
+			#make my friend
+			set_relation_friend = scope:the_starer
+		
+			#Something interesting...or maybe several
+			if = {
+				limit = {
+					NOT = { has_trait = zealous }
+				}
+				random = {
+					chance = 20
+					add_secret = { type = secret_non_believer }
+				}
+			}
+			random = {
+				chance = 50
+				add_secret = { type = secret_witch }
+			}
+			random = {
+				chance = 10
+				add_secret = { type = secret_deviant }
+			}
+			if = {
+				limit = {
+					culture = { has_cultural_parameter = has_access_to_shieldmaidens }
+				}
+				random = {
+					chance = 25
+					add_trait = shieldmaiden
+					add_trait = strong
+					hidden_effect = {
+						remove_trait = physique_good_1
+						remove_trait = physique_good_2
+					}
+					add_trait = physique_good_3
+					add_trait = blademaster_2
+				}
+			}
+			random = {
+				chance = 20
+				add_trait = adventurer
+			}
+		}		
 	}
 
 	# send a toast
 	send_interface_toast = {
-		type = event_generic_neutral
-		title = msg_recruited_guest_to_court_interaction_title
+		type = character_arrived
+		title = msg_artifact_asclepius_recruited_doctor_title
+		desc = msg_artifact_asclepius_recruited_doctor_desc
 		left_icon = scope:the_doctor
 	}
 }
@@ -437,104 +535,363 @@ artifact_asclepius_heal_me_effect = {
 artifact_asclepius_heal_court_effect = {
 	scope:the_starer = {
 		every_courtier_or_guest = {
+			save_scope_as = the_patient
 			# Always remove stds
 			if = {
 				limit = { has_trait = great_pox }
-				remove_trait = great_pox
+				
+				scope:the_starer = {
+					send_interface_toast = {
+						type = event_court_physician_good
+						title = msg_artifact_asclepius_healed_title
+						desc = msg_artifact_asclepius_healed_desc
+						left_icon = scope:the_patient
+
+						scope:the_patient = {
+							remove_trait = great_pox
+						}
+					}
+				}
 			}
 			if = {
 				limit = { has_trait = early_great_pox }
-				remove_trait = early_great_pox
+				scope:the_starer = {
+					send_interface_toast = {
+						type = event_court_physician_good
+						title = msg_artifact_asclepius_healed_title
+						desc = msg_artifact_asclepius_healed_desc
+						left_icon = scope:the_patient
+
+						scope:the_patient = {
+							remove_trait = early_great_pox
+						}
+					}
+				}
 			}
 			if = {
 				limit = { has_trait = lovers_pox }
-				remove_trait = lovers_pox
+				scope:the_starer = {
+					send_interface_toast = {
+						type = event_court_physician_good
+						title = msg_artifact_asclepius_healed_title
+						desc = msg_artifact_asclepius_healed_desc
+						left_icon = scope:the_patient
+
+						scope:the_patient = {
+							remove_trait = lovers_pox
+						}
+					}
+				}
 			}
 			if = {
 				limit = { has_trait = leper }
-				remove_trait = leper
+				scope:the_starer = {
+					send_interface_toast = {
+						type = event_court_physician_good
+						title = msg_artifact_asclepius_healed_title
+						desc = msg_artifact_asclepius_healed_desc
+						left_icon = scope:the_patient
+
+						scope:the_patient = {
+							remove_trait = leper
+						}
+					}
+				}
 			}
 
 
 			random_list = {
 				10 = {
 					trigger = { has_trait = pneumonic }
-					remove_trait = pneumonic
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = pneumonic
+							}
+						}
+					}					
 				}
 				10 = {
 					trigger = { has_trait = wounded_1 }
-					remove_trait = wounded_1
-					add_trait = scarred
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = wounded_1
+								add_trait = scarred
+							}
+						}
+					}						
+					
 				}
 				10 = {
 					trigger = { has_trait = wounded_2 }
-					remove_trait = wounded_2
-					add_trait = wounded_1
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = wounded_2
+								add_trait = wounded_1
+							}
+						}
+					}	
+
 				}
 				10 = {
 					trigger = { has_trait = wounded_3 }
-					remove_trait = wounded_3
-					add_trait = wounded_2
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = wounded_3
+								add_trait = wounded_2
+							}
+						}
+					}	
+					
 				}
 				10 = {
 					trigger = { has_trait = maimed }
-					remove_trait = maimed
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = maimed
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = one_eyed }
-					remove_trait = one_eyed
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = one_eyed
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = one_legged }
-					remove_trait = one_legged
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = one_legged
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = disfigured }
-					remove_trait = disfigured
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = disfigured
+								add_trait = scarred
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = infirm }
-					remove_trait = infirm
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = infirm
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = incapable }
-					remove_trait = incapable
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = incapable
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = gout_ridden }
-					remove_trait = gout_ridden
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = gout_ridden
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = consumption }
-					remove_trait = consumption
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = consumption
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = cancer }
-					remove_trait = cancer
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = cancer
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = typhus }
-					remove_trait = typhus
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = typhus
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = bubonic_plague }
-					remove_trait = bubonic_plague
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = bubonic_plague
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = smallpox }
-					remove_trait = smallpox
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = smallpox
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = sickly }
-					remove_trait = sickly
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = sickly
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = blind }
-					remove_trait = blind
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+	
+							scope:the_patient = {
+								remove_trait = blind
+							}
+						}
+					}						
 				}
 				10 = {
 					trigger = { has_trait = ill }
-					remove_trait = ill
+					scope:the_starer = {
+						send_interface_toast = {
+							type = event_court_physician_good
+							title = msg_artifact_asclepius_healed_title
+							desc = msg_artifact_asclepius_healed_desc
+							left_icon = scope:the_patient
+
+							scope:the_patient = {
+								remove_trait = ill
+							}
+						}
+					}						
 				}
 			}
 		}
@@ -543,45 +900,98 @@ artifact_asclepius_heal_court_effect = {
 
 # Just remove all stds, without doing the "remove one" thing
 artifact_asclepius_heal_stds_effect = {
+	# Instead of running this on and on, build a list... and include
+	#  consorts of lovers on it.
 	scope:the_starer = {
 		every_consort = {
-			if = {
-				limit = { has_trait = great_pox }
-				remove_trait = great_pox
-			}
-			if = {
-				limit = { has_trait = early_great_pox }
-				remove_trait = early_great_pox
-			}
-			if = {
-				limit = { has_trait = lovers_pox }
-				remove_trait = lovers_pox
-			}
-			if = {
-				limit = { has_trait = leper }
-				remove_trait = leper
-			}
+			add_to_list = peeps_to_heal
 		}
 		every_relation = {
 			type = lover
-			type = soulmate
+			add_to_list = peeps_to_heal
 
-			if = {
-				limit = { has_trait = great_pox }
-				remove_trait = great_pox
+			every_consort = {  #all your lover's consorts
+				limit = {
+					NOT = { this = scope:the_starer }
+				}
+				add_to_list = peeps_to_heal
 			}
-			if = {
-				limit = { has_trait = early_great_pox }
-				remove_trait = early_great_pox
+		}
+		every_relation = {
+			type = soulmate
+			add_to_list = peeps_to_heal
+
+			every_consort = {  #all your lover's consorts
+				limit = {
+					NOT = { this = scope:the_starer }
+				}
+				add_to_list = peeps_to_heal
 			}
-			if = {
-				limit = { has_trait = lovers_pox }
-				remove_trait = lovers_pox
-			}
-			if = {
-				limit = { has_trait = leper }
-				remove_trait = leper
-			}
+		}
+	}
+
+	every_in_list = {
+		list = peeps_to_heal
+		save_scope_as = the_patient
+		if = {
+			limit = { has_trait = great_pox }
+			scope:the_starer = {
+				send_interface_toast = {
+					type = event_court_physician_good
+					title = msg_artifact_asclepius_healed_title
+					desc = msg_artifact_asclepius_healed_desc
+					left_icon = scope:the_patient
+
+					scope:the_patient = {
+						remove_trait = great_pox
+					}
+				}
+			}					
+		}
+		if = {
+			limit = { has_trait = early_great_pox }
+			scope:the_starer = {
+				send_interface_toast = {
+					type = event_court_physician_good
+					title = msg_artifact_asclepius_healed_title
+					desc = msg_artifact_asclepius_healed_desc
+					left_icon = scope:the_patient
+
+					scope:the_patient = {
+						remove_trait = early_great_pox
+					}
+				}
+			}				
+		}
+		if = {
+			limit = { has_trait = lovers_pox }
+			scope:the_starer = {
+				send_interface_toast = {
+					type = event_court_physician_good
+					title = msg_artifact_asclepius_healed_title
+					desc = msg_artifact_asclepius_healed_desc
+					left_icon = scope:the_patient
+
+					scope:the_patient = {
+						remove_trait = lovers_pox
+					}
+				}
+			}				
+		}
+		if = {
+			limit = { has_trait = leper }
+			scope:the_starer = {
+				send_interface_toast = {
+					type = event_court_physician_good
+					title = msg_artifact_asclepius_healed_title
+					desc = msg_artifact_asclepius_healed_desc
+					left_icon = scope:the_patient
+
+					scope:the_patient = {
+						remove_trait = leper
+					}
+				}
+			}				
 		}
 	}
 }
