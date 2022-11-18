@@ -14,8 +14,8 @@ artifact_hannibal_create_effect = {
 		#modifier = artifact_court_grandeur_baseline_add_6_modifier
 		modifier = artifact_hannibal_modifier
 
-		quality = 100
-		wealth = 100
+		quality = 1000
+		wealth = 1000
 
 		save_scope_as = newly_created_artifact
 		decaying = no

@@ -17,6 +17,8 @@ god_artifacts_decisions.0041.desc: "You flip through the pages of great learning
 god_artifacts_decisions.0041.a: "Recruit Court Tutor"
 msg_artifact_archimedes_recruited_tutor_title: "Potential Tutor Recruited"
 msg_artifact_archimedes_recruited_tutor_desc: "[the_tutor.GetFirstName] has heard of your facination with Archimedes, and has journeyed to your court.  [the_tutor.GetSheHe|U] would make a good [GetCourtPositionType('court_tutor_court_position').GetName()]."
+artifact_archimedes_recruit_tutor_effect_tooltip: "Recruits an excellent tutor candidate to your court."
+
 
 god_artifacts_decisions.0041.b: "Improve My Brain"
 god_artifacts_decisions.0041.c: "Build Siege Engines"

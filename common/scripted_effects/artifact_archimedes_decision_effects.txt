@@ -198,7 +198,9 @@ artifact_archimedes_book_recruit_tutor_effect = {
 					}
 				}
 				learn_language = language_greek
-			}			set_relation_friend = scope:the_reader
+			}
+			
+			set_relation_friend = scope:the_reader
 			
 			#Something interesting
 			#Something interesting...or maybe several

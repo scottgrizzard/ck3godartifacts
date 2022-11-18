@@ -18,7 +18,6 @@ artifact_jolly_roger_create_effect = {
 		#visuals = banner
 		visuals = jolly_banner_07 # This makes it always the triangular banner
 		visuals_source = title:k_pirates
-		#visuals_source = title:d_sunni
 		
 		modifier = artifact_court_grandeur_baseline_add_6_modifier
 		modifier = artifact_jollyroger_modifier
@@ -26,8 +25,8 @@ artifact_jolly_roger_create_effect = {
 		save_scope_as = newly_created_artifact
 		decaying = no
 
-		quality = 100
-		wealth = 100
+		quality = 1000
+		wealth = 1000
 	}
 }
 
@@ -341,122 +340,56 @@ jolly_roger_recruit_champions_effect = {
 
 	custom_tooltip = jolly_roger_recruit_champions_effect_tooltip
 
-	#Compute culture
+	
 	hidden_effect = {
-		scope:the_waver = {
-			random_list = {
-				10 = {
-					scope:the_waver.culture = {
-						save_scope_as = the_raider_culture
-					}
+		#Compute culture
+		random_list = {
+			10 = {
+				scope:the_waver.culture = {
+					save_scope_as = the_raider_culture
 				}
-				10 = {
+			}
+			10 = {
+				scope:the_waver = {
 					random_character_to_title_neighboring_and_across_water_county = {
 						this.culture = {
 							save_scope_as = the_raider_culture
 						}
 					}
 				}
-				20 = {
-					random_culture_global = {
-						limit = { # Rowdy cultures should be more likely to generate raiders.
-							has_cultural_parameter = rowdy_trait_more_common
-						}
-						save_scope_as = the_raider_culture
-					}				
-				}				
-				10 = {
-					random_culture_global = {
-						limit = {
-							has_cultural_parameter = has_access_to_shieldmaidens
-						}
-						save_scope_as = the_raider_culture
-					}				
-				}
 			}
-		}		
-	}
-
-	create_character = {
-
-		age = { 16 25 }
-
-		gender_female_chance = root_soldier_female_chance		
-		
-		save_scope_as = the_raider
-		
-		#good pirate traits
-		trait = reaver
-		trait = viking
-		trait = berserker
-		trait = shieldmaiden
-		
-		#pirate personality
-		random_traits_list = {
-			count = 2
-			vengeful = {}
-			wrathful = {}
-			brave = {}
-			impatient = {}
-			gregarious = {}
-			callus = {}
-			arrogant = {}
-			fickle = {}
-			cynical = {}
-			zealous = {}
-			lustful = {}
-			gluttonous = {}
-			vengeful = {}
-			irritable = {}
-			rakish = {}
-		}
-
-		#make a giant sometimes
-		random_traits_list = {
-			count = 2
-			giant = {}
-			athletic = {}
-			diligent = {}
-			adventurer = {}
-			blademaster_1 = {}
-			blademaster_2 = {}
-			blademaster_3 = {}
-			physique_good_1 = {}
-			physique_good_2 = {}
-			physique_good_3 = {}
-		}
-
-		# give some nice base stats
-		martial = { 5 15 }
-		diplomacy = { 0 5 }
-		intrigue = { 0 5 }
-		stewardship = { 0 5 }
-		learning = { 0 5 }
-		prowess = { 15 25 } # good knight please
-		
-		culture = scope:the_raider_culture
-		employer = scope:the_waver
-		dynasty = none
-
-	}
-
-	hidden_effect = {
-		scope:the_raider = {
-			
-			if = {
-				limit = {
-					NOT = {
-						knows_language_of_culture = scope:the_waver.culture
+			20 = {
+				random_culture_global = {
+					limit = { # Rowdy cultures should be more likely to generate raiders.
+						has_cultural_parameter = rowdy_trait_more_common
 					}
-				}
-				learn_language_of_culture = scope:the_waver.culture
+					save_scope_as = the_raider_culture
+				}				
+			}				
+			10 = {
+				random_culture_global = {
+					limit = {
+						has_cultural_parameter = has_access_to_shieldmaidens
+					}
+					save_scope_as = the_raider_culture
+				}				
 			}
+		}
+
+		create_character = {
+			location = scope:the_waver.capital_province
+			template = artifact_jolly_roger_champion
+			dynasty = none
+			employer = scope:the_waver
+			save_scope_as = the_raider
+		}
+
+		scope:the_raider = {
 			set_relation_friend = scope:the_waver
 		}
-
 	}
 
-	scope:the_reader = {
+	scope:the_waver = {
 		send_interface_toast = {
 			type = character_arrived
 			title = msg_artifact_jolly_roger_raider_title
