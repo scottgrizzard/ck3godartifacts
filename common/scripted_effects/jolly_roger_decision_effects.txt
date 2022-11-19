@@ -168,7 +168,7 @@ jolly_roger_recruit_pirates_effect = {
 				spawn_army = {
 					levies = 0
 					
-					men_at_arms = {
+					men_at_arms = {  #TODO Make armies toast
 						type = huscarl
 						stacks = 1
 					}
