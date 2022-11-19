@@ -9,3 +9,44 @@ artifact_iliad_scroll_increase_cultural_acceptance_trigger = {
 		}
 	}
 }
+
+artifact_iliad_scroll_teach_me_trigger = {
+	scope:the_reader = {
+		OR = {
+			NOT = { has_trait = education_diplomacy_4 }
+			NOT = { has_trait = diplomatic_court_2 }
+			NOT = { has_perk = diplomat_perk }
+			NOT = { has_perk = august_perk }
+			NOT = { has_perk = family_man_perk }
+			diplomacy < 99
+		}
+	}
+} # end artifact_iliad_scroll_teach_me_trigger
+
+artifact_iliad_improve_chancellor_trigger = {
+	scope:the_reader = {
+		cp:councillor_chancellor = {
+			OR = {
+				NOT = { has_trait = education_diplomacy_4 }
+				NOT = { has_trait = diplomatic_court_2 }
+				NOT = { has_trait = diplomat }
+				diplomacy < 99
+			}
+		}
+	}
+} # end artifact_iliad_improve_chancellor_trigger
+
+artifact_iliad_reset_epic_cooldown_trigger = {
+	scope:the_reader = {
+		is_decision_on_cooldown = commission_epic_decision
+	}
+} # end artifact_iliad_reset_epic_cooldown_trigger
+
+# It appears we cannot check for interaction cooldowns...
+#artifact_iliad_reset_challenge_duel_cooldown_trigger = {
+#	scope:the_reader = {
+#		OR = {
+#			
+#		}
+#	}
+#} # end artifact_iliad_reset_challenge_duel_cooldown_trigger

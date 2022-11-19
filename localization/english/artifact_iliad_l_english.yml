@@ -22,15 +22,22 @@ god_artifacts_decisions.0051.title: "Listen to the Grand Poet"
 god_artifacts_decisions.0051.desc: "Hateful to me as the gates of Hades is that man who hides one thing in his heart and speaks another."
 
 god_artifacts_decisions.0051.a: "Recruit Court Poet"
-god_artifacts_decisions.0051.b: "Improve My Brain"
-god_artifacts_decisions.0051.c: "Add progress to language scheme"
+artifact_iliad_scroll_recruit_poet_effect_tooltip: "Recruits a courtier that would make an excellent court poet."
+
+god_artifacts_decisions.0051.b: "Improve My Diplomacy Skill"
+
 god_artifacts_decisions.0051.d: "Finish Convert Culture"
 god_artifacts_decisions.0051.e: "Teach me Diplomacy"
 god_artifacts_decisions.0051.f: "Improve my Chanceller"
-god_artifacts_decisions.0051.g: "Reset Epic Cooldown"
-god_artifacts_decisions.0051.h: "Reset General Challenge Cooldown"
+god_artifacts_decisions.0051.g: "Reset Commission Epic Cooldown"
+god_artifacts_decisions.0051.h: "Reset General Challenge Cooldowns"
+artifact_iliad_reset_challenge_duel_cooldown_effect_tooltip: "Note: this only removes the general cooldowns.  The target-specific cooldowns will remain."
+
 god_artifacts_decisions.0051.i: "Increase Cultural Acceptance"
 god_artifacts_decisions.0051.j: "Recruit Adventurer"
+artifact_iliad_scroll_recruit_quester_effect_tooltip: "Recruits a character to your court, ready to go on an adventure!"
+msg_artifact_iliad_recruited_quester_title: "Potential Adventurer Recruited"
+msg_artifact_iliad_recruited_quester_desc: "[the_quester.GetFirstName] has heard the Iliad's call.  [the_poet.GetSheHe|U] is ready to set out on a grand adventure!"
 
 iliad_troops.1: "Greek Adventurers"
 

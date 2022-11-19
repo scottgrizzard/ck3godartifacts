@@ -216,16 +216,23 @@ artifact_hannibal_teach_me_effect = {
 				add_trait = viking
 			}
 			10 = { 
-				trigger = { NOT = { has_trait = warlike_court_2 }}
+				trigger = { 
+					NOT = { has_trait = warlike_court_1 }
+					NOT = { has_trait = warlike_court_2 }
+				}
+				#add_trait_force_tooltip = warlike_court_1
+				add_trait = warlike_court_1					
+			}
+			10 = { 
+				trigger = { has_trait = warlike_court_1 }
 				add_trait_force_tooltip = warlike_court_2
 				hidden_effect = { 
 					remove_trait = warlike_court_1
 					add_trait = warlike_court_2
 				}						
-				
 			}
 			20 = { 
-				trigger = { martial < 120 }
+				trigger = { martial < 99 }
 				send_interface_toast = {
 					title = consult_hannibal_skull_decision
 					scope:the_starer = {
