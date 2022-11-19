@@ -54,150 +54,46 @@ artifact_asclepius_recruit_doctor_effect = {
 					add_to_list = nearby_cultures
 				}
 			}
-			every_culture_global = {
-				limit = {
-					OR = {
-						has_cultural_parameter = herbalist_traits_more_common
-						has_cultural_parameter = compassionate_trait_more_common
-					}
+		} # end scope:the_starer
+		every_culture_global = {
+			limit = {
+				OR = {
+					has_cultural_parameter = herbalist_traits_more_common
+					has_cultural_parameter = compassionate_trait_more_common
 				}
-				add_to_list = nearby_cultures
 			}
-
-			random_in_list = {
-				list = nearby_cultures
-				save_scope_as = doctor_culture
-			}
-			
-			# clear the list
-			clear_variable_list = nearby_cultures
-
+			add_to_list = nearby_cultures
 		}
+
+		random_in_list = {
+			list = nearby_cultures
+			save_scope_as = the_doctor_culture
+		}
+		# clear the list
+		clear_variable_list = nearby_cultures
 		
 		create_character = {
-
-			age = { 16 19 }
-			gender = female
-			
+			location = scope:the_starer.capital_province
+			template = artifact_asclepius_doctor
 			save_scope_as = the_doctor
-			
-			#good doctor traits
-			trait = education_learning_4
-			trait = whole_of_body
-			trait = scholar
-			trait = mystic_3
-			trait = physician_3
-			trait = lifestyle_gardener
-			trait = lifestyle_herbalist
-			trait = loyal
-
-			random_traits_list = {
-				count = 1
-				intellect_good_1 = {}
-				intellect_good_2 = {}
-				intellect_good_3 = {}
-				shrewd = {}
-			}
-
-			# personality
-			trait = compassionate
-			trait = patient
-			random_traits_list = {
-				count = 3
-				temperate = {}
-				diligent = {}
-				content = {}
-				calm = {}
-				arrogant = {}
-				humble = {}
-				honest = {}
-				cynical = {}
-				shy = {}
-				gregarious = {}
-				athletic = {}
-				forgiving = {}
-				pure_blooded = {}
-				fecund = {}
-				physique_good_1 = {}
-				physique_good_2 = {}
-				beauty_good_1 = {}
-				beauty_bad_1 = {}
-			}
-
-			# give some nice base stats
-			martial = { 0 10 }
-			diplomacy = { 5 10 }
-			intrigue = { 0 5 }
-			stewardship = { 0 10 }
-			learning = { 10 20 }
-			prowess = { 0 15 } 
-			
-			culture = scope:doctor_culture
 			employer = scope:the_starer
 			dynasty = none
-
 		}
 
 		scope:the_doctor = {
-			if = {
-				limit = {
-					NOT = {
-						knows_language_of_culture = scope:the_starer.culture
-					}
-				}
-				learn_language_of_culture = scope:the_starer.culture
-			}
-
 			#make my friend
 			set_relation_friend = scope:the_starer
-		
-			#Something interesting...or maybe several
-			if = {
-				limit = {
-					NOT = { has_trait = zealous }
-				}
-				random = {
-					chance = 20
-					add_secret = { type = secret_non_believer }
-				}
-			}
-			random = {
-				chance = 50
-				add_secret = { type = secret_witch }
-			}
-			random = {
-				chance = 10
-				add_secret = { type = secret_deviant }
-			}
-			if = {
-				limit = {
-					culture = { has_cultural_parameter = has_access_to_shieldmaidens }
-				}
-				random = {
-					chance = 25
-					add_trait = shieldmaiden
-					add_trait = strong
-					hidden_effect = {
-						remove_trait = physique_good_1
-						remove_trait = physique_good_2
-					}
-					add_trait = physique_good_3
-					add_trait = blademaster_2
-				}
-			}
-			random = {
-				chance = 20
-				add_trait = adventurer
-			}
 		}		
-	}
+	} #end hidden_effect
 
 	# send a toast
-	send_interface_toast = {
-		type = character_arrived
-		title = msg_artifact_asclepius_recruited_doctor_title
-		desc = msg_artifact_asclepius_recruited_doctor_desc
-		left_icon = scope:the_doctor
+	scope:the_starer = {
+		send_interface_toast = {
+			type = character_arrived
+			title = msg_artifact_asclepius_recruited_doctor_title
+			desc = msg_artifact_asclepius_recruited_doctor_desc
+			left_icon = scope:the_doctor
+		}
 	}
 }
 

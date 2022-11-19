@@ -34,147 +34,50 @@ artifact_hannibal_recruit_general_effect = {
 
 	#Compute culture
 	hidden_effect = {
-		scope:the_starer = {
-			random_list = {
-				10 = {
-					scope:the_starer.culture = {
+		random_list = {
+			10 = {
+				scope:the_starer.culture = {
+					save_scope_as = the_general_culture
+				}
+			}
+			10 = {
+				random_character_to_title_neighboring_and_across_water_county = {
+					this.culture = {
 						save_scope_as = the_general_culture
 					}
 				}
-				10 = {
-					random_character_to_title_neighboring_and_across_water_county = {
-						this.culture = {
-							save_scope_as = the_general_culture
-						}
+			}
+			20 = {
+				random_culture_global = {
+					limit = { # Traits with better commanders
+						has_cultural_parameter = commanders_likelier_to_gain_commander_traits
 					}
-				}
-				20 = {
-					random_culture_global = {
-						limit = { # Traits with better commanders
-							has_cultural_parameter = commanders_likelier_to_gain_commander_traits				
-						}
-						save_scope_as = the_general_culture
-					}				
+					save_scope_as = the_general_culture
 				}				
-				10 = {
-					random_culture_global = {
-						limit = {
-							has_cultural_parameter = has_access_to_shieldmaidens
-						}
-						save_scope_as = the_general_culture
-					}				
-				}
-			}
-		}		
-	}	
-
-
-	create_character = {
-
-		age = { 16 25 }
-		
-		gender_female_chance = root_soldier_female_chance
-		
-		save_scope_as = the_general
-		
-		#good general traits
-		trait = logistician
-		trait = shieldmaiden
-		trait = strategist
-		trait = education_martial_4
-		
-		# major general traits
-		random_traits_list = {
-			count = 5
-			military_engineer = {}
-			aggressive_attacker = {}
-			unyielding_defender = {}
-			forder = {}
-			flexible_leader = {}
-			desert_warrior = {}
-			jungle_stalker = {}
-			reaver = {}
-			reckless = {}
-			holy_warrior = {}
-			open_terrain_expert = {}
-			rough_terrain_expert = {}
-			forest_fighter = {}
-			organizer = {}
-			winter_soldier = {}
-			faith_warrior = {}
-			pilgrim = {}
-			viking = {}
-			berserker = {}
-			blademaster_1 = {}
-			blademaster_2 = {}
-			blademaster_3 = {}
-		}
-		
-		random_traits_list = {
-			count = 1
-			intellect_good_1 = {}
-			intellect_good_2 = {}
-			intellect_good_3 = {}
-			shrewd = {}
-		}
-
-
-		# personality
-		trait = content
-		trait = loyal
-		random_traits_list = {
-			count = 3
-			reveler_1 = {}
-			hunter_1 = {}
-			temperate = {}
-			lustful = {}
-			gluttonous = {}
-			patient = {}
-			brave = {}
-			diligent = {}
-			calm = {}
-			gregarious = {}
-			just = {}
-			wrathful = {}
-			arrogant = {}
-			humble = {}
-			honest = {}
-			cynical = {}
-			zealous = {}
-			compassionate = {}
-			vengeful = {}
-			athletic = {}
-			forgiving = {}
-			poet = {}
-		}
-
-		# give some nice base stats
-		martial = { 10 20 }
-		diplomacy = { 0 5 }
-		intrigue = { 0 5 }
-		stewardship = { 0 10 }
-		learning = { 0 10 }
-		prowess = { 5 20 } 
-		
-		employer = scope:the_starer
-		dynasty = none
-		culture = scope:the_general_culture
-	}
-
-	#make my friend
-	hidden_effect = {
-		scope:the_general = {
-			if = {
-				limit = {
-					NOT = {
-						knows_language_of_culture = scope:the_starer.culture
+			}				
+			10 = {
+				random_culture_global = {
+					limit = {
+						has_cultural_parameter = has_access_to_shieldmaidens
 					}
-				}
-				learn_language_of_culture = scope:the_starer.culture
+					save_scope_as = the_general_culture
+				}				
 			}
+			
+		} #end random_list	
+		
+		create_character = {
+			location = scope:the_starer.capital_province
+			template = artifact_hannibal_general
+			save_scope_as = the_general
+			employer = scope:the_starer
+			dynasty = none
+		}
+
+		scope:the_general = {
 			set_relation_friend = scope:the_starer
 		}
-	}
+	} #end hidden_effect
 
 	# send a toast
 	send_interface_toast = {
@@ -322,7 +225,7 @@ artifact_hannibal_teach_me_effect = {
 				
 			}
 			20 = { 
-				trigger = { martial < 100 }
+				trigger = { martial < 120 }
 				send_interface_toast = {
 					title = consult_hannibal_skull_decision
 					scope:the_starer = {
@@ -811,7 +714,7 @@ artifact_hannibal_improve_marshal_effect = {
 					}
 				}
 				1000 = { # Almost always pick this, or one of the education traits 
-					trigger = { martial < 100 }
+					trigger = { martial < 120 }
 					scope:the_starer = {
 						send_interface_toast = {
 							title = consult_hannibal_skull_decision
