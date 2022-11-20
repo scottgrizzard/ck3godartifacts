@@ -2,3 +2,12 @@
 
 cleopatra_couch_artifact_name: "Chaise Lounge of Cleopatra"
 cleopatra_couch_artifact_desc: "Behold, the couch of Cleopatra, where she seduced Julius Caesar and Marc Antony.  I don't know what those stains are... could be blood, or snake venom, or something else."
+
+artifact_use_cleopatra_couch_decision: "Recline on Cleopatra's Couch"
+artifact_use_cleopatra_couch_decision_tooltip: ""
+artifact_use_cleopatra_couch_decision_desc: ""
+artifact_use_cleopatra_couch_decision_confirm: "Recline on the couch."
+
+artifact_cleopatra_teach_me_effect_tooltip: "Teaches intrigue."
+
+artifact_cleopatra_improve_spymaster_effect_tooltip: "Improves my spymaster."

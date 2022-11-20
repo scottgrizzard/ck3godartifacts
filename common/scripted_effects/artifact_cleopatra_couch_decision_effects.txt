@@ -1,4 +1,16 @@
-﻿artifact_cleopatra_couch_create_effect = {
+﻿### Cleopatra's Couch (Intrigue Artifact)
+# Options
+#	Make me desirable (traits)
+#	Teach me (intrigue)
+#	Improve my spymaster
+#	Demand loyalty (makes all courtiers and vassals both loyal and content)
+#	Recruit Food Taster
+#	Recruit Cup-Bearer
+#	Recruit Lady in Waiting
+#	Recruit Chief Eunuch
+#	Make the Desert Bloom (build agricultrual desert buildings)
+
+artifact_cleopatra_couch_create_effect = {
 	create_artifact = {
 		name = cleopatra_couch_artifact_name
 		description = cleopatra_couch_artifact_desc
@@ -8,8 +20,8 @@
 		visuals = diwan
 		type = cabinet
 	
-		quality = 100
-		wealth = 100
+		quality = 1000
+		wealth = 1000
 	
 		modifier = artifact_court_grandeur_baseline_add_6_modifier
 		modifier = artifact_cleopatra_modifier
@@ -17,4 +29,273 @@
 		save_scope_as = newly_created_artifact
 		decaying = no
 	}
-}
+} # end artifact_cleopatra_couch_create_effect
+
+#make me desirable... beauty and other effects on me
+artifact_cleopatra_improve_me_effect = {
+	scope:the_artifact_user = {
+		if = {
+			limit = {
+				has_trait = beauty_bad_3
+			}
+			add_trait_force_tooltip = beauty_bad_2
+			remove_trait = beauty_bad_3
+			add_trait = beauty_bad_2
+		}
+		else_if = {
+			limit = {
+				has_trait = beauty_bad_2
+			}
+			add_trait_force_tooltip = beauty_bad_1
+			remove_trait = beauty_bad_2
+			add_trait = beauty_bad_1
+		}
+		else_if = {
+			limit = {
+				has_trait = beauty_bad_1
+			}
+			remove_trait = beauty_bad_1
+		}
+		else_if = {
+			limit = {
+				has_trait = beauty_good_1
+			}
+			add_trait_force_tooltip = beauty_good_2
+			hidden_effect = {
+				remove_trait = beauty_good_1
+				add_trait = beauty_good_2
+			}
+		}
+		else_if = {
+			limit = {
+				has_trait = beauty_good_2
+			}
+			add_trait_force_tooltip = beauty_good_3
+			hidden_effect = {
+				remove_trait = beauty_good_2
+				add_trait = beauty_good_3
+			}
+		}
+		else = {
+			add_trait = beauty_good_1
+		}
+	} # end scope:the_artifact_user
+} # end artifact_cleopatra_improve_me_effect
+
+artifact_cleopatra_teach_me_effect = {
+	custom_tooltip = artifact_cleopatra_teach_me_effect_tooltip
+	scope:the_artifact_user = {
+		random_list = {
+			50 = {
+				trigger = {
+					age >= 16
+					NOT = { has_trait = education_intrigue_1 }
+					NOT = { has_trait = education_intrigue_2 }
+					NOT = { has_trait = education_intrigue_3 }
+					NOT = { has_trait = education_intrigue_4 }
+				}
+				add_trait = education_intrigue_1
+			}
+			40 = {
+				trigger = {
+					age >= 16
+					has_trait = education_intrigue_1 
+				}
+				# this forces you to see education_intrigue_2 gain in the tooltip, even though you have an opposite trait right now.
+				add_trait_force_tooltip = education_intrigue_2
+				hidden_effect = { 
+					remove_trait = education_intrigue_1
+					add_trait = education_intrigue_2
+				}
+			}
+			30 = {
+				trigger = {
+					age >= 16
+					has_trait = education_intrigue_2 
+				}
+				add_trait_force_tooltip = education_intrigue_3 
+				hidden_effect = { 
+					remove_trait = education_intrigue_2 
+					add_trait = education_intrigue_3
+				}
+				
+			}			
+			20 = {
+				trigger = {
+					age >= 16
+					has_trait = education_intrigue_3 
+				}
+				add_trait_force_tooltip = education_intrigue_4 
+				hidden_effect = { 
+					remove_trait = education_intrigue_3 
+					add_trait = education_intrigue_4
+				}
+			}
+			10 = { 
+				trigger = { 
+					NOT = { has_trait = intrigue_court_1 }
+					NOT = { has_trait = intrigue_court_2 }
+				}
+				add_trait = intrigue_court_1					
+			}
+			10 = { 
+				trigger = { has_trait = intrigue_court_1 }
+				add_trait_force_tooltip = intrigue_court_2
+				hidden_effect = { 
+					remove_trait = intrigue_court_1
+					add_trait = intrigue_court_2
+				}						
+			}
+			20 = { 
+				trigger = { intrigue < 99 }
+				send_interface_toast = {
+					title = artifact_use_cleopatra_couch_decision
+					scope:the_artifact_user = {
+						add_intrigue_skill = 10
+					}
+				}					
+			}					
+			20 = {
+				trigger = {
+					OR = {
+						NOT = { has_perk = schemer_perk }
+						NOT = { has_perk = seducer_perk }
+						NOT = { has_perk = torturer_perk }
+					}
+				}
+				send_interface_toast = {
+					title = artifact_use_cleopatra_couch_decision
+					scope:the_artifact_user = {
+						add_intrigue_lifestyle_perk_points = 1
+					}
+				}
+			}
+		} # end random_list
+		force_character_skill_recalculation = yes
+	} # end scope:artifact_user
+} # end artifact_cleopatra_teach_me_effect
+
+artifact_cleopatra_improve_spymaster_effect = {
+	custom_tooltip = artifact_cleopatra_improve_spymaster_effect_tooltip
+	
+	scope:the_artifact_user = {
+		# get spymaster
+		cp:councillor_marshal = {
+			random_list = {
+				500 = {
+					trigger = {
+						NOT = { has_trait = education_intrigue_4 }
+						NOT = { has_trait = education_intrigue_3 }
+						NOT = { has_trait = education_intrigue_2 }
+						NOT = { has_trait = education_intrigue_1 }
+					}
+					scope:the_artifact_user = {
+						send_interface_toast = {
+							title = consult_hannibal_skull_decision
+							left_icon = cp:councillor_marshal
+							cp:councillor_marshal = {
+								add_trait = education_intrigue_1
+							}
+						}
+					}
+					
+				}
+				400 = {
+					trigger = {
+						has_trait = education_intrigue_1 
+					}
+					# can you put a custom tooltip here about upgrading your martial education?
+					add_trait_force_tooltip = education_intrigue_2 
+					hidden_effect = { remove_trait = education_intrigue_1 }
+					scope:the_artifact_user = {
+						send_interface_toast = {
+							title = consult_hannibal_skull_decision
+							left_icon = cp:councillor_marshal
+							cp:councillor_marshal = {
+								add_trait = education_intrigue_2
+							}
+						}
+					}
+				}
+				300 = {
+					trigger = {
+						has_trait = education_intrigue_2 
+					}
+					add_trait_force_tooltip = education_intrigue_3 
+					hidden_effect = { remove_trait = education_intrigue_2 }
+					scope:the_artifact_user = {
+						send_interface_toast = {
+							title = consult_hannibal_skull_decision
+							left_icon = cp:councillor_marshal
+							cp:councillor_marshal = {
+								add_trait = education_intrigue_3
+							}
+						}
+					}
+				}			
+				200 = {
+					trigger = {
+						has_trait = education_intrigue_3 
+					}
+					add_trait_force_tooltip = education_intrigue_4
+					hidden_effect = { remove_trait = education_intrigue_3 }
+					scope:the_artifact_user = {
+						send_interface_toast = {
+							title = consult_hannibal_skull_decision
+							left_icon = cp:councillor_marshal
+							cp:councillor_marshal = {
+								add_trait = education_intrigue_4
+							}
+						}
+					}
+				}
+				10 = { 
+					trigger = { NOT = { has_trait = warlike_court_2 }}
+					add_trait_force_tooltip = warlike_court_2 
+					hidden_effect = { remove_trait = warlike_court_1 }				
+					scope:the_artifact_user = {
+						send_interface_toast = {
+							title = consult_hannibal_skull_decision
+							left_icon = cp:councillor_marshal
+							cp:councillor_marshal = {
+								add_trait = warlike_court_2
+							}
+						}
+					}
+				}
+				1000 = { # Almost always pick this, or one of the education traits 
+					trigger = { martial < 99 }
+					scope:the_artifact_user = {
+						send_interface_toast = {
+							title = consult_hannibal_skull_decision
+							left_icon = cp:councillor_marshal
+							cp:councillor_marshal = {
+								add_martial_skill = 10 
+							}
+						}
+					}
+				}
+			} # end random_list
+		}
+	}
+} # end artifact_cleopatra_improve_spymaster_effect
+
+# Make court loyal...
+#	add loyal and content personality to all court members and vassals
+artifact_cleopatra_make_court_loyal = {
+
+} # end artifact_cleopatra_make_court_loyal
+
+#	Recruit Food Taster
+artifact_cleopatra_recruit_food_taster = {
+
+} # end artifact_cleopatra_recruit_food_taster
+
+#	Recruit Cup-Bearer
+artifact_cleopatra_recruit_cup_bearer = {
+
+} # end artifact_cleopatra_recruit_cup_bearer
+
+#	Recruit Lady in Waiting
+#	Recruit Chief Eunuch
+#	Make the Desert Bloom (build agricultrual desert buildings)
