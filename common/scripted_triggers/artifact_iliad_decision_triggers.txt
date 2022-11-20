@@ -10,6 +10,16 @@ artifact_iliad_scroll_increase_cultural_acceptance_trigger = {
 	}
 }
 
+artifact_iliad_scroll_finish_convert_culture_trigger = {
+	scope:the_reader = {
+		# get steward
+		exists = cp:councillor_steward
+		cp:councillor_steward = {
+			is_performing_council_task = task_promote_culture
+		}
+	}
+}
+
 artifact_iliad_scroll_teach_me_trigger = {
 	scope:the_reader = {
 		OR = {

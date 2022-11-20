@@ -73,6 +73,17 @@ artifact_iliad_scroll_recruit_poet_effect = {
 	}
 }
 
+artifact_iliad_scroll_finish_convert_culture_effect = {
+	custom_tooltip = artifact_iliad_scroll_finish_convert_culture_effect_tooltip
+
+	scope:the_reader = {
+		# get steward
+		cp:councillor_steward = {
+			finish_council_task = yes
+		}
+	}
+}
+
 # Improve my diplomacy skill
 artifact_iliad_scroll_teach_me_effect = {
 	scope:the_reader = {

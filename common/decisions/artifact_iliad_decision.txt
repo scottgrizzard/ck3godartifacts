@@ -26,7 +26,7 @@ artifact_iliad_scroll_decision = {
 		hidden_effect = {
 			save_scope_as = the_reader
 
-			trigger_event = { id = god_artifacts_decisions.0051 }			
+			trigger_event = { id = artifact_iliad_decision.01 }			
 		}
 
 	}

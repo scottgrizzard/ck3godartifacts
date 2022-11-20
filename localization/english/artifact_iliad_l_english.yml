@@ -17,24 +17,26 @@ msg_artifact_iliad_recruited_poet_desc: "[the_poet.GetFirstName] has heard the I
 msg_artifact_iliad_improve_cultural_acceptance_title: "Improved Cultural Relations"
 msg_artifact_iliad_improve_cultural_acceptance_tooltip: "Relations with that guy's culture have improved."
 msg_artifact_iliad_improve_cultural_acceptance_desc: "Mutual respect and understanding between the [the_reader_culture.GetName] and the [target_culture.GetName] cultures has dramatically improved."
-god_artifacts_decisions.0051.title: "Listen to the Grand Poet"
+artifact_iliad_decision.01.title: "Listen to the Grand Poet"
 #TODO replace with a cycle of quotes, like jolly roger does
-god_artifacts_decisions.0051.desc: "Hateful to me as the gates of Hades is that man who hides one thing in his heart and speaks another."
+artifact_iliad_decision.01.desc: "Hateful to me as the gates of Hades is that man who hides one thing in his heart and speaks another."
 
-god_artifacts_decisions.0051.a: "Recruit Court Poet"
+artifact_iliad_decision.01.a: "Recruit Court Poet"
 artifact_iliad_scroll_recruit_poet_effect_tooltip: "Recruits a courtier that would make an excellent court poet."
 
-god_artifacts_decisions.0051.b: "Improve My Diplomacy Skill"
+artifact_iliad_decision.01.b: "Improve My Diplomacy Skill"
 
-god_artifacts_decisions.0051.d: "Finish Convert Culture"
-god_artifacts_decisions.0051.e: "Teach me Diplomacy"
-god_artifacts_decisions.0051.f: "Improve my Chanceller"
-god_artifacts_decisions.0051.g: "Reset Commission Epic Cooldown"
-god_artifacts_decisions.0051.h: "Reset General Challenge Cooldowns"
+artifact_iliad_decision.01.d: "Finish Convert Culture"
+artifact_iliad_scroll_finish_convert_culture_effect_tooltip: "Steward will finish the current task."
+
+artifact_iliad_decision.01.e: "Teach me Diplomacy"
+artifact_iliad_decision.01.f: "Improve my Chanceller"
+artifact_iliad_decision.01.g: "Reset Commission Epic Cooldown"
+artifact_iliad_decision.01.h: "Reset General Challenge Cooldowns"
 artifact_iliad_reset_challenge_duel_cooldown_effect_tooltip: "Note: this only removes the general cooldowns.  The target-specific cooldowns will remain."
 
-god_artifacts_decisions.0051.i: "Increase Cultural Acceptance"
-god_artifacts_decisions.0051.j: "Recruit Adventurer"
+artifact_iliad_decision.01.i: "Increase Cultural Acceptance"
+artifact_iliad_decision.01.j: "Recruit Adventurer"
 artifact_iliad_scroll_recruit_quester_effect_tooltip: "Recruits a character to your court, ready to go on an adventure!"
 msg_artifact_iliad_recruited_quester_title: "Potential Adventurer Recruited"
 msg_artifact_iliad_recruited_quester_desc: "[the_quester.GetFirstName] has heard the Iliad's call.  [the_poet.GetSheHe|U] is ready to set out on a grand adventure!"
