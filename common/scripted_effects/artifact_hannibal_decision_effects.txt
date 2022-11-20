@@ -255,7 +255,7 @@ artifact_hannibal_teach_me_effect = {
 					}
 				}
 			}
-		}
+		} # end random_list
 		force_character_skill_recalculation = yes
 	}
 }
@@ -721,7 +721,7 @@ artifact_hannibal_improve_marshal_effect = {
 					}
 				}
 				1000 = { # Almost always pick this, or one of the education traits 
-					trigger = { martial < 120 }
+					trigger = { martial < 99 }
 					scope:the_starer = {
 						send_interface_toast = {
 							title = consult_hannibal_skull_decision
@@ -733,7 +733,7 @@ artifact_hannibal_improve_marshal_effect = {
 					}
 				}
 				#1 = {} # Nothing, just in case there are mods that affect the councillor position in some weird way.
-			}
+			} # end random_list
 		}
 	}
 }
