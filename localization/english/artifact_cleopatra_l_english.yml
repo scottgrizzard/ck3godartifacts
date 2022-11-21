@@ -8,6 +8,15 @@ artifact_use_cleopatra_couch_decision_tooltip: ""
 artifact_use_cleopatra_couch_decision_desc: ""
 artifact_use_cleopatra_couch_decision_confirm: "Recline on the couch."
 
+artifact_cleopatra_decision.01: "Recline on Cleopatra's Couch"
+artifact_cleopatra_decision.01.title: "Recline on Cleopatra's Couch"
+artifact_cleopatra_decision.01.tooltip: ""
+artifact_cleopatra_decision.01.desc: ""
+
+artifact_cleopatra_decision.01.a: "Make me desirable."
+
+artifact_cleopatra_decision.01.b: "Teach Me, Cleopatra"
 artifact_cleopatra_teach_me_effect_tooltip: "Teaches intrigue."
 
+artifact_cleopatra_decision.01.c: "Improve my Spymaster"
 artifact_cleopatra_improve_spymaster_effect_tooltip: "Improves my spymaster."

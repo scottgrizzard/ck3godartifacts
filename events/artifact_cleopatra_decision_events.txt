@@ -1,3 +1,60 @@
 ﻿namespace = artifact_cleopatra_decision
 
+# Cleopatra's Couch
+artifact_cleopatra_decision.01 = {
+	type = character_event
+	title =artifact_cleopatra_decision.01.title
+	desc = artifact_cleopatra_decision.01.desc
+	
+#	immediate = {
+#		play_music_cue_once = "mx_cue_in_taberna_instrumental"
+#	}
+	theme = court
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+
+	# Recruit Poet
+#	option = {
+#		name = artifact_iliad_decision.01.a
+#		artifact_iliad_scroll_recruit_poet_effect = yes
+#		ai_chance = { base = 100 } #Doesn't especially matter.
+#	}
+
+	# Make me desirable
+	option = {
+		name = artifact_cleopatra_decision.01.a
+		trigger = {
+			artifact_cleopatra_improve_me_trigger = yes
+		}
+		artifact_cleopatra_improve_me_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.			
+	}
+
+	# Make me desirable
+	option = {
+		name = artifact_cleopatra_decision.01.b
+		trigger = {
+			artifact_cleopatra_teach_me_trigger = yes
+		}
+		artifact_cleopatra_teach_me_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.			
+	}
+
+	# Improve Spymaster
+	option = {
+		name = artifact_cleopatra_decision.01.c
+		trigger = {
+			artifact_cleopatra_improve_spymaster_trigger = yes
+		}
+		artifact_cleopatra_improve_spymaster_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.			
+	}
+
+	option = {
+		name = god_artifacts_decisions.never_mind
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+}
 

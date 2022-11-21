@@ -147,7 +147,7 @@ artifact_cleopatra_teach_me_effect = {
 				}						
 			}
 			20 = { 
-				trigger = { intrigue < 99 }
+				trigger = { intrigue <= 99 }
 				send_interface_toast = {
 					title = artifact_use_cleopatra_couch_decision
 					scope:the_artifact_user = {
@@ -180,7 +180,7 @@ artifact_cleopatra_improve_spymaster_effect = {
 	
 	scope:the_artifact_user = {
 		# get spymaster
-		cp:councillor_marshal = {
+		cp:councillor_spymaster = {
 			random_list = {
 				500 = {
 					trigger = {
@@ -191,9 +191,9 @@ artifact_cleopatra_improve_spymaster_effect = {
 					}
 					scope:the_artifact_user = {
 						send_interface_toast = {
-							title = consult_hannibal_skull_decision
-							left_icon = cp:councillor_marshal
-							cp:councillor_marshal = {
+							title = artifact_use_cleopatra_couch_decision
+							left_icon = cp:councillor_spymaster
+							cp:councillor_spymaster = {
 								add_trait = education_intrigue_1
 							}
 						}
@@ -209,9 +209,9 @@ artifact_cleopatra_improve_spymaster_effect = {
 					hidden_effect = { remove_trait = education_intrigue_1 }
 					scope:the_artifact_user = {
 						send_interface_toast = {
-							title = consult_hannibal_skull_decision
-							left_icon = cp:councillor_marshal
-							cp:councillor_marshal = {
+							title = artifact_use_cleopatra_couch_decision
+							left_icon = cp:councillor_spymaster
+							cp:councillor_spymaster = {
 								add_trait = education_intrigue_2
 							}
 						}
@@ -225,9 +225,9 @@ artifact_cleopatra_improve_spymaster_effect = {
 					hidden_effect = { remove_trait = education_intrigue_2 }
 					scope:the_artifact_user = {
 						send_interface_toast = {
-							title = consult_hannibal_skull_decision
-							left_icon = cp:councillor_marshal
-							cp:councillor_marshal = {
+							title = artifact_use_cleopatra_couch_decision
+							left_icon = cp:councillor_spymaster
+							cp:councillor_spymaster = {
 								add_trait = education_intrigue_3
 							}
 						}
@@ -241,36 +241,36 @@ artifact_cleopatra_improve_spymaster_effect = {
 					hidden_effect = { remove_trait = education_intrigue_3 }
 					scope:the_artifact_user = {
 						send_interface_toast = {
-							title = consult_hannibal_skull_decision
-							left_icon = cp:councillor_marshal
-							cp:councillor_marshal = {
+							title = artifact_use_cleopatra_couch_decision
+							left_icon = cp:councillor_spymaster
+							cp:councillor_spymaster = {
 								add_trait = education_intrigue_4
 							}
 						}
 					}
 				}
 				10 = { 
-					trigger = { NOT = { has_trait = warlike_court_2 }}
-					add_trait_force_tooltip = warlike_court_2 
-					hidden_effect = { remove_trait = warlike_court_1 }				
+					trigger = { NOT = { has_trait = intrigue_court_2 }}
+					add_trait_force_tooltip = intrigue_court_2 
+					hidden_effect = { remove_trait = intrigue_court_1 }				
 					scope:the_artifact_user = {
 						send_interface_toast = {
-							title = consult_hannibal_skull_decision
-							left_icon = cp:councillor_marshal
-							cp:councillor_marshal = {
-								add_trait = warlike_court_2
+							title = artifact_use_cleopatra_couch_decision
+							left_icon = cp:councillor_spymaster
+							cp:councillor_spymaster = {
+								add_trait = intrigue_court_2
 							}
 						}
 					}
 				}
 				1000 = { # Almost always pick this, or one of the education traits 
-					trigger = { martial < 99 }
+					trigger = { intrigue <= 99 }
 					scope:the_artifact_user = {
 						send_interface_toast = {
-							title = consult_hannibal_skull_decision
-							left_icon = cp:councillor_marshal
-							cp:councillor_marshal = {
-								add_martial_skill = 10 
+							title = artifact_use_cleopatra_couch_decision
+							left_icon = cp:councillor_spymaster
+							cp:councillor_spymaster = {
+								add_intrigue_skill = 10 
 							}
 						}
 					}
@@ -282,8 +282,10 @@ artifact_cleopatra_improve_spymaster_effect = {
 
 # Make court loyal...
 #	add loyal and content personality to all court members and vassals
+#	removes rivals and potential rivals amoung court and vassals
+#	makes all courtiers and vassals potential friends
 artifact_cleopatra_make_court_loyal = {
-
+	
 } # end artifact_cleopatra_make_court_loyal
 
 #	Recruit Food Taster
