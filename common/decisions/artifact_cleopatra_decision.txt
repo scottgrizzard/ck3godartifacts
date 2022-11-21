@@ -1,7 +1,7 @@
 ﻿###	Illiad and Odysey Artifact
 #  @author Scott Grizzard <scott@scottgrizzard.com>
 
-artifact_iliad_scroll_decision = {
+artifact_use_cleopatra_couch_decision = {
 	picture = "gfx/interface/illustrations/decisions/decision_misc.dds"
 
 	ai_check_interval = 0

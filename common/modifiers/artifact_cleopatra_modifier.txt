@@ -1,4 +1,4 @@
-artifact_cleopatra_modifier = {
+﻿artifact_cleopatra_modifier = {
 	#Cleopatra's Chaise Longue
 	icon = intrigue_positive
 	intrigue = 70
