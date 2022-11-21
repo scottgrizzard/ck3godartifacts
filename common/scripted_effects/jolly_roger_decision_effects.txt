@@ -133,7 +133,7 @@ artifact_jolly_roger_train_me_effect = {
 				}
 			}
 			10 = {
-				trigger = { prowess < 100 }
+				trigger = { prowess <= 99 }
 				send_interface_toast = {
 					title = wave_jolly_roger_decision
 					scope:the_waver = {
@@ -332,15 +332,13 @@ jolly_roger_recruit_pirates_effect = {
 				}
 			}
 
-		}
-	}
-}
+		} # end random_list
+	} # end scope:the_waver
+} # end jolly_roger_recruit_pirates_effect
 
 jolly_roger_recruit_champions_effect = {
-
 	custom_tooltip = jolly_roger_recruit_champions_effect_tooltip
 
-	
 	hidden_effect = {
 		#Compute culture
 		random_list = {
@@ -350,7 +348,7 @@ jolly_roger_recruit_champions_effect = {
 				}
 			}
 			10 = {
-				scope:the_waver = {
+				scope:the_waver = { # Sometimes a culture next door.
 					random_character_to_title_neighboring_and_across_water_county = {
 						this.culture = {
 							save_scope_as = the_raider_culture
@@ -361,20 +359,15 @@ jolly_roger_recruit_champions_effect = {
 			20 = {
 				random_culture_global = {
 					limit = { # Rowdy cultures should be more likely to generate raiders.
-						has_cultural_parameter = rowdy_trait_more_common
+						OR = {
+							has_cultural_parameter = rowdy_trait_more_common
+							has_cultural_parameter = has_access_to_shieldmaidens
+						}
 					}
 					save_scope_as = the_raider_culture
 				}				
 			}				
-			10 = {
-				random_culture_global = {
-					limit = {
-						has_cultural_parameter = has_access_to_shieldmaidens
-					}
-					save_scope_as = the_raider_culture
-				}				
-			}
-		}
+		} # end random_list
 
 		create_character = {
 			location = scope:the_waver.capital_province
@@ -397,7 +390,7 @@ jolly_roger_recruit_champions_effect = {
 			left_icon = scope:the_raider
 		}		
 	}
-}
+} # end jolly_roger_recruit_champions_effect
 
 # adds dread
 jolly_dread_effect = {
