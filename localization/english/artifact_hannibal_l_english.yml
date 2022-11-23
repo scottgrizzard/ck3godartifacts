@@ -8,15 +8,15 @@ consult_hannibal_skull_decision_desc: "Hannibal's Skull looks at you, expectantl
 consult_hannibal_skull_decision_tooltip: "Talk to the skull of Hannibal."
 consult_hannibal_skull_decision_confirm: "Talk to the skull."
 
-god_artifacts_decisions.0031.t: "Talk to Hannibal's Skull"
-god_artifacts_decisions.0031.desc: "Strangely, Hannibal talks back accross the ages."
+artifact_hannibal_decision.01.title: "Talk to Hannibal's Skull"
+artifact_hannibal_decision.01.desc: "Strangely, Hannibal talks back accross the ages."
 
-god_artifacts_decisions.0031.a: "Recruit New General"
-god_artifacts_decisions.0031.b: "Recruit War Elephants"
-god_artifacts_decisions.0031.c: "Teach me Strategy"
-god_artifacts_decisions.0031.d: "Build Barracks and Camps"
-god_artifacts_decisions.0031.e: "Improve my Marshal"
-god_artifacts_decisions.0031.f: "Hurry my Marshal"
+artifact_hannibal_decision.01.a: "Recruit New General"
+artifact_hannibal_decision.01.b: "Recruit War Elephants"
+artifact_hannibal_decision.01.c: "Teach me Strategy"
+artifact_hannibal_decision.01.d: "Build Barracks and Camps"
+artifact_hannibal_decision.01.e: "Improve my Marshal"
+artifact_hannibal_decision.01.f: "Hurry my Marshal"
 
 hannibal_troops.1: "Hannibal's Elephants"
 

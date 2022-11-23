@@ -24,6 +24,6 @@ consult_hannibal_skull_decision = {
 	effect = {
 		save_scope_as = the_starer
 
-		trigger_event = { id = god_artifacts_decisions.0031 }
+		trigger_event = { id = artifact_hannibal_decision.01 }
 	}
 }
