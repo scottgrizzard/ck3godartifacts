@@ -36,7 +36,7 @@ god_artifacts_decisions.0011 = {
 
 	immediate = {
 		#play_music_cue = "mx_cue_war_declared"
-		play_music_cue = "mx_raid"
+		#play_music_cue = "mx_raid"
 		#send_interface_toast = {
 		#	type = event_generic_neutral
 		#	title = msg_recruited_guest_to_court_interaction_title
@@ -276,7 +276,7 @@ god_artifacts_decisions.0021 = {
 	desc = god_artifacts_decisions.0021.desc
 
 	immediate = {
-		play_music_cue = "mx_cue_positive_effect"
+		#play_music_cue = "mx_cue_positive_effect"
 		#send_interface_toast = {
 		#	type = event_generic_neutral
 		#	title = msg_recruited_guest_to_court_interaction_title
@@ -440,10 +440,6 @@ god_artifacts_decisions.0031 = {
 	title = god_artifacts_decisions.0031.t
 	desc = god_artifacts_decisions.0031.desc
 
-	immediate = {
-		play_music_cue = "mx_cue_positive_effect"
-	}
-
 	theme = war
 	left_portrait = {
 		character = root
@@ -539,9 +535,7 @@ god_artifacts_decisions.0041 = {
 	type = character_event
 	title = god_artifacts_decisions.0041.title
 	desc = god_artifacts_decisions.0041.desc
-	#immediate = {
-	#	play_music_cue = "mx_cue_positive_effect"
-	#}
+
 	theme = learning_scholarship_focus
 	left_portrait = {
 		character = root
