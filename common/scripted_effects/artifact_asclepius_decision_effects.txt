@@ -73,7 +73,7 @@ artifact_asclepius_recruit_doctor_effect = {
 		clear_variable_list = nearby_cultures
 		
 		create_character = {
-			location = scope:the_starer.capital_province
+			#location = scope:the_starer.capital_province
 			template = artifact_asclepius_doctor
 			save_scope_as = the_doctor
 			employer = scope:the_starer

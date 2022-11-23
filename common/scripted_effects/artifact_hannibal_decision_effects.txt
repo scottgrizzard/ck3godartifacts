@@ -67,7 +67,7 @@ artifact_hannibal_recruit_general_effect = {
 		} #end random_list	
 		
 		create_character = {
-			location = scope:the_starer.capital_province
+			#location = scope:the_starer.capital_province
 			template = artifact_hannibal_general
 			save_scope_as = the_general
 			employer = scope:the_starer

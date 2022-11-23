@@ -370,7 +370,7 @@ jolly_roger_recruit_champions_effect = {
 		} # end random_list
 
 		create_character = {
-			location = scope:the_waver.capital_province
+			#location = scope:the_waver.capital_province
 			template = artifact_jolly_roger_champion
 			dynasty = none
 			employer = scope:the_waver

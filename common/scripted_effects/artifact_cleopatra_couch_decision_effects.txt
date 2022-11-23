@@ -1,14 +1,19 @@
 ﻿### Cleopatra's Couch (Intrigue Artifact)
 # Options
-#	Make me desirable (traits)
-#	Teach me (intrigue)
-#	Improve my spymaster
-#	Demand loyalty (makes all courtiers and vassals both loyal and content)
+#	Make me desirable (traits)	a
+#	Teach me (intrigue)			b
+#	Improve my spymaster		c
+#	Demand loyalty from courtiers (adds loyalty hooks)
+#	Demand loyalty from vassals
+#	Remove court rivalries
+#	Give me all court secrets
+#	Give me all vassal secrets
+#	Give me someone's secrets
+#	Remove hooks on me
 #	Recruit Food Taster
 #	Recruit Cup-Bearer
 #	Recruit Lady in Waiting
 #	Recruit Chief Eunuch
-#	Make the Desert Bloom (build agricultrual desert buildings)
 
 artifact_cleopatra_couch_create_effect = {
 	create_artifact = {
@@ -36,19 +41,15 @@ artifact_cleopatra_improve_me_effect = {
 	scope:the_artifact_user = {
 		if = {
 			limit = {
-				has_trait = beauty_bad_3
+				OR = {
+					has_trait = beauty_bad_3
+					has_trait = beauty_bad_2
+				}
 			}
-			add_trait_force_tooltip = beauty_bad_2
-			remove_trait = beauty_bad_3
-			add_trait = beauty_bad_2
-		}
-		else_if = {
-			limit = {
-				has_trait = beauty_bad_2
+			change_trait_rank = {
+				trait = beauty_bad
+				rank = -1
 			}
-			add_trait_force_tooltip = beauty_bad_1
-			remove_trait = beauty_bad_2
-			add_trait = beauty_bad_1
 		}
 		else_if = {
 			limit = {
@@ -58,22 +59,14 @@ artifact_cleopatra_improve_me_effect = {
 		}
 		else_if = {
 			limit = {
-				has_trait = beauty_good_1
+				OR = {
+					has_trait = beauty_good_1
+					has_trait = beauty_good_2
+				}
 			}
-			add_trait_force_tooltip = beauty_good_2
-			hidden_effect = {
-				remove_trait = beauty_good_1
-				add_trait = beauty_good_2
-			}
-		}
-		else_if = {
-			limit = {
-				has_trait = beauty_good_2
-			}
-			add_trait_force_tooltip = beauty_good_3
-			hidden_effect = {
-				remove_trait = beauty_good_2
-				add_trait = beauty_good_3
+			change_trait_rank = {
+				trait = beauty_good
+				rank = 1
 			}
 		}
 		else = {
@@ -89,46 +82,23 @@ artifact_cleopatra_teach_me_effect = {
 			50 = {
 				trigger = {
 					age >= 16
-					NOT = { has_trait = education_intrigue_1 }
-					NOT = { has_trait = education_intrigue_2 }
-					NOT = { has_trait = education_intrigue_3 }
-					NOT = { has_trait = education_intrigue_4 }
+					NOT = { has_trait = education_intrigue }
 				}
 				add_trait = education_intrigue_1
 			}
 			40 = {
 				trigger = {
 					age >= 16
-					has_trait = education_intrigue_1 
+					OR = {
+						has_trait = education_intrigue_1
+						has_trait = education_intrigue_2
+						has_trait = education_intrigue_3
+					}
 				}
-				# this forces you to see education_intrigue_2 gain in the tooltip, even though you have an opposite trait right now.
-				add_trait_force_tooltip = education_intrigue_2
-				hidden_effect = { 
-					remove_trait = education_intrigue_1
-					add_trait = education_intrigue_2
-				}
-			}
-			30 = {
-				trigger = {
-					age >= 16
-					has_trait = education_intrigue_2 
-				}
-				add_trait_force_tooltip = education_intrigue_3 
-				hidden_effect = { 
-					remove_trait = education_intrigue_2 
-					add_trait = education_intrigue_3
-				}
-				
-			}			
-			20 = {
-				trigger = {
-					age >= 16
-					has_trait = education_intrigue_3 
-				}
-				add_trait_force_tooltip = education_intrigue_4 
-				hidden_effect = { 
-					remove_trait = education_intrigue_3 
-					add_trait = education_intrigue_4
+				change_trait_rank = {
+					trait = education_intrigue
+					rank = 1
+					max = 4
 				}
 			}
 			10 = { 
@@ -140,11 +110,11 @@ artifact_cleopatra_teach_me_effect = {
 			}
 			10 = { 
 				trigger = { has_trait = intrigue_court_1 }
-				add_trait_force_tooltip = intrigue_court_2
-				hidden_effect = { 
-					remove_trait = intrigue_court_1
-					add_trait = intrigue_court_2
-				}						
+				change_trait_rank = {
+					trait = intrigue_court
+					rank = 1
+					max = 2
+				}					
 			}
 			20 = { 
 				trigger = { intrigue <= 99 }
@@ -284,20 +254,379 @@ artifact_cleopatra_improve_spymaster_effect = {
 #	add loyal and content personality to all court members and vassals
 #	removes rivals and potential rivals amoung court and vassals
 #	makes all courtiers and vassals potential friends
-artifact_cleopatra_make_court_loyal = {
-	
+artifact_cleopatra_make_court_loyal_effect = {
+	scope:the_artifact_user = {
+		every_courtier = {
+			# Adults only
+			limit = { age >= 16 }
+
+			#save scope for later
+			save_temporary_scope_as = dude
+
+			if = {
+				limit = { NOT = { has_trait = content } }
+				add_trait_force_tooltip = content
+				hidden_effect = {
+					remove_trait = ambitious
+					add_trait = content
+				}
+			}
+			if = {
+				limit = { NOT = { has_trait = loyal } }
+				add_trait_force_tooltip = loyal
+				hidden_effect = {
+					remove_trait = disloyal
+					add_trait = loyal
+				}
+			}
+
+			# Remove rivalries against me from court and vassals (but not nemesis)
+			if = {
+				limit = { has_relation_rival = scope:the_artifact_user }
+				remove_relation_rival = scope:the_artifact_user
+			}
+			if = {
+				limit = { has_relation_potential_rival = scope:the_artifact_user }
+				remove_relation_potential_rival = scope:the_artifact_user
+			}				
+
+			if = {
+				limit = { 
+					NOT = { has_relation_potential_friend = scope:the_artifact_user }
+					NOT = { has_relation_best_friend = scope:the_artifact_user }
+					NOT = { has_relation_friend = scope:the_artifact_user }
+				}
+				set_relation_potential_friend = scope:the_artifact_user
+			}
+
+			# add loyalty hook (if does not have)
+			scope:the_artifact_user = {
+				if = {
+					limit = {
+						NOT = { 
+							has_hook_of_type = {
+								target = scope:dude
+								type = loyalty_hook
+							}
+						}
+						can_add_hook = {
+							target = scope:dude
+							type = loyalty_hook
+						}
+					} # end limit
+					add_hook = {
+						type = loyalty_hook
+						target = scope:dude
+					}
+				}
+			} # end scope:the_artifact_user
+		} # end every_courtier
+	} # scope:the_artifact_user
 } # end artifact_cleopatra_make_court_loyal
 
-#	Recruit Food Taster
-artifact_cleopatra_recruit_food_taster = {
+artifact_cleopatra_make_vassals_loyal_effect = {
+	scope:the_artifact_user = {
+		every_vassal_or_below = {
+			# Adults only
+			limit = { age >= 16 }
+
+			#save scope for later
+			save_temporary_scope_as = dude
+
+			if = {
+				limit = { NOT = { has_trait = content } }
+				add_trait_force_tooltip = content
+				hidden_effect = {
+					remove_trait = ambitious
+					add_trait = content
+				}
+			}
+			if = {
+				limit = { NOT = { has_trait = loyal } }
+				add_trait_force_tooltip = loyal
+				hidden_effect = {
+					remove_trait = disloyal
+					add_trait = loyal
+				}
+			}
+
+			# Remove rivalries against me from vassals (but not nemesis)
+			if = {
+				limit = { has_relation_rival = scope:the_artifact_user }
+				remove_relation_rival = scope:the_artifact_user
+			}
+			if = {
+				limit = { has_relation_potential_rival = scope:the_artifact_user }
+				remove_relation_potential_rival = scope:the_artifact_user
+			}				
+
+			if = {
+				limit = { 
+					NOT = { has_relation_potential_friend = scope:the_artifact_user }
+					NOT = { has_relation_best_friend = scope:the_artifact_user }
+					NOT = { has_relation_friend = scope:the_artifact_user }
+				}
+				set_relation_potential_friend = scope:the_artifact_user
+			}
+
+			# add loyalty hook (if does not have)
+			scope:the_artifact_user = {
+				if = {
+					limit = {
+						NOT = { 
+							has_hook_of_type = {
+								target = scope:dude
+								type = loyalty_hook
+							}
+						}
+						can_add_hook = {
+							target = scope:dude
+							type = loyalty_hook
+						}
+					} # end limit
+					add_hook = {
+						type = loyalty_hook
+						target = scope:dude
+					}
+				}
+			} # end scope:the_artifact_user
+		} # end every_courtier
+	} # scope:the_artifact_user
+} # end artifact_cleopatra_make_court_loyal
+
+# Give me all court secrets
+artifact_cleopatra_give_court_secrets_effect = {
+	scope:the_artifact_user = {
+		every_courtier_or_guest = {
+			every_secret = {
+				reveal_to = scope:the_artifact_user
+			}
+		}
+	}
+} # end artifact_cleopatra_give_court_secrets
+
+# Give me all court vassal
+artifact_cleopatra_give_vassal_secrets_effect = {
+	scope:the_artifact_user = {
+		every_vassal_or_below = {
+			every_secret = {
+				reveal_to = scope:the_artifact_user
+			}
+			every_courtier_or_guest = {
+				every_secret = {
+					reveal_to = scope:the_artifact_user
+				}				
+			}
+		}
+	}
+} # end artifact_cleopatra_give_vassal_secrets
+
+# Give me some secrets
+artifact_cleopatra_give_me_some_secrets_effect = {
+	random_independent_ruler = {
+		every_secret = {
+			reveal_to = scope:the_artifact_user
+		}
+		every_courtier_or_guest = {
+			every_secret = {
+				reveal_to = scope:the_artifact_user
+			}				
+		}
+		every_vassal_or_below = {
+			every_secret = {
+				reveal_to = scope:the_artifact_user
+			}
+			every_courtier_or_guest = {
+				every_secret = {
+					reveal_to = scope:the_artifact_user
+				}				
+			}
+		}
+	}
+} # end artifact_cleopatra_give_me_some_secrets
+
+# removes rivalries and potential rivalries between courtiers and vassals
+artifact_cleopatra_remove_court_rivalries_effect = {
+	scope:the_artifact_user = {
+		every_courtier = {
+			save_temporary_scope_as = dude
+			every_relation = {
+				type = rival
+				limit = {
+					OR = {
+						is_courtier_of = scope:the_artifact_user
+						is_vassal_or_below_of = scope:the_artifact_user
+					}
+				}
+				remove_relation_rival = scope:dude
+			} # end every_relation
+			every_relation = {
+				type = potential_rival
+				limit = {
+					OR = {
+						is_courtier_of = scope:the_artifact_user
+						is_vassal_or_below_of = scope:the_artifact_user
+					}
+				}
+				remove_relation_potential_rival = scope:dude				
+			} # end every_relation
+		} # end every_courtier
+		
+		every_vassal_or_below = {
+			save_temporary_scope_as = dude
+			every_relation = {
+				type = rival
+				limit = {
+					OR = {
+						is_courtier_of = scope:the_artifact_user
+						is_vassal_or_below_of = scope:the_artifact_user
+					}
+				}
+				remove_relation_rival = scope:dude
+			} # end every_relation
+			every_relation = {
+				type = potential_rival
+				limit = {
+					OR = {
+						is_courtier_of = scope:the_artifact_user
+						is_vassal_or_below_of = scope:the_artifact_user
+					}
+				}
+				remove_relation_potential_rival = scope:dude				
+			} # end every_relation			
+		} # every_vassal_or_below
+
+	} # scope:the_artifact_user
+} # artifact_cleopatra_remove_court_rivalries
+
+# Recruit Food Taster
+artifact_cleopatra_recruit_food_taster_effect = {
+	
+	custom_tooltip = artifact_cleopatra_recruit_food_taster_tooltip
+	
+	hidden_effect = {		
+		random_culture_global = {
+			limit = {
+				has_cultural_parameter = characters_are_better_food_tasters
+			}
+			save_scope_as = the_food_taster_culture
+		}
+	
+		create_character = {
+			#location = scope:the_artifact_user.capital_province
+			template = artifact_cleopatra_food_taster
+			save_scope_as = the_food_taster
+			employer = scope:the_artifact_user
+			dynasty = none
+		}
+
+		scope:the_general = {
+			set_relation_friend = scope:the_artifact_user
+		}
+	} #end hidden_effect
+
+	# send a toast
+	send_interface_toast = {
+		type = character_arrived
+		title = msg_artifact_cleopatra_recruit_food_taster_title
+		desc = msg_artifact_cleopatra_recruit_food_taster_desc
+		left_icon = scope:the_food_taster
+	}
+
 
 } # end artifact_cleopatra_recruit_food_taster
 
 #	Recruit Cup-Bearer
-artifact_cleopatra_recruit_cup_bearer = {
+artifact_cleopatra_recruit_cup_bearer_effect = {
+	custom_tooltip = artifact_cleopatra_recruit_cup_bearer_tooltip
+	
+	hidden_effect = {		
+		random_list = {
+			20 = {
+				scope:the_starer.culture = {
+					save_scope_as = the_cup_bearer_culture
+				}
+			}
+			20 = {
+				random_character_to_title_neighboring_and_across_water_county = {
+					this.culture = {
+						save_scope_as = the_cup_bearer_culture
+					}
+				}
+			}
+			5 = {
+				random_culture_global = { save_scope_as = the_lady_in_waiting_culture }				
+			}		
+		} #end random_list
+
+		create_character = {
+			#location = scope:the_artifact_user.capital_province
+			template = artifact_cleopatra_cup_bearer
+			save_scope_as = the_cup_bearer
+			employer = scope:the_artifact_user
+			dynasty = none
+		}
+
+		scope:the_cup_bearer = {
+			set_relation_friend = scope:the_artifact_user
+		}
+	} #end hidden_effect
+
+	# send a toast
+	send_interface_toast = {
+		type = character_arrived
+		title = msg_artifact_cleopatra_recruit_cup_bearer_title
+		desc = msg_artifact_cleopatra_recruit_cup_bearer_desc
+		left_icon = scope:the_cup_bearer
+	}
 
 } # end artifact_cleopatra_recruit_cup_bearer
 
 #	Recruit Lady in Waiting
+artifact_cleopatra_recruit_lady_in_waiting_effect = {
+	custom_tooltip = artifact_cleopatra_recruit_lady_in_waiting_effect_tooltip
+	
+	hidden_effect = {		
+		random_list = {
+			20 = {
+				scope:the_starer.culture = {
+					save_scope_as = the_lady_in_waiting_culture
+				}
+			}
+			20 = {
+				random_character_to_title_neighboring_and_across_water_county = {
+					this.culture = {
+						save_scope_as = the_lady_in_waiting_culture
+					}
+				}
+			}
+			5 = {
+				random_culture_global = { save_scope_as = the_lady_in_waiting_culture }				
+			}			
+		} #end random_list
+
+		create_character = {
+			template = artifact_cleopatra_lady_in_waiting
+			save_scope_as = the_lady_in_waiting
+			employer = scope:the_artifact_user
+			dynasty = none
+		}
+
+		scope:the_lady_in_waiting = {
+			set_relation_friend = scope:the_artifact_user
+		}
+	} #end hidden_effect
+
+	# send a toast
+	send_interface_toast = {
+		type = character_arrived
+		title = msg_artifact_cleopatra_recruit_lady_in_waiting_effect_title
+		desc = msg_artifact_cleopatra_recruit_lady_in_waiting_effect_desc
+		left_icon = scope:the_lady_in_waiting
+	}
+} # end artifact_cleopatra_recruit_lady_in_waiting_effect
+
 #	Recruit Chief Eunuch
-#	Make the Desert Bloom (build agricultrual desert buildings)
+artifact_cleopatra_recruit_chief_eunuch_effect = {
+
+}

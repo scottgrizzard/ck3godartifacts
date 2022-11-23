@@ -6,7 +6,7 @@ cleopatra_couch_artifact_desc: "Behold, the couch of Cleopatra, where she seduce
 artifact_use_cleopatra_couch_decision: "Recline on Cleopatra's Chaise Longue"
 artifact_use_cleopatra_couch_decision_tooltip: ""
 artifact_use_cleopatra_couch_decision_desc: ""
-artifact_use_cleopatra_couch_decision_confirm: "Recline on the couch."
+artifact_use_cleopatra_couch_decision_confirm: "Put your feet up."
 
 artifact_cleopatra_decision.01: "Recline on Cleopatra's Couch"
 artifact_cleopatra_decision.01.title: "Recline on Cleopatra's Couch"
@@ -20,3 +20,27 @@ artifact_cleopatra_teach_me_effect_tooltip: "Teaches intrigue."
 
 artifact_cleopatra_decision.01.c: "Improve my Spymaster"
 artifact_cleopatra_improve_spymaster_effect_tooltip: "Improves my spymaster."
+
+artifact_cleopatra_decision.01.d: "Make courtiers loyal."
+artifact_cleopatra_decision.01.e: "Make vassals loyal."
+
+artifact_cleopatra_decision.01.f: "Learn Court Secrets"
+artifact_cleopatra_decision.01.g: "Learn Vassal Secrets"
+artifact_cleopatra_decision.01.h: "Learn Some Secrets"
+
+artifact_cleopatra_decision.01.i: "Remove rivalries among my courtiers and vassals."
+
+artifact_cleopatra_decision.01.j: "Recruit [GetCourtPositionType('food_taster_court_position').GetName()|U]"
+artifact_cleopatra_recruit_food_taster_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('food_taster_court_position').GetName()]."
+msg_artifact_cleopatra_recruit_food_taster_title: "Food Taster Candidate Recruited"
+msg_artifact_cleopatra_recruit_food_taster_desc: "[the_food_taster.GetFirstName] has heard the Cleopatra's call.  [the_food_taster.GetSheHe|U] would make a good [GetCourtPositionType('food_taster_court_position').GetName()]."
+
+artifact_cleopatra_decision.01.k: "Recruit [GetCourtPositionType('cupbearer_court_position').GetName()|U]"
+artifact_cleopatra_recruit_cup_bearer_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('cupbearer_court_position').GetName()]."
+msg_artifact_cleopatra_recruit_cup_bearer_title: "Cup Bearer Candidate Recruited"
+msg_artifact_cleopatra_recruit_cup_bearer_desc: "[the_cup_bearer.GetFirstName] has heard the Cleopatra's call.  [the_cup_bearer.GetSheHe|U] would make a good [GetCourtPositionType('cupbearer_court_position').GetName()]."
+
+artifact_cleopatra_decision.01.l: "Recruit [GetCourtPositionType('lady_in_waiting_court_position').GetName()|U]"
+artifact_cleopatra_recruit_lady_in_waiting_effect_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('lady_in_waiting_court_position').GetName()]."
+msg_artifact_cleopatra_recruit_lady_in_waiting_effect_title: "[GetCourtPositionType('lady_in_waiting_court_position').GetName()] Candidate Recruited"
+msg_artifact_cleopatra_recruit_lady_in_waiting_effect_desc: "[the_lady_in_waiting.GetFirstName] has heard the Cleopatra's call.  [the_lady_in_waiting.GetSheHe|U] would make a good [GetCourtPositionType('lady_in_waiting_court_position').GetName()]."

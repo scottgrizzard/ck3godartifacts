@@ -51,7 +51,7 @@ artifact_iliad_scroll_recruit_poet_effect = {
 		}
 
 		create_character = {
-			location = scope:the_reader.capital_province
+			#location = scope:the_reader.capital_province
 			template = artifact_iliad_poet
 			save_scope_as = the_poet
 			employer = scope:the_reader
@@ -485,7 +485,7 @@ artifact_iliad_scroll_recruit_quester_effect = {
 		} #end random_culture_global
 
 		create_character = {
-			location = scope:the_reader.capital_province
+			#location = scope:the_reader.capital_province
 			template = artifact_iliad_quester
 			save_scope_as = the_quester
 			employer = scope:the_reader
