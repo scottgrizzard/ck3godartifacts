@@ -1,0 +1,31 @@
+﻿artifact_junocrown_modifier = {
+	icon = stewardship_positive
+
+	stewardship = 30
+	monthly_stewardship_lifestyle_xp_gain_mult = 1.5
+
+	domain_limit = 50
+	vassal_limit = 500
+	#vassal_opinion = 20
+	domain_tax_mult = 1.5
+	vassal_tax_mult = 1.0
+	monthly_income_mult = 1.5
+
+	county_opinion_add = 50
+
+	monthly_prestige = 25
+	monthly_dynasty_prestige = 10 
+	tyranny_gain_mult = -0.95  
+	short_reign_duration_mult = -0.95
+
+	monthly_county_control_change_add = 5
+	development_growth_factor = 1.5
+	development_growth = 1.25
+	
+	build_gold_cost = -0.85
+	holding_build_gold_cost = -0.85
+	build_speed = -0.85
+	holding_build_gold_cost = -0.85
+
+	#flag = can_improve_capital_decision
+}
