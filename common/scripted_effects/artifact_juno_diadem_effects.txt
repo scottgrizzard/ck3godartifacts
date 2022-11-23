@@ -1,8 +1,13 @@
-﻿artifact_juno_diadem_create_effect = {
+﻿#	Recruit Food Taster
+#	Recruit Cup-Bearer
+#	Recruit Lady in Waiting
+#	Recruit Chief Eunuch
+
+artifact_juno_diadem_create_effect = {
 	create_artifact = {
 		name = artifact_juno_diadem_name
 		description = artifact_juno_diadem_desc
-		rarity = illustrious
+		#rarity = illustrious
 		visuals = crown
 		type = helmet
 
@@ -18,5 +23,142 @@
 		save_scope_as = newly_created_artifact
 		modifier = artifact_monthly_prestige_8_modifier
 		modifier = artifact_junocrown_modifier
+
+		set_artifact_feature_group = decoration_material_wire
+		set_artifact_feature_group = crown_decoration
+
+		set_artifact_rarity_masterwork = yes
 	}
+} # artifact_juno_diadem_create_effect
+
+# Recruit Food Taster
+artifact_juno_recruit_food_taster_effect = {
+	
+	custom_tooltip = artifact_juno_recruit_food_taster_tooltip
+	
+	hidden_effect = {		
+		random_culture_global = {
+			limit = {
+				has_cultural_parameter = characters_are_better_food_tasters
+			}
+			save_scope_as = the_food_taster_culture
+		}
+	
+		create_character = {
+			#location = scope:the_artifact_user.capital_province
+			template = artifact_juno_food_taster
+			save_scope_as = the_food_taster
+			employer = scope:the_artifact_user
+			dynasty = none
+		}
+
+		scope:the_general = {
+			set_relation_friend = scope:the_artifact_user
+		}
+	} #end hidden_effect
+
+	# send a toast
+	send_interface_toast = {
+		type = character_arrived
+		title = msg_artifact_juno_recruit_food_taster_title
+		desc = msg_artifact_juno_recruit_food_taster_desc
+		left_icon = scope:the_food_taster
+	}
+
+
+} # end artifact_juno_recruit_food_taster
+
+#	Recruit Cup-Bearer
+artifact_juno_recruit_cup_bearer_effect = {
+	custom_tooltip = artifact_juno_recruit_cup_bearer_tooltip
+	
+	hidden_effect = {		
+		random_list = {
+			20 = {
+				scope:the_starer.culture = {
+					save_scope_as = the_cup_bearer_culture
+				}
+			}
+			20 = {
+				random_character_to_title_neighboring_and_across_water_county = {
+					this.culture = {
+						save_scope_as = the_cup_bearer_culture
+					}
+				}
+			}
+			5 = {
+				random_culture_global = { save_scope_as = the_lady_in_waiting_culture }				
+			}		
+		} #end random_list
+
+		create_character = {
+			#location = scope:the_artifact_user.capital_province
+			template = artifact_juno_cup_bearer
+			save_scope_as = the_cup_bearer
+			employer = scope:the_artifact_user
+			dynasty = none
+		}
+
+		scope:the_cup_bearer = {
+			set_relation_friend = scope:the_artifact_user
+		}
+	} #end hidden_effect
+
+	# send a toast
+	send_interface_toast = {
+		type = character_arrived
+		title = msg_artifact_juno_recruit_cup_bearer_title
+		desc = msg_artifact_juno_recruit_cup_bearer_desc
+		left_icon = scope:the_cup_bearer
+	}
+
+} # end artifact_juno_recruit_cup_bearer
+
+#	Recruit Lady in Waiting
+artifact_juno_recruit_lady_in_waiting_effect = {
+	custom_tooltip = artifact_juno_recruit_lady_in_waiting_effect_tooltip
+	
+	hidden_effect = {		
+		random_list = {
+			20 = {
+				scope:the_starer.culture = {
+					save_scope_as = the_lady_in_waiting_culture
+				}
+			}
+			20 = {
+				random_character_to_title_neighboring_and_across_water_county = {
+					this.culture = {
+						save_scope_as = the_lady_in_waiting_culture
+					}
+				}
+			}
+			5 = {
+				random_culture_global = { save_scope_as = the_lady_in_waiting_culture }				
+			}			
+		} #end random_list
+
+		create_character = {
+			template = artifact_juno_lady_in_waiting
+			save_scope_as = the_lady_in_waiting
+			employer = scope:the_artifact_user
+			dynasty = none
+		}
+
+		scope:the_lady_in_waiting = {
+			set_relation_friend = scope:the_artifact_user
+		}
+	} #end hidden_effect
+
+	# send a toast
+	send_interface_toast = {
+		type = character_arrived
+		title = msg_artifact_juno_recruit_lady_in_waiting_effect_title
+		desc = msg_artifact_juno_recruit_lady_in_waiting_effect_desc
+		left_icon = scope:the_lady_in_waiting
+	}
+} # end artifact_juno_recruit_lady_in_waiting_effect
+
+#	Recruit Chief Eunuch
+artifact_juno_recruit_chief_eunuch_effect = {
+
 }

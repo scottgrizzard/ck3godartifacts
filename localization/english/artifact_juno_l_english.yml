@@ -2,3 +2,18 @@
 
 artifact_juno_diadem_name: "Diadem of Juno"
 artifact_juno_diadem_desc: "A simple crown of gold, elaborately engraved in Greek and Latin.  This band quietly projects the authority and unobtainable desirablitly of its wearer."
+
+artifact_juno_decision.01.j: "Recruit [GetCourtPositionType('food_taster_court_position').GetName()|U]"
+artifact_juno_recruit_food_taster_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('food_taster_court_position').GetName()]."
+msg_artifact_juno_recruit_food_taster_title: "Food Taster Candidate Recruited"
+msg_artifact_juno_recruit_food_taster_desc: "[the_food_taster.GetFirstName] has heard Juno's call.  [the_food_taster.GetSheHe|U] would make a good [GetCourtPositionType('food_taster_court_position').GetName()]."
+
+artifact_juno_decision.01.k: "Recruit [GetCourtPositionType('cupbearer_court_position').GetName()|U]"
+artifact_juno_recruit_cup_bearer_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('cupbearer_court_position').GetName()]."
+msg_artifact_juno_recruit_cup_bearer_title: "Cup Bearer Candidate Recruited"
+msg_artifact_juno_recruit_cup_bearer_desc: "[the_cup_bearer.GetFirstName] has heard Juno's call.  [the_cup_bearer.GetSheHe|U] would make a good [GetCourtPositionType('cupbearer_court_position').GetName()]."
+
+artifact_juno_decision.01.l: "Recruit [GetCourtPositionType('lady_in_waiting_court_position').GetName()|U]"
+artifact_juno_recruit_lady_in_waiting_effect_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('lady_in_waiting_court_position').GetName()]."
+msg_artifact_juno_recruit_lady_in_waiting_effect_title: "[GetCourtPositionType('lady_in_waiting_court_position').GetName()] Candidate Recruited"
+msg_artifact_juno_recruit_lady_in_waiting_effect_desc: "[the_lady_in_waiting.GetFirstName] has heard Juno's call.  [the_lady_in_waiting.GetSheHe|U] would make a good [GetCourtPositionType('lady_in_waiting_court_position').GetName()]."

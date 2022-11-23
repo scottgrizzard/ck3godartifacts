@@ -10,10 +10,6 @@
 #	Give me all vassal secrets
 #	Give me someone's secrets
 #	Remove hooks on me
-#	Recruit Food Taster
-#	Recruit Cup-Bearer
-#	Recruit Lady in Waiting
-#	Recruit Chief Eunuch
 
 artifact_cleopatra_couch_create_effect = {
 	create_artifact = {
@@ -499,134 +495,32 @@ artifact_cleopatra_remove_court_rivalries_effect = {
 	} # scope:the_artifact_user
 } # artifact_cleopatra_remove_court_rivalries
 
-# Recruit Food Taster
-artifact_cleopatra_recruit_food_taster_effect = {
-	
-	custom_tooltip = artifact_cleopatra_recruit_food_taster_tooltip
-	
-	hidden_effect = {		
-		random_culture_global = {
+# remove court or vassal hooks on me
+artifact_cleopatra_remove_hooks_effect = {
+	scope:the_artifact_user = {
+		every_courtier_or_guest = {
 			limit = {
-				has_cultural_parameter = characters_are_better_food_tasters
+				has_hook = scope:the_artifact_user
 			}
-			save_scope_as = the_food_taster_culture
+			remove_hook = { target = scope:the_artifact_user }
 		}
-	
-		create_character = {
-			#location = scope:the_artifact_user.capital_province
-			template = artifact_cleopatra_food_taster
-			save_scope_as = the_food_taster
-			employer = scope:the_artifact_user
-			dynasty = none
-		}
-
-		scope:the_general = {
-			set_relation_friend = scope:the_artifact_user
-		}
-	} #end hidden_effect
-
-	# send a toast
-	send_interface_toast = {
-		type = character_arrived
-		title = msg_artifact_cleopatra_recruit_food_taster_title
-		desc = msg_artifact_cleopatra_recruit_food_taster_desc
-		left_icon = scope:the_food_taster
-	}
-
-
-} # end artifact_cleopatra_recruit_food_taster
-
-#	Recruit Cup-Bearer
-artifact_cleopatra_recruit_cup_bearer_effect = {
-	custom_tooltip = artifact_cleopatra_recruit_cup_bearer_tooltip
-	
-	hidden_effect = {		
-		random_list = {
-			20 = {
-				scope:the_starer.culture = {
-					save_scope_as = the_cup_bearer_culture
-				}
+		every_vassal_or_below = {
+			limit = {
+				has_hook = scope:the_artifact_user
 			}
-			20 = {
-				random_character_to_title_neighboring_and_across_water_county = {
-					this.culture = {
-						save_scope_as = the_cup_bearer_culture
-					}
-				}
+			remove_hook = { target = scope:the_artifact_user }
+		}
+		every_dynasty_member = {
+			limit = {
+				has_hook = scope:the_artifact_user
 			}
-			5 = {
-				random_culture_global = { save_scope_as = the_lady_in_waiting_culture }				
-			}		
-		} #end random_list
-
-		create_character = {
-			#location = scope:the_artifact_user.capital_province
-			template = artifact_cleopatra_cup_bearer
-			save_scope_as = the_cup_bearer
-			employer = scope:the_artifact_user
-			dynasty = none
+			remove_hook = { target = scope:the_artifact_user }
 		}
-
-		scope:the_cup_bearer = {
-			set_relation_friend = scope:the_artifact_user
-		}
-	} #end hidden_effect
-
-	# send a toast
-	send_interface_toast = {
-		type = character_arrived
-		title = msg_artifact_cleopatra_recruit_cup_bearer_title
-		desc = msg_artifact_cleopatra_recruit_cup_bearer_desc
-		left_icon = scope:the_cup_bearer
-	}
-
-} # end artifact_cleopatra_recruit_cup_bearer
-
-#	Recruit Lady in Waiting
-artifact_cleopatra_recruit_lady_in_waiting_effect = {
-	custom_tooltip = artifact_cleopatra_recruit_lady_in_waiting_effect_tooltip
-	
-	hidden_effect = {		
-		random_list = {
-			20 = {
-				scope:the_starer.culture = {
-					save_scope_as = the_lady_in_waiting_culture
-				}
+		every_independent_ruler = {
+			limit = {
+				has_hook = scope:the_artifact_user
 			}
-			20 = {
-				random_character_to_title_neighboring_and_across_water_county = {
-					this.culture = {
-						save_scope_as = the_lady_in_waiting_culture
-					}
-				}
-			}
-			5 = {
-				random_culture_global = { save_scope_as = the_lady_in_waiting_culture }				
-			}			
-		} #end random_list
-
-		create_character = {
-			template = artifact_cleopatra_lady_in_waiting
-			save_scope_as = the_lady_in_waiting
-			employer = scope:the_artifact_user
-			dynasty = none
+			remove_hook = { target = scope:the_artifact_user }
 		}
-
-		scope:the_lady_in_waiting = {
-			set_relation_friend = scope:the_artifact_user
-		}
-	} #end hidden_effect
-
-	# send a toast
-	send_interface_toast = {
-		type = character_arrived
-		title = msg_artifact_cleopatra_recruit_lady_in_waiting_effect_title
-		desc = msg_artifact_cleopatra_recruit_lady_in_waiting_effect_desc
-		left_icon = scope:the_lady_in_waiting
-	}
-} # end artifact_cleopatra_recruit_lady_in_waiting_effect
-
-#	Recruit Chief Eunuch
-artifact_cleopatra_recruit_chief_eunuch_effect = {
-
-}
+	} # end scope:the_artifact_user
+} # end artifact_cleopatra_remove_hooks_effect

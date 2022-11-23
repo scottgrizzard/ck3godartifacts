@@ -93,36 +93,10 @@ artifact_cleopatra_decision.01 = {
 		artifact_cleopatra_remove_court_rivalries_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}
-
-
-	#TODO Move the recruitments to another artifact...there are too many options.
-	# TODO Move the recruitments to Juno artifact
-
-	# Recruit food taster
+	# Remove hooks
 	option = {
 		name = artifact_cleopatra_decision.01.j
-		artifact_cleopatra_recruit_food_taster_effect = yes
-		ai_chance = { base = 100 } #Doesn't especially matter.
-	}
-
-	# Recruit cup bearer
-	option = {
-		name = artifact_cleopatra_decision.01.k
-		artifact_cleopatra_recruit_cup_bearer_effect = yes
-		ai_chance = { base = 100 } #Doesn't especially matter.
-	}
-
-	# Recruit Lady in Waiting
-	option = {
-		name = artifact_cleopatra_decision.01.l
-		artifact_cleopatra_recruit_lady_in_waiting_effect = yes
-		ai_chance = { base = 100 } #Doesn't especially matter.
-	}
-
-	# Recruit Chief Eunuch
-	option = {
-		name = artifact_cleopatra_decision.01.m
-		artifact_cleopatra_recruit_chief_eunuch_effect = yes
+		artifact_cleopatra_remove_hooks_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}	
 
