@@ -2,6 +2,9 @@
 #	Recruit Cup-Bearer
 #	Recruit Lady in Waiting
 #	Recruit Chief Eunuch
+#	Recruit Jester
+#	Recruit Musician
+#	Recruit High Almaner
 
 artifact_juno_diadem_create_effect = {
 	hidden_effect = {
