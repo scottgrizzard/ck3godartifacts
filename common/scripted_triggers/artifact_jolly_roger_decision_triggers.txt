@@ -26,9 +26,12 @@ artifact_jolly_roger_train_me_trigger = {
 	}
 }
 
-#artifact_jolly_roger_legacy_of_piracy_trigger = {
-#
-#}
+artifact_jolly_roger_stolen_city_trigger = {
+	any_sub_realm_county = {
+		holder = scope:the_waver
+		NOT = { has_county_modifier = fp1_mann_pirate_capital_modifier }
+	}
+} # end artifact_jolly_roger_stolen_city_trigger
 
 artifact_jolly_roger_cancel_truces_trigger = {
 	scope:the_waver = {

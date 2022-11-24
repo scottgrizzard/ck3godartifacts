@@ -174,23 +174,12 @@ god_artifacts_decisions.0011 = {
 		name = god_artifacts_decisions.0011.e
 		
 		# check to see if you already have the modifier.  If you do, do not show.
-
-		scope:the_waver.capital_county = {
-			add_county_modifier = {
-				modifier = fp1_mann_pirate_capital_modifier
-			}
-		}
-		# check to see if you already have the modifier.  If you do, do not show.
 		trigger = {
-			NOT = {
-				scope:the_waver.capital_county = {
-					has_county_modifier = fp1_mann_pirate_capital_modifier
-				}
-			}
+			artifact_jolly_roger_stolen_city_trigger = yes
 		}
+		artifact_jolly_roger_stolen_city_effect = yes
 
 		ai_chance = { base = 100 } #Doesn't especially matter.
-
 	}
 
 	# cancel truces

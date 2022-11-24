@@ -28,7 +28,7 @@ artifact_jolly_roger_create_effect = {
 		quality = 1000
 		wealth = 1000
 	}
-}
+} # end artifact_jolly_roger_create_effect
 
 artifact_jolly_roger_build_ports_effect = {
 
@@ -49,7 +49,7 @@ artifact_jolly_roger_build_ports_effect = {
 			}
 		}
 	}
-}
+} # end artifact_jolly_roger_build_ports_effect
 
 artifact_jolly_roger_train_me_effect = {
 	scope:the_waver = {
@@ -143,7 +143,7 @@ artifact_jolly_roger_train_me_effect = {
 			}
 		}
 	}	
-}
+} # end artifact_jolly_roger_train_me_effect
 
 jolly_roger_recruit_pirates_effect = {
 	#TODO: make the names random.
@@ -391,6 +391,34 @@ jolly_roger_recruit_champions_effect = {
 		}		
 	}
 } # end jolly_roger_recruit_champions_effect
+
+artifact_jolly_roger_stolen_city_effect = {
+	if = {
+		limit = {
+			NOT = {
+				scope:the_waver.capital_county = {
+					has_county_modifier = fp1_mann_pirate_capital_modifier
+				}
+			}
+		}
+		scope:the_waver.capital_county = {
+			add_county_modifier = {
+				modifier = fp1_mann_pirate_capital_modifier
+			}
+		}
+	} # fi
+	else = {
+		random_sub_realm_county = {
+			limit = { 
+				holder = scope:the_waver #only directly heald counties
+				NOT = { has_county_modifier = fp1_mann_pirate_capital_modifier }
+			} 
+			add_county_modifier = {
+				modifier = fp1_mann_pirate_capital_modifier
+			}
+		}
+	} # end else
+} # artifact_jolly_roger_stolen_city_effect
 
 # adds dread
 jolly_dread_effect = {
