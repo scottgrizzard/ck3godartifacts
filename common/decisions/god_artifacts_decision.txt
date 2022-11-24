@@ -18,121 +18,121 @@ generate_god_artifacts_decision = {
 
 	is_shown = { 
 		this = root #only the player
-		OR = { # Do not already have all of the artifacts.
+		OR = { # artifacts do not already exist.
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_jollyroger_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_horse_ring_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_archimedes_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_junocrown_modifier
 				}	
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_asclepius_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_harpesword_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_armourachilles_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_cleopatra_modifier
 				}	
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_illiad_scroll_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_hannibal_modifier
 				}	
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_greekgodshield_modifier
 				}				
 			}
 		}
 	}
 
-	is_valid = {
+	is_valid_showing_failures_only = {
 		this = root #only the player
 		# Do not already have the artifacts.
 		OR = { # Do not already have all of the artifacts.
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_jollyroger_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_horse_ring_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_archimedes_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_junocrown_modifier
 				}	
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_asclepius_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_harpesword_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_armourachilles_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_cleopatra_modifier
 				}	
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_illiad_scroll_modifier
 				}
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_hannibal_modifier
 				}	
 			}
 			NOT = {
-				any_character_artifact = {
+				any_artifact = {
 					has_artifact_modifier = artifact_greekgodshield_modifier
 				}				
 			}
@@ -144,7 +144,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_harpesword_modifier
 					}
 				}
@@ -156,7 +156,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_armourachilles_modifier
 					}
 				}
@@ -168,7 +168,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_asclepius_modifier
 					}
 				}
@@ -180,7 +180,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_junocrown_modifier
 					}
 				}
@@ -198,7 +198,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_illiad_scroll_modifier
 					}
 				}
@@ -210,7 +210,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_archimedes_modifier
 					}
 				}
@@ -221,7 +221,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_horse_ring_modifier
 					}
 				}
@@ -234,7 +234,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_jollyroger_modifier
 					}
 				}
@@ -246,7 +246,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_hannibal_modifier
 					}
 				}
@@ -258,7 +258,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_cleopatra_modifier
 					}
 				}
@@ -270,7 +270,7 @@ generate_god_artifacts_decision = {
 		if = {
 			limit = {
 				NOT = {
-					any_character_artifact = {
+					any_artifact = {
 						has_artifact_modifier = artifact_greekgodshield_modifier
 					}
 				}
@@ -278,4 +278,415 @@ generate_god_artifacts_decision = {
 			artifact_persus_shield_create_effect = yes
 		}
 	}
-}
+} # end generate_god_artifacts_decision
+
+steal_god_artifacts_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+
+	major = yes
+	ai_check_interval = 0
+
+	desc = steal_god_artifacts_decision_desc
+	selection_tooltip = steal_god_artifacts_decision_tooltip
+
+	is_shown = { 
+		this = root #only the player
+		OR = { # artifacts do not already exist.
+			any_artifact = {
+				has_artifact_modifier = artifact_jollyroger_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+
+			any_artifact = {
+				has_artifact_modifier = artifact_horse_ring_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+
+			any_artifact = {
+				has_artifact_modifier = artifact_archimedes_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+
+			any_artifact = {
+				has_artifact_modifier = artifact_junocrown_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}	
+
+			any_artifact = {
+				has_artifact_modifier = artifact_asclepius_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+
+			any_artifact = {
+				has_artifact_modifier = artifact_harpesword_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+
+			any_artifact = {
+				has_artifact_modifier = artifact_armourachilles_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+
+			any_artifact = {
+				has_artifact_modifier = artifact_cleopatra_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}	
+
+			any_artifact = {
+				has_artifact_modifier = artifact_illiad_scroll_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+
+			any_artifact = {
+				has_artifact_modifier = artifact_hannibal_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}	
+
+			any_artifact = {
+				has_artifact_modifier = artifact_greekgodshield_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}				
+			
+		} # end OR
+	} # end is_shown
+
+	is_valid_showing_failures_only = {
+		this = root #only the player
+		# Do not already have the artifacts.
+		OR = { # Do not already have all of the artifacts.
+			any_artifact = {
+				has_artifact_modifier = artifact_jollyroger_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_horse_ring_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_archimedes_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_junocrown_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_asclepius_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_harpesword_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_armourachilles_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_cleopatra_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_illiad_scroll_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_hannibal_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}	
+			any_artifact = {
+				has_artifact_modifier = artifact_greekgodshield_modifier
+				NOT = { artifact_owner = { this = root } }
+			}				
+		} # end OR
+	} # end is_valid_showing_failures_only
+
+	effect = {
+		# Weapon
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_harpesword_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_harpesword_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		
+		# Armor
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_armourachilles_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_armourachilles_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		
+		# Regellia
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_asclepius_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_asclepius_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		
+		# Crown
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_junocrown_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_junocrown_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_illiad_scroll_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_illiad_scroll_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+
+		# Learning Book
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_archimedes_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_archimedes_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_horse_ring_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_horse_ring_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		# The Jolly Roger Banner
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_jollyroger_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_jollyroger_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		# Hannibal's Skull
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_hannibal_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_hannibal_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		# Cleopatra's Couch
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_cleopatra_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_cleopatra_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		# Shield of Persus
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_greekgodshield_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_greekgodshield_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+	} # end effect
+} # end steal_god_artifacts_decision
