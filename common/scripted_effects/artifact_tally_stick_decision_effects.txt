@@ -1,0 +1,47 @@
+﻿#### The Original Tally Stick
+# Teach Me
+# Recruit Seneschal
+# Improve my Steward
+# Build Economic Buildings (Farms, Pastures, Markets, etc)
+
+artifact_tally_create_effect = {
+	hidden_effect = {
+		random_county_in_region = {
+			region = world_africa_sahara
+			random_county_province = {
+				save_scope_as = tally_found_here
+			}
+		}
+	}
+
+	create_artifact = {
+		name = artifact_tally_name
+		description = artifact_tally_desc
+		rarity = illustrious
+		visuals = pedestal_branch_relic_zoroastr
+		type = pedestal
+		template = artifact_tally_template
+
+		history = {
+			location = scope:tally_found_here
+			actor = root
+			recipient = root
+			type = discovered
+		}
+		decaying = no
+		
+		quality = 1000
+		wealth = 1000
+
+		save_scope_as = newly_created_artifact
+		modifier = artifact_court_grandeur_baseline_add_6_modifier
+		modifier = artifact_tally_modifier
+	}
+
+	scope:newly_created_artifact = {
+		get_artifact_feature_references_effect = yes
+		#set_artifact_feature_group = decoration_material_wire
+		#set_artifact_feature_group = decoration_material_gem
+	}
+} # artifact_juno_diadem_create_effect
+

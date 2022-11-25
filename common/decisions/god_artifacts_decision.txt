@@ -74,6 +74,11 @@ generate_god_artifacts_decision = {
 					has_artifact_modifier = artifact_greekgodshield_modifier
 				}				
 			}
+			NOT = {
+				any_artifact = {
+					has_artifact_modifier = artifact_tally_modifier
+				}	
+			}
 		}
 	}
 
@@ -135,6 +140,11 @@ generate_god_artifacts_decision = {
 				any_artifact = {
 					has_artifact_modifier = artifact_greekgodshield_modifier
 				}				
+			}
+			NOT = {
+				any_artifact = {
+					has_artifact_modifier = artifact_tally_modifier
+				}	
 			}
 		}
 	}
@@ -277,6 +287,17 @@ generate_god_artifacts_decision = {
 			}
 			artifact_persus_shield_create_effect = yes
 		}
+		# First Tally Stick
+		if = {
+			limit = {
+				NOT = {
+					any_artifact = {
+						has_artifact_modifier = artifact_tally_modifier
+					}
+				}
+			}
+			artifact_tally_create_effect = yes
+		}
 	}
 } # end generate_god_artifacts_decision
 
@@ -390,7 +411,16 @@ steal_god_artifacts_decision = {
 					}
 				}
 			}				
-			
+			any_artifact = {
+				has_artifact_modifier = artifact_tally_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}	
+
+
 		} # end OR
 	} # end is_shown
 
@@ -472,16 +502,16 @@ steal_god_artifacts_decision = {
 			}
 			any_artifact = {
 				has_artifact_modifier = artifact_hannibal_modifier
-				NOT = { 
-					artifact_owner = {
-						this = root
-					}
-				}
+				NOT = { artifact_owner = { this = root } }
 			}	
 			any_artifact = {
 				has_artifact_modifier = artifact_greekgodshield_modifier
 				NOT = { artifact_owner = { this = root } }
-			}				
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_tally_modifier
+				NOT = { artifact_owner = { this = root } }
+			}		
 		} # end OR
 	} # end is_valid_showing_failures_only
 
@@ -681,6 +711,24 @@ steal_god_artifacts_decision = {
 			random_artifact = {
 				limit = {
 					has_artifact_modifier = artifact_greekgodshield_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+		# Original Tally Stick
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_tally_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_tally_modifier
 					NOT = { artifact_owner = { this = root } }
 				}
 				set_owner = {
