@@ -4,7 +4,7 @@
 artifact_hannibal_general = {
 	age = { 16 25 }
 
-	culture = scope:the_general_culture
+	culture = scope:the_recruit_culture
 	faith = scope:the_starer.faith
 
 	#good general traits
@@ -99,7 +99,7 @@ artifact_hannibal_general = {
 	gender_female_chance = {
 		if = {
 			limit = { 
-				scope:the_general_culture = {
+				scope:the_recruit_culture = {
 					has_cultural_parameter = martial_custom_male_only_combatant
 				}
 			} 
@@ -107,7 +107,7 @@ artifact_hannibal_general = {
 
 			if = {
 				limit = {
-					scope:the_general_culture = {
+					scope:the_recruit_culture = {
 						has_cultural_parameter = has_access_to_shieldmaidens
 					}
 				}
@@ -116,14 +116,14 @@ artifact_hannibal_general = {
 		}
 		else_if = {
 			limit = { 
-				scope:the_general_culture = {
+				scope:the_recruit_culture = {
 					has_cultural_parameter = martial_custom_female_only_combatant
 				}
 			}
 			add = 100
 			if = {
 				limit = {
-					scope:the_general_culture = {
+					scope:the_recruit_culture = {
 						has_cultural_parameter = has_access_to_shieldmaidens
 					}
 				}
@@ -189,7 +189,7 @@ artifact_hannibal_general = {
 		#if general's culture has any special terrain traits, like forest fighters, add them after creation.
 		if = {
 			limit = {
-				the_general_culture = {
+				scope:the_recruit_culture = {
 					has_cultural_parameter = can_recruit_winter_specialist
 				}
 			}
@@ -197,7 +197,7 @@ artifact_hannibal_general = {
 		}
 		if = {
 			limit = {
-				the_general_culture = {
+				scope:the_recruit_culture = {
 					has_cultural_parameter = can_recruit_forest_specialist
 				}
 			}
@@ -205,7 +205,7 @@ artifact_hannibal_general = {
 		}
 		if = {
 			limit = {
-				the_general_culture = {
+				scope:the_recruit_culture = {
 					OR = {
 						has_cultural_parameter = can_recruit_mountain_specialist
 						has_cultural_parameter = can_recruit_hill_specialist
@@ -216,7 +216,7 @@ artifact_hannibal_general = {
 		}
 		if = {
 			limit = {
-				the_general_culture = {
+				scope:the_recruit_culture = {
 						has_cultural_parameter = can_recruit_dry_specialist
 				}
 			}
@@ -224,7 +224,7 @@ artifact_hannibal_general = {
 		}
 		if = {
 			limit = {
-				the_general_culture = {
+				scope:the_recruit_culture = {
 						has_cultural_parameter = can_recruit_jungle_specialist
 				}
 			}
@@ -232,7 +232,7 @@ artifact_hannibal_general = {
 		}
 		if = {
 			limit = {
-				the_general_culture = {
+				scope:the_recruit_culture = {
 						has_cultural_parameter = can_recruit_open_specialist
 				}
 			}

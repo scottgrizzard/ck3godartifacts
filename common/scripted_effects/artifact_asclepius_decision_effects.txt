@@ -3,7 +3,7 @@
 		name = artifact_asclepius_name
 		description = artifact_asclepius_desc
 		
-		decoration_material_wire_gold = yes
+		#decoration_material_wire_gold = yes
 
 		rarity = illustrious
 		
@@ -12,6 +12,8 @@
 		# big health, fertility, etc boosts
 		
 		visuals = regalia
+
+		template = artifact_asclepius_template
 
 		modifier = artifact_monthly_prestige_8_modifier
 		modifier = artifact_asclepius_modifier
@@ -30,7 +32,7 @@
 		
 		save_scope_as = newly_created_artifact
 	}	
-}
+} # end artifact_asclepius_create_effect
 
 
 # Recruit Doctor

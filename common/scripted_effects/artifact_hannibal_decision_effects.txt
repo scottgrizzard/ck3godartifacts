@@ -37,13 +37,13 @@ artifact_hannibal_recruit_general_effect = {
 		random_list = {
 			10 = {
 				scope:the_starer.culture = {
-					save_scope_as = the_general_culture
+					save_scope_as = the_recruit_culture
 				}
 			}
 			10 = {
 				random_character_to_title_neighboring_and_across_water_county = {
 					this.culture = {
-						save_scope_as = the_general_culture
+						save_scope_as = the_recruit_culture
 					}
 				}
 			}
@@ -52,7 +52,7 @@ artifact_hannibal_recruit_general_effect = {
 					limit = { # Traits with better commanders
 						has_cultural_parameter = commanders_likelier_to_gain_commander_traits
 					}
-					save_scope_as = the_general_culture
+					save_scope_as = the_recruit_culture
 				}				
 			}				
 			10 = {
@@ -60,7 +60,7 @@ artifact_hannibal_recruit_general_effect = {
 					limit = {
 						has_cultural_parameter = has_access_to_shieldmaidens
 					}
-					save_scope_as = the_general_culture
+					save_scope_as = the_recruit_culture
 				}				
 			}
 			
