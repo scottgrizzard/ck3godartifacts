@@ -1,37 +1,69 @@
 ﻿artifact_asclepius_create_effect = {
-	create_artifact = {
-		name = artifact_asclepius_name
-		description = artifact_asclepius_desc
-		
-		#decoration_material_wire_gold = yes
-
-		rarity = illustrious
-		
-		type = regalia
-		
-		# big health, fertility, etc boosts
-		
-		visuals = regalia
-
-		template = artifact_asclepius_template
-
-		modifier = artifact_monthly_prestige_8_modifier
-		modifier = artifact_asclepius_modifier
-
-		quality = 1000
-		wealth = 1000
-
-		history = {
-			location = root.capital_province
-			actor = root
-			recipient = root
-			type = created
+	$OWNER$ = { save_scope_as = owner }
+	
+	hidden_effect = {
+		random_county_in_region = {
+			region = world_europe_south_east
+			random_county_province = {
+				save_scope_as = artifact_found_here
+			}
 		}
+	} # end hidden_effect
+	
+	hidden_effect_new_artifact = {
+		scope:owner = {
+			save_scope_value_as = {
+				name = wealth
+				value = 500
+			}
+			save_scope_value_as = {
+				name = quality
+				value = 500
+			}
+			create_artifact = {
+				name = artifact_asclepius_name
+				description = artifact_asclepius_desc
+
+				rarity = illustrious
+				
+				type = regalia
+				
+				# big health, fertility, etc boosts
+				
+				visuals = regalia
 		
-		decaying = no
+				template = artifact_asclepius_template
 		
-		save_scope_as = newly_created_artifact
-	}	
+				modifier = artifact_monthly_prestige_8_modifier
+				modifier = artifact_asclepius_modifier
+		
+				quality = scope:quality
+				wealth = scope:wealth
+		
+				history = {
+					location = scope:artifact_found_here
+					actor = scope:owner
+					recipient = scope:owner
+					type = discovered
+				}
+
+				decaying = no
+				save_scope_as = newly_created_artifact
+			} # end create_artifact
+		} # end scope:owner
+		scope:newly_created_artifact = {
+			set_variable = {
+				name = quality
+				value = scope:quality
+			}
+			set_variable = {
+				name = wealth
+				value = scope:wealth
+			}
+			get_artifact_feature_references_effect = yes
+		}
+
+	} # end hidden_effect_new_artifact
 } # end artifact_asclepius_create_effect
 
 

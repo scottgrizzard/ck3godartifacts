@@ -1,20 +1,53 @@
-﻿artifact_persus_shield_create_effect = {
-	create_artifact = {
-		name = persus_shield_artifact_name
-		description = persus_shield_artifact_desc
+﻿#### Persus Shield (Dynasty Artifact)
+# Add dynasty fame
+# Make friends of dynasty memebers
+# Remove rivalries between all dynasty members
+# Claim all dynasty children into dynasty (watch out for bastard-founders)
+# Legitimize all bastards
+# Claim nice artifacts (all purple and blue, and all relics, not owned by dynasty members)
 
-		rarity = illustrious
-
-		visuals = wall_shield
-		visuals_source = title:k_mountolympus
-		type = wall_shield
+artifact_persus_shield_create_effect = {
+	$OWNER$ = { save_scope_as = owner }
 	
-		quality = 100
-		wealth = 100
-	
-		modifier = artifact_court_grandeur_baseline_add_6_modifier
-		modifier = artifact_greekgodshield_modifier
-		save_scope_as = newly_created_artifact
-		decaying = no
+	hidden_effect = {
+		random_county_in_region = {
+			region = world_europe_south_east
+			random_county_province = {
+				save_scope_as = persus_found_here
+			}
+		}
 	}
+
+	hidden_effect_new_artifact = {
+		scope:owner = {
+			create_artifact = {
+				name = persus_shield_artifact_name
+				description = persus_shield_artifact_desc
+				
+				rarity = illustrious
+		
+				visuals = wall_shield
+				visuals_source = title:k_mountolympus
+				type = wall_shield
+				template = artifact_persus_template
+
+				quality = 1000
+				wealth = 1000
+			
+				history = {
+					location = scope:persus_found_here
+					actor = scope:owner
+					recipient = scope:owner
+					type = discovered
+				}
+
+				modifier = artifact_court_grandeur_baseline_add_6_modifier
+				modifier = artifact_greekgodshield_modifier
+				save_scope_as = newly_created_artifact
+				decaying = no
+			}
+		}
+	}
+	
+	
 }

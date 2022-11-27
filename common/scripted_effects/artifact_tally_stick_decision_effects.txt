@@ -6,6 +6,8 @@
 # Add realm development
 
 artifact_tally_create_effect = {
+	$OWNER$ = { save_scope_as = owner }
+	
 	hidden_effect = {
 		random_county_in_region = {
 			region = world_africa_sahara
@@ -15,28 +17,32 @@ artifact_tally_create_effect = {
 		}
 	}
 
-	create_artifact = {
-		name = artifact_tally_name
-		description = artifact_tally_desc
-		rarity = illustrious
-		visuals = pedestal_branch_relic_germanic
-		type = pedestal
-		template = artifact_tally_template
+	hidden_effect_new_artifact = {
+		scope:owner = {
+			create_artifact = {
+				name = artifact_tally_name
+				description = artifact_tally_desc
+				rarity = illustrious
+				visuals = pedestal_branch_relic_germanic
+				type = pedestal
+				template = artifact_tally_template
 
-		history = {
-			location = scope:tally_found_here
-			actor = root
-			recipient = root
-			type = discovered
+				history = {
+					location = scope:tally_found_here
+					actor = root
+					recipient = root
+					type = discovered
+				}
+				decaying = no
+				
+				quality = 1000
+				wealth = 1000
+
+				save_scope_as = newly_created_artifact
+				modifier = artifact_court_grandeur_baseline_add_6_modifier
+				modifier = artifact_tally_modifier
+			}
 		}
-		decaying = no
-		
-		quality = 1000
-		wealth = 1000
-
-		save_scope_as = newly_created_artifact
-		modifier = artifact_court_grandeur_baseline_add_6_modifier
-		modifier = artifact_tally_modifier
 	}
 
 	#scope:newly_created_artifact = {

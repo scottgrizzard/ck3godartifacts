@@ -171,7 +171,9 @@ generate_god_artifacts_decision = {
 					}
 				}
 			}
-			artifact_achilles_armor_create_effect = yes
+			artifact_achilles_armor_create_effect = {
+				OWNER = root
+			}
 		}		
 		
 		# Regellia
@@ -183,7 +185,9 @@ generate_god_artifacts_decision = {
 					}
 				}
 			}
-			artifact_asclepius_create_effect = yes
+			artifact_asclepius_create_effect = {
+				OWNER = root
+			}
 		}
 		
 		# Crown
@@ -285,7 +289,9 @@ generate_god_artifacts_decision = {
 					}
 				}
 			}
-			artifact_persus_shield_create_effect = yes
+			artifact_persus_shield_create_effect = {
+				OWNER = root
+			}
 		}
 		# First Tally Stick
 		if = {
@@ -296,7 +302,9 @@ generate_god_artifacts_decision = {
 					}
 				}
 			}
-			artifact_tally_create_effect = yes
+			artifact_tally_create_effect = {
+				OWNER = root
+			}
 		}
 	}
 } # end generate_god_artifacts_decision
@@ -418,9 +426,7 @@ steal_god_artifacts_decision = {
 						this = root
 					}
 				}
-			}	
-
-
+			}
 		} # end OR
 	} # end is_shown
 
