@@ -280,7 +280,7 @@ generate_god_artifacts_decision = {
 			artifact_cleopatra_couch_create_effect = yes
 		}
 
-		# Shield of Persus
+		# Shield of perseus
 		if = {
 			limit = {
 				NOT = {
@@ -289,7 +289,7 @@ generate_god_artifacts_decision = {
 					}
 				}
 			}
-			artifact_persus_shield_create_effect = {
+			artifact_perseus_shield_create_effect = {
 				OWNER = root
 			}
 		}
@@ -706,7 +706,7 @@ steal_god_artifacts_decision = {
 				}
 			}
 		}
-		# Shield of Persus
+		# Shield of perseus
 		if = {
 			limit = {
 				any_artifact = {

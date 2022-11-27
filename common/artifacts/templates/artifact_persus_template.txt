@@ -1,6 +1,6 @@
-﻿### Template for persus shield
+﻿### Template for perseus shield
 # Should only benefit root
-artifact_persus_template = {
+artifact_perseus_template = {
 
 	can_equip = {
 		always = yes

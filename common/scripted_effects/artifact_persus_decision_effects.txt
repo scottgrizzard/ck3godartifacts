@@ -1,4 +1,4 @@
-﻿#### Persus Shield (Dynasty Artifact)
+﻿#### Perseus Shield (Dynasty Artifact)
 # Add dynasty fame
 # Make potential friends of dynasty memebers
 # Mitigate stress for all dynasty members (stop death cascade)
@@ -8,14 +8,14 @@
 # Legitimize all bastards
 # Claim nice artifacts (all purple and blue, and all relics, not owned by dynasty members)
 
-artifact_persus_shield_create_effect = {
+artifact_perseus_shield_create_effect = {
 	$OWNER$ = { save_scope_as = owner }
 	
 	hidden_effect = {
 		random_county_in_region = {
 			region = world_europe_south_east
 			random_county_province = {
-				save_scope_as = persus_found_here
+				save_scope_as = perseus_found_here
 			}
 		}
 	}
@@ -23,21 +23,21 @@ artifact_persus_shield_create_effect = {
 	hidden_effect_new_artifact = {
 		scope:owner = {
 			create_artifact = {
-				name = persus_shield_artifact_name
-				description = persus_shield_artifact_desc
+				name = perseus_shield_artifact_name
+				description = perseus_shield_artifact_desc
 				
 				rarity = illustrious
 		
 				visuals = wall_shield
 				visuals_source = title:k_mountolympus
 				type = wall_shield
-				template = artifact_persus_template
+				template = artifact_perseus_template
 
 				quality = 1000
 				wealth = 1000
 			
 				history = {
-					location = scope:persus_found_here
+					location = scope:perseus_found_here
 					actor = scope:owner
 					recipient = scope:owner
 					type = discovered
@@ -55,16 +55,16 @@ artifact_persus_shield_create_effect = {
 }
 
 # Adds a little dynasty fame
-artifact_persus_add_dyn_fame_effect = {
+artifact_perseus_add_dyn_fame_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
 			add_dynasty_prestige = medium_dynasty_prestige_value
 		}
 	}
-} # end artifact_persus_add_dyn_fame_effect
+} # end artifact_perseus_add_dyn_fame_effect
 
 # Make potential friends
-artifact_persus_make_dyn_friends_effect = {
+artifact_perseus_make_dyn_friends_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
 			every_dynasty_member = {
@@ -92,10 +92,10 @@ artifact_persus_make_dyn_friends_effect = {
 			} # end every_dynasty_member
 		} # end this.dynasty
 	} # end scope:the_artifact_user
-} # end artifact_persus_make_dyn_friends_effect
+} # end artifact_perseus_make_dyn_friends_effect
 
 # Mitigate stress for all dynasty members (stop death cascade)
-artifact_persus_dyn_stress_relief_effect = {
+artifact_perseus_dyn_stress_relief_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
 			every_dynasty_member = {
@@ -161,10 +161,10 @@ artifact_persus_dyn_stress_relief_effect = {
 			} # end every_dynasty_member
 		} # end this.dynasty
 	} # end scope:the_artifact_user
-} # end artifact_persus_dyn_stress_relief_effect
+} # end artifact_perseus_dyn_stress_relief_effect
 
 # adds loyalty hooks to all dynasty members
-artifact_persus_dyn_make_loyal_effect = {
+artifact_perseus_dyn_make_loyal_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
 			every_dynasty_member = {
@@ -194,10 +194,10 @@ artifact_persus_dyn_make_loyal_effect = {
 			} # end every_dynasty_member
 		} # end this.dynasty
 	} # end scope:the_artifact_user
-} # end artifact_persus_dyn_make_loyal_effect
+} # end artifact_perseus_dyn_make_loyal_effect
 
 # Remove rivalries between all dynasty members
-artifact_persus_dyn_remove_rivalries_effect = {
+artifact_perseus_dyn_remove_rivalries_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
 			ordered_dynasty_member = {
@@ -231,7 +231,7 @@ artifact_persus_dyn_remove_rivalries_effect = {
 			} # end ordered_dynasty_member
 		} # end this.dynasty
 	} # end scope:the_artifact_user
-} # end artifact_persus_dyn_remove_rivalries_effect
+} # end artifact_perseus_dyn_remove_rivalries_effect
 
 # Claim all dynasty children into dynasty (watch out for bastard-founders)
 # Legitimize all bastards
