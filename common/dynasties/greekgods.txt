@@ -1,4 +1,0 @@
-﻿vanity_GreekGods = {
-	name = "dynn_GreekGods"
-	culture = "greek"
-}
