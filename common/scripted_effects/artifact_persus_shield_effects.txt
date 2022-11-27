@@ -1,6 +1,8 @@
 ﻿#### Persus Shield (Dynasty Artifact)
 # Add dynasty fame
-# Make friends of dynasty memebers
+# Make potential friends of dynasty memebers
+# Mitigate stress for all dynasty members (stop death cascade)
+# Add loyalty hooks to dynasty members
 # Remove rivalries between all dynasty members
 # Claim all dynasty children into dynasty (watch out for bastard-founders)
 # Legitimize all bastards
@@ -51,3 +53,186 @@ artifact_persus_shield_create_effect = {
 	
 	
 }
+
+# Adds a little dynasty fame
+artifact_persus_add_dyn_fame_effect = {
+	scope:the_artifact_user = {
+		this.dynasty = {
+			add_dynasty_prestige = medium_dynasty_prestige_value
+		}
+	}
+} # end artifact_persus_add_dyn_fame_effect
+
+# Make potential friends
+artifact_persus_make_dyn_friends_effect = {
+	scope:the_artifact_user = {
+		this.dynasty = {
+			every_dynasty_member = {
+				limit = { NOT = { this = root } } # not me
+				
+				save_temporary_scope_as = dude
+
+				if = {
+					limit = { has_relation_rival = scope:the_artifact_user }
+					remove_relation_rival = scope:the_artifact_user
+				}
+				if = {
+					limit = { has_relation_potential_rival = scope:the_artifact_user }
+					remove_relation_potential_rival = scope:the_artifact_user
+				}				
+	
+				if = {
+					limit = { 
+						NOT = { has_relation_potential_friend = scope:the_artifact_user }
+						NOT = { has_relation_best_friend = scope:the_artifact_user }
+						NOT = { has_relation_friend = scope:the_artifact_user }
+					}
+					set_relation_potential_friend = scope:the_artifact_user
+				}
+			} # end every_dynasty_member
+		} # end this.dynasty
+	} # end scope:the_artifact_user
+} # end artifact_persus_make_dyn_friends_effect
+
+# Mitigate stress for all dynasty members (stop death cascade)
+artifact_persus_dyn_stress_relief_effect = {
+	scope:the_artifact_user = {
+		this.dynasty = {
+			every_dynasty_member = {
+				limit = { NOT = { this = root } } # not me
+				
+				save_temporary_scope_as = dude
+
+				# -25% stress gain
+				if = {
+					limit = { 
+						NOT = { has_character_modifier = feast_scholarly_confidence_modifier } 
+					}
+					add_character_modifier = {
+						modifier = feast_scholarly_confidence_modifier
+						years = 1
+					}
+				}				
+
+				# -25% stress gain
+				if = {
+					limit = { 
+						NOT = { has_character_modifier = feast_gratifying_complaints_modifier } 
+					}
+					add_character_modifier = {
+						modifier = feast_gratifying_complaints_modifier
+						years = 1
+					}
+				}
+
+				# -50% stress gain
+				if = {
+					limit = { 
+						NOT = { has_character_modifier = feast_life_reaffirmed_modifier } 
+					}
+					add_character_modifier = {
+						modifier = feast_life_reaffirmed_modifier
+						years = 1
+					}
+				}
+
+				# -20% stress gain
+				if = {
+					limit = { 
+						NOT = { has_character_modifier = feast_raucous_entertainment_modifier } 
+					}
+					add_character_modifier = {
+						modifier = feast_raucous_entertainment_modifier
+						years = 1
+					}
+				}
+
+				# -25% stress gain
+				if = {
+					limit = { 
+						NOT = { has_character_modifier = feast_livestock_at_feast_modifier } 
+					}
+					add_character_modifier = {
+						modifier = feast_livestock_at_feast_modifier
+						years = 1
+					}
+				}				
+
+			} # end every_dynasty_member
+		} # end this.dynasty
+	} # end scope:the_artifact_user
+} # end artifact_persus_dyn_stress_relief_effect
+
+# adds loyalty hooks to all dynasty members
+artifact_persus_dyn_make_loyal_effect = {
+	scope:the_artifact_user = {
+		this.dynasty = {
+			every_dynasty_member = {
+				limit = { NOT = { this = root } } # not me
+				save_temporary_scope_as = dude
+				
+				scope:the_artifact_user = {
+					if = {
+						limit = {
+							NOT = { 
+								has_hook_of_type = {
+									target = scope:dude
+									type = loyalty_hook
+								}
+							}
+							can_add_hook = {
+								target = scope:dude
+								type = loyalty_hook
+							}
+						} # end limit
+						add_hook = {
+							type = loyalty_hook
+							target = scope:dude
+						}
+					} # fi
+				} # end scope:the_artifact_user
+			} # end every_dynasty_member
+		} # end this.dynasty
+	} # end scope:the_artifact_user
+} # end artifact_persus_dyn_make_loyal_effect
+
+# Remove rivalries between all dynasty members
+artifact_persus_dyn_remove_rivalries_effect = {
+	scope:the_artifact_user = {
+		this.dynasty = {
+			ordered_dynasty_member = {
+				order_by = age
+
+				save_scope_as = dude1
+
+				this.dynasty = {
+					ordered_dynasty_member = {
+						order_by = age
+						min = scope:dude1.age
+						
+						if = {
+							limit = { has_relation_potential_rival = scope:dude1 }
+							remove_relation_potential_rival = scope:dude1
+						}
+						if = {
+							limit = { has_relation_rival = scope:dude1 }
+							remove_relation_rival = scope:dude1
+						}
+						if = {
+							limit = { 
+								NOT = { has_relation_potential_friend = scope:dude1 }
+								NOT = { has_relation_best_friend = scope:dude1 }
+								NOT = { has_relation_friend = scope:dude1 }
+							}
+							set_relation_potential_friend = scope:dude1
+						}
+					}
+				} # end this.dynasty
+			} # end ordered_dynasty_member
+		} # end this.dynasty
+	} # end scope:the_artifact_user
+} # end artifact_persus_dyn_remove_rivalries_effect
+
+# Claim all dynasty children into dynasty (watch out for bastard-founders)
+# Legitimize all bastards
+# Claim nice artifacts (all purple and blue, and all relics, not owned by dynasty members)
