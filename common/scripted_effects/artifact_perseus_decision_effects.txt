@@ -6,11 +6,13 @@
 # Remove rivalries between all dynasty members
 # Claim all dynasty children into dynasty (watch out for bastard-founders)
 # Legitimize all bastards
-# Claim nice artifacts (all purple and blue, and all relics, not owned by dynasty members)
+# Claim nice artifacts (all purple and blue, not owned by dynasty members)
 
 artifact_perseus_shield_create_effect = {
 	$OWNER$ = { save_scope_as = owner }
 	
+	custom_tooltip = artifact_perseus_shield_create_effect_tooltip
+
 	hidden_effect = {
 		random_county_in_region = {
 			region = world_europe_south_east
@@ -18,7 +20,7 @@ artifact_perseus_shield_create_effect = {
 				save_scope_as = perseus_found_here
 			}
 		}
-	}
+	} # end hidden_effect
 
 	hidden_effect_new_artifact = {
 		scope:owner = {
@@ -47,18 +49,16 @@ artifact_perseus_shield_create_effect = {
 				modifier = artifact_greekgodshield_modifier
 				save_scope_as = newly_created_artifact
 				decaying = no
-			}
-		}
-	}
-	
-	
-}
+			} # end create_artifact
+		} # end scope:owner
+	} # end hidden_effect_new_artifact
+} # end artifact_perseus_shield_create_effect
 
 # Adds a little dynasty fame
 artifact_perseus_add_dyn_fame_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
-			add_dynasty_prestige = medium_dynasty_prestige_value
+			add_dynasty_prestige = 1500
 		}
 	}
 } # end artifact_perseus_add_dyn_fame_effect
@@ -68,7 +68,7 @@ artifact_perseus_make_dyn_friends_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
 			every_dynasty_member = {
-				limit = { NOT = { this = root } } # not me
+				limit = { NOT = { this = scope:the_artifact_user } } # not me
 				
 				save_temporary_scope_as = dude
 
@@ -86,6 +86,7 @@ artifact_perseus_make_dyn_friends_effect = {
 						NOT = { has_relation_potential_friend = scope:the_artifact_user }
 						NOT = { has_relation_best_friend = scope:the_artifact_user }
 						NOT = { has_relation_friend = scope:the_artifact_user }
+						NOT = { has_relation_nemesis = scope:the_artifact_user }
 					}
 					set_relation_potential_friend = scope:the_artifact_user
 				}
@@ -99,7 +100,7 @@ artifact_perseus_dyn_stress_relief_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
 			every_dynasty_member = {
-				limit = { NOT = { this = root } } # not me
+				limit = { NOT = { this = scope:the_artifact_user } } # not me
 				
 				save_temporary_scope_as = dude
 
@@ -168,7 +169,7 @@ artifact_perseus_dyn_make_loyal_effect = {
 	scope:the_artifact_user = {
 		this.dynasty = {
 			every_dynasty_member = {
-				limit = { NOT = { this = root } } # not me
+				limit = { NOT = { this = scope:the_artifact_user } } # not me
 				save_temporary_scope_as = dude
 				
 				scope:the_artifact_user = {
@@ -234,5 +235,115 @@ artifact_perseus_dyn_remove_rivalries_effect = {
 } # end artifact_perseus_dyn_remove_rivalries_effect
 
 # Claim all dynasty children into dynasty (watch out for bastard-founders)
-# Legitimize all bastards
+# Claim all dynasty children into dynasty (watch out for bastard-founders)
+artifact_perseus_dyn_claim_children_effect = {
+	custom_tooltip = artifact_perseus_dyn_claim_children_effect_tooltip
+
+	scope:the_artifact_user = {
+		this.dynasty = {
+			every_dynasty_member = {
+				save_temporary_scope_as = dude
+
+				## Put children in my house, if they are not in my dynasty
+				every_child = { 
+					limit = {
+						NOT = { dynasty = scope:dude.dynasty } # prevents messing up branch houses
+						NOT = { has_trait = bastard_founder } # TODO if you have a bastard founder, you should un-bastard him/her first, and then make a new house for him/her that is part of the dynasty.
+					}
+					# TODO make this chime
+					save_scope_as = the_joiner # for the message
+					this.house = {
+						save_temporary_scope_as = old_house
+					}
+					this.dynasty = {
+						save_temporary_scope_as = old_dynasty
+					}
+
+					scope:the_artifact_user = {
+						send_interface_toast = {
+							type = perseus_join_dynasty_msg
+							title = msg_artifact_perseus_join_dynasty_title
+							desc = msg_artifact_perseus_join_dynasty_desc
+							left_icon = scope:dude
+							right_icon = scope:the_joiner
+
+							scope:the_joiner = {
+								set_house = scope:dude.house
+							}
+						}
+					} # end scope:the_artifact_user
+				} # end every_child
+			} # end every_dynasty_member
+		} # end this.dynasty
+	} # end scope:the_artifact_user
+} # end artifact_perseus_dyn_claim_children
+
+# Legitimize all bastards - legitimizes, but disinherits all bastards.
+artifact_perseus_dyn_claim_bastards_effect = {
+	#custom_tooltip = artifact_perseus_dyn_claim_children_effect_tooltip
+
+	scope:the_artifact_user = {
+		this.dynasty = {
+			every_dynasty_member = {
+				limit = {
+					has_trait = bastard
+				}
+				remove_trait = bastard
+				add_trait = legitimized_bastard
+				add_trait = disinherited
+				#TODO see if there is a way to make it so you reveal secrets, setting real fathers to fathers.
+			} #end every_dynasty_member
+		} # end this.dynasty
+	} # end scope:the_artifact_user
+} # end artifact_perseus_dyn_claim_bastards_effect
+
+# Go through dynasty members and if they have real fathers, set them to fathers and reveal
+artifact_perseus_dyn_clear_weeds_effect = {
+	scope:the_artifact_user = {
+		this.dynasty = {
+			every_dynasty_member = {
+				if = {
+					limit = {
+						NOT = { this.father = this.real_father }
+					}
+					this.mother = { 
+						expose_lover_secret_or_run_consequence_effect = {
+							TARGET = this.real_father
+							EXPOSER = this.real_father
+						}
+					}
+					if = {
+						limit = { NOT = { this.house = this.mother.house } }
+						set_house = this.real_father.house
+					}
+					
+					set_father = this.real_father
+					
+					#set_parent_house_effect = yes
+					remove_inherited_descendent_traits_effect = yes					
+				} # fi
+			} #end every_dynasty_member
+		} # end this.dynasty
+	} # end scope:the_artifact_user
+} # end artifact_perseus_dyn_clear_weeds_effect
+
 # Claim nice artifacts (all purple and blue, and all relics, not owned by dynasty members)
+artifact_perseus_claim_artifacts_effect = {
+	## iterate over all artifacts
+	every_artifact = {
+		## how nice is it?  Is it owned by family?
+		limit = { 
+			artifact_rarity > 1
+			NOT = { owner.dynasty = scope:the_artifact_user.dynasty }
+		}
+		save_temporary_scope_as = the_artifact
+	} # end every_artifact
+
+	scope:the_artifact_user = {
+		if = {
+			limit = { NOT = { has_artifact_claim = scope:the_artifact } }
+			add_personal_artifact_claim = scope:the_artifact
+			#add_house_artifact_claim = scope:this_artifact
+		} # fi
+	} # end scope:the_artifact_user
+} # end artifact_perseus_claim_artifacts_effect

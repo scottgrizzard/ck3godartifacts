@@ -1,11 +1,11 @@
-﻿namespace = artifact_tally_decision
+﻿namespace = artifact_perseus_decision
 
-# Original Tally Stick
-artifact_tally_decision.01 = {
+# perseus 
+artifact_perseus_decision.01 = {
 	type = character_event
 
-	title =artifact_tally_decision.01.title
-	desc = artifact_tally_decision.01.desc
+	title = artifact_perseus_decision.01.title
+	desc = artifact_perseus_decision.01.desc
 	
 	theme = court
 	left_portrait = {
@@ -15,36 +15,62 @@ artifact_tally_decision.01 = {
 
 	# 
 	option = {
-		name = artifact_tally_decision.01.a
-		trigger = { artifact_tally_teach_me_trigger = yes }
-		artifact_tally_teach_me_effect = yes
+		name = artifact_perseus_decision.01.a
+		artifact_perseus_add_dyn_fame_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}
 
 	option = {
-		name = artifact_tally_decision.01.b
-		trigger = { artifact_tally_improve_steward_trigger = yes }
-		artifact_tally_improve_steward_effect = yes
+		name = artifact_perseus_decision.01.b
+		trigger = { artifact_perseus_make_dyn_friends_trigger = yes }
+		artifact_perseus_make_dyn_friends_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}
 
 	option = {
-		name = artifact_tally_decision.01.c
-		artifact_tally_recruit_seneschal_effect = yes
+		name = artifact_perseus_decision.01.c
+		trigger = { artifact_perseus_dyn_stress_relief_trigger = yes }
+		artifact_perseus_dyn_stress_relief_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}
 
 	option = {
-		name = artifact_tally_decision.01.d
-		trigger = { artifact_tally_econ_buildings_trigger = yes }
-		artifact_tally_econ_buildings_effect = yes
+		name = artifact_perseus_decision.01.d
+		trigger = { artifact_perseus_dyn_make_loyal_trigger = yes }
+		artifact_perseus_dyn_make_loyal_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}
 
 	option = {
-		name = artifact_tally_decision.01.e
-		trigger = { artifact_tally_add_development_trigger = yes }
-		artifact_tally_add_development_effect = yes
+		name = artifact_perseus_decision.01.e
+		artifact_perseus_dyn_remove_rivalries_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+	option = {
+		name = artifact_perseus_decision.01.f
+		trigger = { artifact_perseus_dyn_claim_children_trigger = yes }
+		artifact_perseus_dyn_claim_children_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = artifact_perseus_decision.01.g
+		trigger = { artifact_perseus_dyn_claim_bastards_trigger = yes }
+		artifact_perseus_dyn_claim_bastards_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = artifact_perseus_decision.01.h
+		trigger = { artifact_perseus_dyn_clear_weeds_trigger = yes }
+		artifact_perseus_dyn_clear_weeds_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}
+
+	option = {
+		name = artifact_perseus_decision.01.i
+		trigger = { artifact_perseus_claim_artifacts_trigger = yes }
+		artifact_perseus_claim_artifacts_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}
 

@@ -291,6 +291,7 @@ artifact_cleopatra_make_court_loyal_effect = {
 					NOT = { has_relation_potential_friend = scope:the_artifact_user }
 					NOT = { has_relation_best_friend = scope:the_artifact_user }
 					NOT = { has_relation_friend = scope:the_artifact_user }
+					NOT = { has_relation_nemesis = scope:the_artifact_user }
 				}
 				set_relation_potential_friend = scope:the_artifact_user
 			}
@@ -361,6 +362,7 @@ artifact_cleopatra_make_vassals_loyal_effect = {
 					NOT = { has_relation_potential_friend = scope:the_artifact_user }
 					NOT = { has_relation_best_friend = scope:the_artifact_user }
 					NOT = { has_relation_friend = scope:the_artifact_user }
+					NOT = { has_relation_nemesis = scope:the_artifact_user }
 				}
 				set_relation_potential_friend = scope:the_artifact_user
 			}

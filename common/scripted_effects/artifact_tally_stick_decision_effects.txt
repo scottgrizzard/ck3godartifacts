@@ -445,7 +445,7 @@ artifact_tally_add_development_effect = {
 		every_sub_realm_county = {
 			if = {
 				limit = { 
-					owner = scope:the_artifact_user
+					holder = scope:the_artifact_user
 					development_level <= 99
 				}
 				change_development_progress_with_overflow = 50
