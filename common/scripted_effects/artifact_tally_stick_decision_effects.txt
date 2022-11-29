@@ -206,6 +206,8 @@ artifact_tally_improve_steward_effect = {
 
 # Recruit Seneschal
 artifact_tally_recruit_seneschal_effect = {
+	custom_tooltip = artifact_tally_recruit_seneschal_effect_tooltip
+
 	hidden_effect = {
 		scope:the_artifact_user = {
 			every_sub_realm_county = {
@@ -253,8 +255,8 @@ artifact_tally_recruit_seneschal_effect = {
 
 	send_interface_toast = {
 		type = character_arrived
-		title = msg_artifact_juno_recruit_high_almoner_effect_title
-		desc = msg_artifact_juno_recruit_high_almoner_effect_desc
+		title = msg_artifact_tally_recruit_seneschal_effect_title
+		desc = msg_artifact_tally_recruit_seneschal_effect_desc
 		left_icon = scope:the_artifact_user
 	}
 

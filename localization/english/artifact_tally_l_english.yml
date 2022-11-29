@@ -18,9 +18,9 @@ artifact_tally_decision.01.a: "Teach Me Stewardship"
 artifact_tally_decision.01.b: "Improve My Steward"
 
 artifact_tally_decision.01.c: "Recruit [GetCourtPositionType('seneschal_court_position').GetName()|U]"
-artifact_juno_recruit_high_almoner_effect_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('seneschal_court_position').GetName()]."
-msg_artifact_juno_recruit_high_almoner_effect_title: "[GetCourtPositionType('seneschal_court_position').GetName()] Candidate Recruited"
-msg_artifact_juno_recruit_high_almoner_effect_desc: "[the_recriut.GetFirstName] has come to see the Original Tally Stick.  [the_recriut.GetSheHe|U] would make a good [GetCourtPositionType('seneschal_court_position').GetName()]."
+artifact_tally_recruit_seneschal_effect_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('seneschal_court_position').GetName()]."
+msg_artifact_tally_recruit_seneschal_effect_title: "[GetCourtPositionType('seneschal_court_position').GetName()] Candidate Recruited"
+msg_artifact_tally_recruit_seneschal_effect_desc: "[the_recriut.GetFirstName] has come to see the Original Tally Stick.  [the_recriut.GetSheHe|U] would make a good [GetCourtPositionType('seneschal_court_position').GetName()]."
 
 artifact_tally_decision.01.d: "Build Economic Buildings"
 artifact_tally_decision.01.e: "Increase Development"

@@ -89,11 +89,19 @@ artifact_perseus_dyn_clear_weeds_trigger = {
 
 artifact_perseus_claim_artifacts_trigger = {
 	any_artifact = {
-		save_temporary_scope_as = the_artifact
-		artifact_rarity > 1
-		NOT = { owner.dynasty = scope:the_artifact_user.dynasty }
+		NOT = { artifact_owner.dynasty = scope:the_artifact_user.dynasty }
+		save_temporary_scope_as = this_artifact
+		artifact_rarity > 2
+		
 		scope:the_artifact_user = {
-			NOT = { has_artifact_claim = scope:the_artifact }
+			NOT = { has_artifact_claim = scope:this_artifact }
 		}
 	}
 } # end artifact_perseus_claim_artifacts_trigger
+
+artifact_perseus_reset_runestone_cooldown_trigger = {
+	scope:the_artifact_user = {
+		#fp1_can_raise_stele_trigger = yes
+		is_decision_on_cooldown = raise_runestone_decision
+	}
+}

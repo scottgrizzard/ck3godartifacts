@@ -333,17 +333,27 @@ artifact_perseus_claim_artifacts_effect = {
 	every_artifact = {
 		## how nice is it?  Is it owned by family?
 		limit = { 
-			artifact_rarity > 1
-			NOT = { owner.dynasty = scope:the_artifact_user.dynasty }
+			artifact_rarity > 2
+			NOT = { 
+				artifact_owner = {
+					dynasty = scope:the_artifact_user.dynasty 
+				}
+			}
 		}
-		save_temporary_scope_as = the_artifact
-	} # end every_artifact
+		save_scope_as = this_artifact
 
-	scope:the_artifact_user = {
-		if = {
-			limit = { NOT = { has_artifact_claim = scope:the_artifact } }
-			add_personal_artifact_claim = scope:the_artifact
-			#add_house_artifact_claim = scope:this_artifact
-		} # fi
-	} # end scope:the_artifact_user
+		scope:the_artifact_user = {
+			if = {
+				limit = { NOT = { has_artifact_claim = scope:this_artifact } }
+				add_personal_artifact_claim = scope:this_artifact
+				#add_house_artifact_claim = scope:this_artifact
+			} # fi
+		} # end scope:the_artifact_user
+	} # end every_artifact
 } # end artifact_perseus_claim_artifacts_effect
+
+artifact_perseus_reset_runestone_cooldown_effect = {
+	scope:artifact_user = {
+		remove_decision_cooldown = raise_runestone_decision
+	}
+}

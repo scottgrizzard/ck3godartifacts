@@ -28,10 +28,12 @@ artifact_perseus_decision.01.f: "Claim All Dynsastic Children for Dynasty"
 artifact_perseus_dyn_claim_children_effect_tooltip: "Puts any non-dynasty children of dynasty members in the house of their parent, overriding any marrage contracts."
 msg_artifact_perseus_join_dynasty_tooltip: "Child of Dynasty Member Joins Dynasty"
 msg_artifact_perseus_join_dynasty_title: "[the_joiner.GetFirstName] Joins [dude.GetHouse.GetBaseName]"
-msg_artifact_perseus_join_dynasty_desc: "[the_joiner.GetFirstName], formally of House [old_house.GetBaseName] in Dynasty [old_dynasty.GetBaseName], joins House [dude.house.GetBaseName] of Dynasty [dude.GetDynasty.GetBaseName] as the child of [dude.GetFirstName]."
+msg_artifact_perseus_join_dynasty_desc: "[the_joiner.GetFirstName], formally of House [old_house.GetBaseName] in Dynasty [old_dynasty.GetBaseName], joins House [dude.GetHouse.GetBaseName] of Dynasty [dude.GetDynasty.GetBaseName] as the child of [dude.GetFirstName]."
 
 artifact_perseus_decision.01.g: "Claim Bastards"
 
 artifact_perseus_decision.01.h: "Clear Weeds"
 
 artifact_perseus_decision.01.i: "Claim Artifacts"
+
+artifact_perseus_decision.01.j: "Reset Runestone Cooldown"
