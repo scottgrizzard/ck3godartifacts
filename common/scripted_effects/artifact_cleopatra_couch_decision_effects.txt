@@ -397,6 +397,9 @@ artifact_cleopatra_give_court_secrets_effect = {
 	scope:the_artifact_user = {
 		every_courtier_or_guest = {
 			every_secret = {
+				limit = { NOT = {
+					is_known_by = scope:the_artifact_user
+				}}
 				reveal_to = scope:the_artifact_user
 			}
 		}
@@ -408,10 +411,16 @@ artifact_cleopatra_give_vassal_secrets_effect = {
 	scope:the_artifact_user = {
 		every_vassal_or_below = {
 			every_secret = {
+				limit = { NOT = {
+					is_known_by = scope:the_artifact_user
+				}}
 				reveal_to = scope:the_artifact_user
 			}
 			every_courtier_or_guest = {
 				every_secret = {
+					limit = { NOT = {
+						is_known_by = scope:the_artifact_user
+					}}
 					reveal_to = scope:the_artifact_user
 				}				
 			}
@@ -423,19 +432,31 @@ artifact_cleopatra_give_vassal_secrets_effect = {
 artifact_cleopatra_give_me_some_secrets_effect = {
 	random_independent_ruler = {
 		every_secret = {
+			limit = { NOT = {
+				is_known_by = scope:the_artifact_user
+			}}
 			reveal_to = scope:the_artifact_user
 		}
 		every_courtier_or_guest = {
 			every_secret = {
+				limit = { NOT = {
+					is_known_by = scope:the_artifact_user
+				}}
 				reveal_to = scope:the_artifact_user
 			}				
 		}
 		every_vassal_or_below = {
 			every_secret = {
+				limit = { NOT = {
+					is_known_by = scope:the_artifact_user
+				}}
 				reveal_to = scope:the_artifact_user
 			}
 			every_courtier_or_guest = {
 				every_secret = {
+					limit = { NOT = {
+						is_known_by = scope:the_artifact_user
+					}}
 					reveal_to = scope:the_artifact_user
 				}				
 			}

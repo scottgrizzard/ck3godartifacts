@@ -39,7 +39,7 @@ artifact_iliad_decision.01.i: "Increase Cultural Acceptance"
 artifact_iliad_decision.01.j: "Recruit Adventurer"
 artifact_iliad_scroll_recruit_quester_effect_tooltip: "Recruits a character to your court, ready to go on an adventure!"
 msg_artifact_iliad_recruited_quester_title: "Potential Adventurer Recruited"
-msg_artifact_iliad_recruited_quester_desc: "[the_quester.GetFirstName] has heard the Iliad's call.  [the_poet.GetSheHe|U] is ready to set out on a grand adventure!"
+msg_artifact_iliad_recruited_quester_desc: "[the_quester.GetFirstName] has heard the Iliad's call.  [the_quester.GetSheHe|U] is ready to set out on a grand adventure!"
 
 iliad_troops.1: "Greek Adventurers"
 

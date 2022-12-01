@@ -76,7 +76,7 @@ artifact_perseus_decision.01 = {
 
 	option = {
 		name = artifact_perseus_decision.01.j
-		trigger = { artifact_perseus_reset_runestone_cooldown_trigger = yes }
+		#trigger = { artifact_perseus_reset_runestone_cooldown_trigger = yes }
 		artifact_perseus_reset_runestone_cooldown_effect = yes
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}

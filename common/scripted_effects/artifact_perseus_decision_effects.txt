@@ -306,20 +306,61 @@ artifact_perseus_dyn_clear_weeds_effect = {
 					limit = {
 						NOT = { this.father = this.real_father }
 					}
-					this.mother = { 
-						expose_lover_secret_or_run_consequence_effect = {
-							TARGET = this.real_father
-							EXPOSER = this.real_father
+					#this.mother = { 
+					#	expose_lover_secret_or_run_consequence_effect = {
+					#		TARGET = this.real_father
+					#		EXPOSER = this.real_father
+					#	}
+					#}
+
+					# We will now remove the child from the old father's house
+					# If house came from mom, do nothing
+					# else if mom is in our dynasty, then child gets mom's house
+					# else if real dad is in our dynasty, get dad's house
+					# else if mom has a house, take mom's house
+					# else if real dad has a house, take real dad's house
+					# else create new house and dynasty for brat, and make bastard founder ... or just set to lowborn
+					if = { # if house came from mom, do nothing.
+						limit = { 
+							exists = this.mother.house
+							this.house = this.mother.house
 						}
+						# do nothing
 					}
-					if = {
-						limit = { NOT = { this.house = this.mother.house } }
+					else_if = { # if mom is in our dynasty, get that dynasty.
+						limit = { 
+							exists = this.mother.house
+							this.mother.dynasty = scope:the_artifact_user.dynasty 
+						}
+						set_house = this.mother.house
+					}
+					else_if = { # else if real dad is in our dynasty, get dad's house
+						limit = {
+							exists = this.real_father.house
+							this.real_father.dynasty = scope:the_artifact_user.dynasty
+						}
 						set_house = this.real_father.house
 					}
-					
+					else_if = { # else if mom has a house, take mom's house
+						limit = {
+							exists = this.mother.house
+						}
+						set_house = this.mother.house
+					}
+					else_if = { # else if real dad has a house, take real dad's house
+						limit = {
+							exits = this.real_father.house
+						}
+						set_house = this.real_father.house
+					}
+					else = {
+						# else create new house and dynasty for brat, and make bastard founder
+						# or just set to lowborn
+						set_to_lowborn = yes
+					}
+
 					set_father = this.real_father
-					
-					#set_parent_house_effect = yes
+						
 					remove_inherited_descendent_traits_effect = yes					
 				} # fi
 			} #end every_dynasty_member
@@ -333,7 +374,7 @@ artifact_perseus_claim_artifacts_effect = {
 	every_artifact = {
 		## how nice is it?  Is it owned by family?
 		limit = { 
-			artifact_rarity > 2
+			artifact_rarity > 3
 			NOT = { 
 				artifact_owner = {
 					dynasty = scope:the_artifact_user.dynasty 
