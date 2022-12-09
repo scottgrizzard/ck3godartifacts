@@ -46,3 +46,8 @@ artifact_juno_decision.01.p: "Recruit [GetCourtPositionType('high_almoner_court_
 artifact_juno_recruit_high_almoner_effect_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('high_almoner_court_position').GetName()]."
 msg_artifact_juno_recruit_high_almoner_effect_title: "[GetCourtPositionType('high_almoner_court_position').GetName()] Candidate Recruited"
 msg_artifact_juno_recruit_high_almoner_effect_desc: "[the_high_almoner.GetFirstName] has heard Juno's call.  [the_high_almoner.GetSheHe|U] would make a good [GetCourtPositionType('high_almoner_court_position').GetName()]."
+
+artifact_juno_decision.01.q: "Recruit [GetCourtPositionType('court_gardener_court_position').GetName()|U]"
+artifact_juno_recruit_gardener_effect_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('court_gardener_court_position').GetName()]."
+msg_artifact_juno_recruit_gardener_effect_title: "[GetCourtPositionType('court_gardener_court_position').GetName()] Candidate Recruited"
+msg_artifact_juno_recruit_gardener_effect_desc: "[the_recruit.GetFirstName] has heard Juno's call.  [the_recruit.GetSheHe|U] would make a good [GetCourtPositionType('court_gardener_court_position').GetName()]."

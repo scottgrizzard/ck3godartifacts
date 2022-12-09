@@ -102,6 +102,10 @@ artifact_perseus_claim_artifacts_trigger = {
 artifact_perseus_reset_runestone_cooldown_trigger = {
 	scope:the_artifact_user = {
 		#fp1_can_raise_stele_trigger = yes
-		is_decision_on_cooldown = raise_runestone_decision
+		OR = {
+			is_decision_on_cooldown = raise_runestone_decision
+			is_decision_on_cooldown = raise_stele_decision
+		}
+		
 	}
 }

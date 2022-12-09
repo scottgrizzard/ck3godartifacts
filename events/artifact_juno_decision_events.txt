@@ -61,6 +61,13 @@ artifact_juno_decision.01 = {
 		ai_chance = { base = 100 } #Doesn't especially matter.
 	}	
 
+	#	Recruit Gardener
+	option = {
+		name = artifact_juno_decision.01.q
+		artifact_juno_recruit_gardener_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.
+	}	
+
 	option = {
 		name = god_artifacts_decisions.never_mind
 		ai_chance = { base = 100 } #Doesn't especially matter.

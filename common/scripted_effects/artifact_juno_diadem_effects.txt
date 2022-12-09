@@ -358,3 +358,36 @@ artifact_juno_recruit_high_almoner_effect = {
 	}
 
 } # end artifact_juno_recruit_high_almoner_effect
+
+artifact_juno_recruit_gardener_effect = {
+
+	custom_tooltip = artifact_juno_recruit_gardener_effect_tooltip
+
+	hidden_effect = {
+		random_culture_global = {
+			limit = { has_cultural_parameter = can_appoint_court_gardener }
+		}
+		save_scope_as = the_recruit_culture
+
+		
+		create_character = {
+			template = artifact_juno_gardener
+			save_scope_as = the_recruit
+			employer = scope:the_artifact_user
+			dynasty = none
+		}
+
+		scope:the_high_almoner = {
+			set_relation_friend = scope:the_artifact_user
+		}
+	} #end hidden_effect
+
+	# send a toast
+	send_interface_toast = {
+		type = character_arrived
+		title = msg_artifact_juno_recruit_gardener_effect_title
+		desc = msg_artifact_juno_recruit_gardener_effect_desc
+		left_icon = scope:the_recruit
+	}
+
+} # end artifact_juno_recruit_gardener_effect

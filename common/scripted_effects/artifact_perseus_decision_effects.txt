@@ -394,7 +394,15 @@ artifact_perseus_claim_artifacts_effect = {
 } # end artifact_perseus_claim_artifacts_effect
 
 artifact_perseus_reset_runestone_cooldown_effect = {
-	scope:artifact_user = {
-		remove_decision_cooldown = raise_runestone_decision
+	scope:the_artifact_user = {
+		if = {
+			limit = { is_decision_on_cooldown = raise_stele_decision }
+			remove_decision_cooldown = raise_stele_decision
+		}
+	
+		else_if = {
+			limit = { is_decision_on_cooldown = raise_runestone_decision }
+			remove_decision_cooldown = raise_runestone_decision
+		}
 	}
-}
+} # end artifact_perseus_reset_runestone_cooldown_effect

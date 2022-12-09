@@ -257,7 +257,7 @@ artifact_tally_recruit_seneschal_effect = {
 		type = character_arrived
 		title = msg_artifact_tally_recruit_seneschal_effect_title
 		desc = msg_artifact_tally_recruit_seneschal_effect_desc
-		left_icon = scope:the_artifact_user
+		left_icon = scope:the_recruit
 	}
 
 } # end artifact_tally_recruit_seneschal_effect
