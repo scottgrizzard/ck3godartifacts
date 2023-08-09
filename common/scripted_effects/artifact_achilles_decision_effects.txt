@@ -10,7 +10,7 @@
 		}
 	} # end hidden_effect	
 	
-	hidden_effect_new_artifact = {
+	hidden_effect_new_object = {
 		scope:owner = {
 			save_scope_value_as = {
 				name = wealth
@@ -61,5 +61,5 @@
 			}
 			get_artifact_feature_references_effect = yes
 		} # end scope:newly_created_artifact
-	} # end hidden_effect_new_artifact	
+	} # end hidden_effect_new_object	
 } # end artifact_achilles_armor_create_effect

@@ -19,7 +19,12 @@ artifact_jolly_roger_train_me_trigger = {
 			NOT = { has_trait = berserker }
 			NOT = { has_trait = shieldmaiden }
 			NOT = { has_trait = winter_soldier }
-			NOT = { has_trait = blademaster_3 }
+			NOT = { 
+				has_trait_xp = {
+					trait = lifestyle_blademaster
+					value >= 300
+				}
+			}
 			NOT = { has_trait = education_martial_prowess_4 }
 			prowess <= 99
 		}

@@ -149,7 +149,11 @@ artifact_iliad_poet = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 50
+				}
 			}
 		}
 	} # end after_creation
@@ -283,7 +287,11 @@ artifact_iliad_quester = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 50
+				}
 			}
 		}
 

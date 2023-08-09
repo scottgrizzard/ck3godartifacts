@@ -17,7 +17,7 @@ artifact_tally_create_effect = {
 		}
 	}
 
-	hidden_effect_new_artifact = {
+	hidden_effect_new_object = {
 		scope:owner = {
 			create_artifact = {
 				name = artifact_tally_name
@@ -288,7 +288,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = guild_halls_04
 				}
@@ -306,7 +307,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = pastures_02
 				}
@@ -324,7 +326,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = hunting_grounds_02
 				}
@@ -342,7 +345,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = orchards_02
 				}
@@ -360,7 +364,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = farm_estates_04
 				}
@@ -378,7 +383,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = cereal_fields_04
 				}
@@ -396,7 +402,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = peat_quarries_04
 				}	
@@ -414,7 +421,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = hill_farms_04
 				}	
@@ -432,7 +440,8 @@ artifact_tally_econ_buildings_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = plantations_04
 				}

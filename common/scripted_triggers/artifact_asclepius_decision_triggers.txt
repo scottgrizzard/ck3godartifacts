@@ -163,7 +163,12 @@ artifact_asclepius_heal_stds_trigger = {
 artifact_asclepius_teach_me_trigger = {
 	scope:the_starer = {
 		OR = {
-			NOT = { has_trait = physician_3 }
+			NOT = {
+				has_trait_xp = {
+					trait = lifestyle_mystic
+					value >= 100
+				}
+			}
 			NOT = { has_trait = lifestyle_herbalist }
 			NOT = { has_trait = lifestyle_gardener }
 		}

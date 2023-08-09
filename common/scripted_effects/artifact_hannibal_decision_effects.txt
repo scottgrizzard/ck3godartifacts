@@ -331,7 +331,8 @@ artifact_hannibal_build_camps_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = military_camps_02
 				}
@@ -349,7 +350,8 @@ artifact_hannibal_build_camps_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = regimental_grounds_02
 				}
@@ -367,7 +369,8 @@ artifact_hannibal_build_camps_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = barracks_02
 				}
@@ -385,7 +388,8 @@ artifact_hannibal_build_camps_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = camel_farms_02
 				}
@@ -403,7 +407,8 @@ artifact_hannibal_build_camps_effect = {
 								building_slots < 6
 							}
 						}
-						add_building_slot = 1
+						add_province_modifier = extra_building_slot
+
 					}
 					add_building = elephant_pens_02
 				}

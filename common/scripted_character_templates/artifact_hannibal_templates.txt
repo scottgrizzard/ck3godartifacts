@@ -57,8 +57,8 @@ artifact_hannibal_general = {
 	trait = loyal
 	random_traits_list = {
 		count = { 2 5 }
-		reveler_1 = {}
-		hunter_1 = {}
+		#reveler_1 = {}
+		#hunter_1 = {}
 		temperate = {}
 		lustful = {}
 		gluttonous = {}
@@ -182,7 +182,7 @@ artifact_hannibal_general = {
 		}
 		random = {
 			chance = 10
-			add_trait = mystic_1
+			add_trait = lifestyle_mystic
 		}
 
 

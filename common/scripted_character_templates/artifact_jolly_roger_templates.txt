@@ -14,7 +14,7 @@ artifact_jolly_roger_champion = {
 
 	trait = content
 	trait = loyal
-
+	trait = lifestyle_blademaster
 
 	random_traits_list = {
 		count = 1
@@ -32,12 +32,6 @@ artifact_jolly_roger_champion = {
 		education_martial_prowess_4 = {}
 	}
 
-	random_traits_list = {
-		count = 1
-		blademaster_1 = {}
-		blademaster_2 = {}
-		blademaster_3 = {}
-	}
 	random_traits_list = {
 		count = 1
 		physique_good_1 = {}
@@ -168,7 +162,7 @@ artifact_jolly_roger_champion = {
 		}
 		random = {
 			chance = 10
-			add_trait = mystic_1
+			add_trait = lifestyle_mystic
 		}
 
 	}

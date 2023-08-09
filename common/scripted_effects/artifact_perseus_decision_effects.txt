@@ -22,7 +22,7 @@ artifact_perseus_shield_create_effect = {
 		}
 	} # end hidden_effect
 
-	hidden_effect_new_artifact = {
+	hidden_effect_new_object = {
 		scope:owner = {
 			create_artifact = {
 				name = perseus_shield_artifact_name
@@ -51,7 +51,7 @@ artifact_perseus_shield_create_effect = {
 				decaying = no
 			} # end create_artifact
 		} # end scope:owner
-	} # end hidden_effect_new_artifact
+	} # end hidden_effect_new_object
 } # end artifact_perseus_shield_create_effect
 
 # Adds a little dynasty fame

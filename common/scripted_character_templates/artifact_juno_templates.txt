@@ -115,7 +115,11 @@ artifact_juno_food_taster = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 50
+				}
 			}
 		}
 	} # end after_creation
@@ -237,7 +241,12 @@ artifact_juno_cup_bearer = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_random_tiered_trait_xp_effect = {
+					TRAIT = lifestyle_blademaster
+					LEVEL_1 = yes
+					LEVEL_3 = yes
+				}
 			}
 		}
 	} # end after_creation
@@ -371,7 +380,11 @@ artifact_juno_lady_in_waiting = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 50
+				}
 			}
 		}
 	} # end after_creation
@@ -744,7 +757,11 @@ artifact_juno_musician = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 50
+				}
 			}
 		}
 	} # end after_creation
@@ -1091,7 +1108,11 @@ artifact_juno_gardener = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 50
+				}
 			}
 		}
 	} # end after_creation

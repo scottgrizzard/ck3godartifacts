@@ -10,7 +10,7 @@
 		}
 	} # end hidden_effect
 	
-	hidden_effect_new_artifact = {
+	hidden_effect_new_object = {
 		scope:owner = {
 			save_scope_value_as = {
 				name = wealth
@@ -63,7 +63,7 @@
 			get_artifact_feature_references_effect = yes
 		}
 
-	} # end hidden_effect_new_artifact
+	} # end hidden_effect_new_object
 } # end artifact_asclepius_create_effect
 
 
@@ -933,30 +933,23 @@ artifact_asclepius_teach_me_effect = {
 			add_trait = lifestyle_herbalist
 		}
 		else_if = {
-			limit = { has_trait = physician_1 }
-			add_trait_force_tooltip = physician_2
-			hidden_effect = {
-				remove_trait = physician_1
+			limit = {
+				NOT = { has_trait = lifestyle_physician } 
 			}
-			add_trait = physician_2
-		}
-		else_if = {
-			limit = { has_trait = physician_2 }
-			add_trait_force_tooltip = physician_3 
-			hidden_effect = {
-				remove_trait = physician_2
-			}
-			add_trait = physician_3
+			add_trait = lifestyle_physician
 		}
 		else_if = {
 			limit = { 
 				NOT = { has_trait = lifestyle_gardener } 
-				has_trait = physician_3
+				has_trait = lifestyle_physician
 			}
 			add_trait = lifestyle_gardener
 		}
-		else = { # If I already have herbalist, and do not have a physician trait already
-			add_trait = physician_1
+		else = { #Add some physician experiance
+			add_trait_xp = {
+				trait = lifestyle_physician
+				value = 25
+			}
 		}
 	}
 }

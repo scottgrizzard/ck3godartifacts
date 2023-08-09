@@ -128,7 +128,11 @@ artifact_tally_seneschal = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = { 0 75 }
+				}
 			}
 		}
 	} # end after_creation

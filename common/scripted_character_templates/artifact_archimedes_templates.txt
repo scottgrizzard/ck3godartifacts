@@ -32,8 +32,8 @@ artifact_archimedes_tutor = {
 	trait = loyal
 	random_traits_list = {
 		count = { 2 5 }
-		reveler_1 = {}
-		hunter_1 = {}
+		#reveler_1 = {}
+		#hunter_1 = {}
 		temperate = {}
 		lustful = {}
 		chaste = {}
@@ -51,8 +51,7 @@ artifact_archimedes_tutor = {
 		poet = {}
 		beauty_good_1 = {}
 		physique_good_1 = {}
-		mystic_3 = {}
-		mystic_2 = {}
+		lifestyle_mystic = {}
 		humble = {}
 		brave = {}
 		zealous = {}
@@ -159,7 +158,11 @@ artifact_archimedes_tutor = {
 					remove_trait = physique_good_2
 				}
 				add_trait = physique_good_3
-				add_trait = blademaster_2
+				add_trait = lifestyle_blademaster
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 50
+				}
 			}
 		}
 

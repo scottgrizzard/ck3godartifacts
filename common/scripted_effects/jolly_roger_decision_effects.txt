@@ -44,7 +44,8 @@ artifact_jolly_roger_build_ports_effect = {
 					building_requirement_castle_city_church = { LEVEL = 01 }				## does not have tradeport
 					NOT = { has_building_or_higher = common_tradeport_01 }
 				}
-				add_building_slot = 1
+				add_province_modifier = extra_building_slot
+
 				add_building = common_tradeport_02
 			}
 		}
@@ -110,26 +111,23 @@ artifact_jolly_roger_train_me_effect = {
 			}
 			10 = {
 				trigger = { 
-					NOT = { has_trait = blademaster_1 }
-					NOT = { has_trait = blademaster_2 }
-					NOT = { has_trait = blademaster_3 }
+					NOT = { has_trait = lifestyle_blademaster }
 				}
-				add_trait = blademaster_1				
+				add_trait = lifestyle_blademaster				
 			}
 			10 = {
-				trigger = { has_trait = blademaster_1 }
-				add_trait_force_tooltip = blademaster_2
-				hidden_effect = {
-					remove_trait = blademaster_1
-					add_trait = blademaster_2
+				trigger = { 
+					AND = {
+						has_trait = lifestyle_blademaster 
+						has_trait_xp = {
+							trait = lifestyle_blademaster
+							value < 100
+						}
+					}
 				}
-			}
-			5 = {
-				trigger = { has_trait = blademaster_3 }
-				add_trait_force_tooltip = blademaster_3
-				hidden_effect = {
-					remove_trait = blademaster_2
-					add_trait = blademaster_3
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 25
 				}
 			}
 			10 = {
