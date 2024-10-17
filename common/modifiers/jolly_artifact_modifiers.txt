@@ -54,56 +54,6 @@ artifact_horse_ring_modifier = {
 
 }
 
-artifact_archimedes_modifier = {
-	icon = learning_positive
-	learning = major_skill_bonus
-	
-	monthly_lifestyle_xp_gain_mult = 2.5
-	artifact_decay_reduction_mult = -0.75
-	
-	cultural_head_fascination_mult = 5.00
-
-	men_at_arms_cap = 2
-	siege_weapon_siege_value_mult = 1.0
-	siege_weapon_toughness_add = 8
-	siege_phase_time = -0.75
-	
-	heavy_infantry_siege_value_add = 1.5
-	pikemen_siege_value_add = 1.5
-	archers_siege_value_add = 1.5
-	skirmishers_siege_value_add = 1.5
-	
-	#unlock_maa = trebuchet
-	#unlock_maa = crossbowmen
-}
-
-artifact_asclepius_modifier = {
-
-	# Medicine related gains
-	icon = health_positive
-
-	learning = 60
-
-	health = 5
-	stress_gain_mult = -0.75
-	life_expectancy = 80
-	no_prowess_loss_from_age = yes
-	years_of_fertility = 50
-
-	inbreeding_chance = -0.75
-	positive_random_genetic_chance = 10.00 #causes a 1% chance to become 10%
-	positive_inactive_inheritance_chance = 10.00
-	genetic_trait_strengthen_chance = 10.00
-
-	fertility = 1.75
-
-	# Medical knowledge can be used for other purposes
-	murder_scheme_power_mult = 1.25
-
-	#flag = can_abandon_hooks_interaction
-
-}
-
 artifact_harpesword_modifier = {
 
 	icon = prowess_positive

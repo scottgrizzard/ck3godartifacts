@@ -4,7 +4,7 @@
 	stewardship = 30
 	monthly_stewardship_lifestyle_xp_gain_mult = 1.5
 
-	domain_limit = 50
+	domain_limit = 100
 	vassal_limit = 500
 	#vassal_opinion = 20
 	domain_tax_mult = 1.5
@@ -18,7 +18,7 @@
 	tyranny_gain_mult = -0.95  
 	short_reign_duration_mult = -0.95
 
-	monthly_county_control_change_add = 5
+	#monthly_county_control_change_add = 5
 	development_growth_factor = 1.5
 	development_growth = 1.25
 	

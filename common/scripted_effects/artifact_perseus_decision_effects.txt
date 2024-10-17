@@ -349,7 +349,7 @@ artifact_perseus_dyn_clear_weeds_effect = {
 					}
 					else_if = { # else if real dad has a house, take real dad's house
 						limit = {
-							exits = this.real_father.house
+							exists = this.real_father.house
 						}
 						set_house = this.real_father.house
 					}

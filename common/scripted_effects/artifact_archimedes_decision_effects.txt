@@ -195,47 +195,21 @@ artifact_archimedes_book_teach_me_effect = {
 				50 = {
 					trigger = {
 						age >= 16
-						NOT = { has_trait = education_learning_4 }
-						NOT = { has_trait = education_learning_3 }
-						NOT = { has_trait = education_learning_2 }
-						NOT = { has_trait = education_learning_1 }
+						NOT = { has_trait = education_learning }
 					}
 					add_trait = education_learning_1
 				}
 				40 = {
 					trigger = {
 						age >= 16
-						has_trait = education_learning_1 
+						has_trait = education_learning
+						NOT = { has_trait = education_learning_5 }
 					}
-					add_trait_force_tooltip = education_learning_2
-					hidden_effect = { 
-						remove_trait = education_learning_1
-						add_trait = education_learning_2
+					change_trait_rank = {
+						trait = education_learning
+						rank = 1
+						max = 5
 					}
-				}
-				30 = {
-					trigger = {
-						age >= 16
-						has_trait = education_learning_2 
-					}
-					add_trait_force_tooltip = education_learning_3 
-					hidden_effect = { 
-						remove_trait = education_learning_2 
-						add_trait = education_learning_3
-					}
-					
-				}			
-				20 = {
-					trigger = {
-						age >= 16
-						has_trait = education_learning_3 
-					}
-					add_trait_force_tooltip = education_learning_4 
-					hidden_effect = { 
-						remove_trait = education_learning_3 
-						add_trait = education_learning_4
-					}
-					
 				}
 				20 = { 
 					trigger = { learning < 100 }
@@ -456,10 +430,14 @@ artifact_archimedes_book_build_glass_effect = {
 				any_county_province = {
 					#is_county_capital = yes # must be capital barony of county
 					NOT = { has_building_or_higher = special_greenhouse_01 }
+					NOT = { has_special_building_slot = yes }
 				}
 			}
 			random_county_province = {
-				limit = { NOT = { has_building_or_higher = special_greenhouse_01 } }
+				limit = { 
+					NOT = { has_building_or_higher = special_greenhouse_01 }
+					NOT = { has_special_building_slot = yes }			
+			}
 				set_variable = { name = variable_greenhouse value = yes }
 				add_province_modifier = extra_building_slot
  

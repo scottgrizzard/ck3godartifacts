@@ -95,48 +95,21 @@ artifact_hannibal_teach_me_effect = {
 			50 = {
 				trigger = {
 					age >= 16
-					NOT = { has_trait = education_martial_4 }
-					NOT = { has_trait = education_martial_3 }
-					NOT = { has_trait = education_martial_2 }
-					NOT = { has_trait = education_martial_1 }
+					NOT = { has_trait = education_martial }
 				}
 				add_trait = education_martial_1
 			}
 			40 = {
 				trigger = {
 					age >= 16
-					has_trait = education_martial_1 
+					has_trait = education_martial
+					NOT = { has_trait = education_martial_5 } 
 				}
-				# this forces you to see education_martial_2 gain in the tooltip, even though you have an opposite trait right now.
-				add_trait_force_tooltip = education_martial_2
-				hidden_effect = { 
-					remove_trait = education_martial_1
-					add_trait = education_martial_2
+				change_trait_rank = {
+					trait = education_martial
+					rank = 1
+					max = 5
 				}
-			}
-			30 = {
-				trigger = {
-					age >= 16
-					has_trait = education_martial_2 
-				}
-				add_trait_force_tooltip = education_martial_3 
-				hidden_effect = { 
-					remove_trait = education_martial_2 
-					add_trait = education_martial_3
-				}
-				
-			}			
-			20 = {
-				trigger = {
-					age >= 16
-					has_trait = education_martial_3 
-				}
-				add_trait_force_tooltip = education_martial_4 
-				hidden_effect = { 
-					remove_trait = education_martial_3 
-					add_trait = education_martial_4
-				}
-				
 			}
 			10 = { 
 				trigger = { NOT = { has_trait = logistician }}
@@ -425,12 +398,9 @@ artifact_hannibal_improve_marshal_effect = {
 		# get marshal
 		cp:councillor_marshal = {
 			random_list = {
-				500 = {
+				50 = {
 					trigger = {
-						NOT = { has_trait = education_martial_4 }
-						NOT = { has_trait = education_martial_3 }
-						NOT = { has_trait = education_martial_2 }
-						NOT = { has_trait = education_martial_1 }
+						NOT = { has_trait = education_martial }
 					}
 					scope:the_starer = {
 						send_interface_toast = {
@@ -443,53 +413,23 @@ artifact_hannibal_improve_marshal_effect = {
 					}
 					
 				}
-				400 = {
+				40 = {
 					trigger = {
-						has_trait = education_martial_1 
+						has_trait = education_martial
+						NOT = { has_trait = education_martial_5 }
 					}
-					# can you put a custom tooltip here about upgrading your martial education?
-					add_trait_force_tooltip = education_martial_2 
-					hidden_effect = { remove_trait = education_martial_1 }
 					scope:the_starer = {
 						send_interface_toast = {
 							title = consult_hannibal_skull_decision
 							left_icon = cp:councillor_marshal
 							cp:councillor_marshal = {
-								add_trait = education_martial_2
+								change_trait_rank = {
+									trait = education_martial
+									rank = 1
+									max = 5
+								}
 							}
-						}
-					}
-				}
-				300 = {
-					trigger = {
-						has_trait = education_martial_2 
-					}
-					add_trait_force_tooltip = education_martial_3 
-					hidden_effect = { remove_trait = education_martial_2 }
-					scope:the_starer = {
-						send_interface_toast = {
-							title = consult_hannibal_skull_decision
-							left_icon = cp:councillor_marshal
-							cp:councillor_marshal = {
-								add_trait = education_martial_3
-							}
-						}
-					}
-				}			
-				200 = {
-					trigger = {
-						has_trait = education_martial_3 
-					}
-					add_trait_force_tooltip = education_martial_4
-					hidden_effect = { remove_trait = education_martial_3 }
-					scope:the_starer = {
-						send_interface_toast = {
-							title = consult_hannibal_skull_decision
-							left_icon = cp:councillor_marshal
-							cp:councillor_marshal = {
-								add_trait = education_martial_4
-							}
-						}
+						} # end send_interface_toast
 					}
 				}
 				10 = { 
@@ -725,7 +665,7 @@ artifact_hannibal_improve_marshal_effect = {
 						}
 					}
 				}
-				1000 = { # Almost always pick this, or one of the education traits 
+				50 = { # Almost always pick this, or one of the education traits 
 					trigger = { martial < 99 }
 					scope:the_starer = {
 						send_interface_toast = {

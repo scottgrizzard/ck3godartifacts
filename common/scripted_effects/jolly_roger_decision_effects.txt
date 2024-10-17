@@ -340,7 +340,7 @@ jolly_roger_recruit_champions_effect = {
 	hidden_effect = {
 		#Compute culture
 		random_list = {
-			10 = {
+			30 = {
 				scope:the_waver.culture = {
 					save_scope_as = the_raider_culture
 				}

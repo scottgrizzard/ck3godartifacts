@@ -79,6 +79,11 @@ generate_god_artifacts_decision = {
 					has_artifact_modifier = artifact_tally_modifier
 				}	
 			}
+			NOT = {
+				any_artifact = {
+					has_artifact_modifier = artifact_sangrail_modifier
+				}	
+			}
 		}
 	}
 
@@ -144,6 +149,11 @@ generate_god_artifacts_decision = {
 			NOT = {
 				any_artifact = {
 					has_artifact_modifier = artifact_tally_modifier
+				}	
+			}
+			NOT = {
+				any_artifact = {
+					has_artifact_modifier = artifact_sangrail_modifier
 				}	
 			}
 		}
@@ -306,6 +316,21 @@ generate_god_artifacts_decision = {
 				OWNER = root
 			}
 		}
+
+		# The Holy Grail
+		if = {
+			limit = {
+				NOT = {
+					any_artifact = {
+						has_artifact_modifier = artifact_sangrail_modifier
+					}
+				}
+			}
+			artifact_sangrail_create_effect = {
+				OWNER = root
+			}
+		}		
+
 	}
 } # end generate_god_artifacts_decision
 
@@ -427,6 +452,14 @@ steal_god_artifacts_decision = {
 					}
 				}
 			}
+			any_artifact = {
+				has_artifact_modifier = artifact_sangrail_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}
 		} # end OR
 	} # end is_shown
 
@@ -517,7 +550,15 @@ steal_god_artifacts_decision = {
 			any_artifact = {
 				has_artifact_modifier = artifact_tally_modifier
 				NOT = { artifact_owner = { this = root } }
-			}		
+			}
+			any_artifact = {
+				has_artifact_modifier = artifact_sangrail_modifier
+				NOT = { 
+					artifact_owner = {
+						this = root
+					}
+				}
+			}	
 		} # end OR
 	} # end is_valid_showing_failures_only
 
@@ -742,5 +783,25 @@ steal_god_artifacts_decision = {
 				}
 			}
 		}
+
+		# Holy Grail
+		if = {
+			limit = {
+				any_artifact = {
+					has_artifact_modifier = artifact_sangrail_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+			}
+			random_artifact = {
+				limit = {
+					has_artifact_modifier = artifact_sangrail_modifier
+					NOT = { artifact_owner = { this = root } }
+				}
+				set_owner = {
+					target = root
+				}
+			}
+		}
+
 	} # end effect
 } # end steal_god_artifacts_decision

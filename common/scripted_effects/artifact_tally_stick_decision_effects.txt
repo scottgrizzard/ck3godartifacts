@@ -65,14 +65,33 @@ artifact_tally_teach_me_effect = {
 			40 = {
 				trigger = {
 					age >= 16
-					OR = {
-						has_trait = education_stewardship_1
-						has_trait = education_stewardship_2
-						has_trait = education_stewardship_3
+					AND = {
+						has_trait = education_stewardship
+						NOT = { has_trait = education_stewardship_5 }
 					}
 				}
 				change_trait_rank = {
 					trait = education_stewardship
+					rank = 1
+					max = 5
+				}
+			}
+			30 = {
+				trigger = {
+					age >= 16
+					NOT = { has_trait = education_republican_knowledge }
+				}
+				add_trait = education_republican_knowledge_1
+			}
+			30 = {
+				trigger = {
+					age = 16
+					NOT = { has_trait = education_republican_knowledge_4 }
+					has_trait = education_republican_knowledge
+				}
+			
+				change_trait_rank = {
+					trait = education_republican_knowledge
 					rank = 1
 					max = 4
 				}
@@ -122,7 +141,7 @@ artifact_tally_teach_me_effect = {
 } # end artifact_tally_teach_me_effect
 
 artifact_tally_improve_steward_effect = {
-	custom_tooltip = artifact_cleopatra_improve_spymaster_effect_tooltip
+	custom_tooltip = artifact_tally_improve_steward_effect_tooltip
 	
 	scope:the_artifact_user = {
 		# get steward
@@ -130,34 +149,23 @@ artifact_tally_improve_steward_effect = {
 			random_list = {
 				500 = {
 					trigger = {
-						NOT = { has_trait = education_stewardship_1 }
-						NOT = { has_trait = education_stewardship_2 }
-						NOT = { has_trait = education_stewardship_3 }
-						NOT = { has_trait = education_stewardship_4 }
+						NOT = { has_trait = education_stewardship }
 					}
 					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_use_tally_decision
 							left_icon = cp:councillor_steward
 							cp:councillor_steward = {
-								change_trait_rank = {
-									trait = education_stewardship
-									rank = 1
-									max = 4
-								}
+								add_trait = education_stewardship_1
 							}
 						} # end send_interface_toast
 					}
-				}
-				400 = {
+				}					
+				500 = {
 					trigger = {
-						OR = {
-							has_trait = education_stewardship_1 
-							has_trait = education_stewardship_2 
-							has_trait = education_stewardship_3 
-						}
+						has_trait = education_stewardship
+						NOT = { has_trait = education_stewardship_5 }
 					}
-
 					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_use_tally_decision
@@ -166,10 +174,10 @@ artifact_tally_improve_steward_effect = {
 								change_trait_rank = {
 									trait = education_stewardship
 									rank = 1
-									max = 4
+									max = 5
 								}
 							}
-						}
+						} # end send_interface_toast
 					}
 				}
 				10 = { 
@@ -289,7 +297,6 @@ artifact_tally_econ_buildings_effect = {
 							}
 						}
 						add_province_modifier = extra_building_slot
-
 					}
 					add_building = guild_halls_04
 				}
@@ -308,7 +315,6 @@ artifact_tally_econ_buildings_effect = {
 							}
 						}
 						add_province_modifier = extra_building_slot
-
 					}
 					add_building = pastures_02
 				}

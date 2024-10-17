@@ -20,8 +20,13 @@ artifact_hannibal_decision.01 = {
 		character = root
 		animation = personality_content
 	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = reading 
+    }
 	
-	override_background = { event_background = sitting_room }
+	override_background = { reference = sitting_room }
 
 	# Recruit general
 	option = {

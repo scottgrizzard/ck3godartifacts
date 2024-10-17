@@ -45,7 +45,7 @@ artifact_jolly_roger_champion = {
 	intrigue = { 0 5 }
 	stewardship = { 0 5 }
 	learning = { 0 5 }
-	prowess = { 15 25 } # good knight please
+	prowess = { 15 30 } # good knight please
 
 	#pirate personality
 	random_traits_list = {
@@ -92,7 +92,7 @@ artifact_jolly_roger_champion = {
 						has_cultural_parameter = has_access_to_shieldmaidens
 					}
 				}
-				add = 25
+				add = 50
 			}
 		}
 		else_if = {
@@ -108,7 +108,7 @@ artifact_jolly_roger_champion = {
 						has_cultural_parameter = has_access_to_shieldmaidens
 					}
 				}
-				add = -25
+				add = -50
 			}
 		}
 		else = { add = 50 }					

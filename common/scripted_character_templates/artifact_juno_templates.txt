@@ -4,7 +4,7 @@
 artifact_juno_food_taster = {
 	age = { 16 25 }
 
-	gender_female_chance = 75
+	gender_female_chance = 0
 
 	culture = scope:the_food_taster_culture
 	faith = scope:the_artifact_user.faith

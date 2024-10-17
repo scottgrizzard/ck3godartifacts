@@ -23,12 +23,12 @@ artifact_iliad_scroll_finish_convert_culture_trigger = {
 artifact_iliad_scroll_teach_me_trigger = {
 	scope:the_reader = {
 		OR = {
-			NOT = { has_trait = education_diplomacy_4 }
+			NOT = { has_trait = education_diplomacy_5 }
 			NOT = { has_trait = diplomatic_court_2 }
 			NOT = { has_perk = diplomat_perk }
 			NOT = { has_perk = august_perk }
 			NOT = { has_perk = family_man_perk }
-			diplomacy < 99
+			diplomacy < 100
 		}
 	}
 } # end artifact_iliad_scroll_teach_me_trigger
@@ -37,10 +37,10 @@ artifact_iliad_improve_chancellor_trigger = {
 	scope:the_reader = {
 		cp:councillor_chancellor = {
 			OR = {
-				NOT = { has_trait = education_diplomacy_4 }
+				NOT = { has_trait = education_diplomacy_5 }
 				NOT = { has_trait = diplomatic_court_2 }
 				NOT = { has_trait = diplomat }
-				diplomacy < 99
+				diplomacy < 100
 			}
 		}
 	}

@@ -15,6 +15,11 @@ artifact_cleopatra_decision.01 = {
 		animation = personality_content
 	}
 
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = reading
+	}
+
 	# Recruit Poet
 #	option = {
 #		name = artifact_iliad_decision.01.a

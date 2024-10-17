@@ -19,6 +19,11 @@ artifact_asclepius_recruit_doctor_effect_tooltip: "Recruits an excellent physici
 msg_artifact_asclepius_recruited_doctor_title: "Potential Physician Recruited"
 msg_artifact_asclepius_recruited_doctor_desc: "[the_doctor.GetFirstName] has been summoned by Asclepius.  [the_doctor.GetSheHe|U] would make a good [GetCourtPositionType('court_physician_court_position').GetName()]."
 
+god_artifacts_decisions.0021.j: "Recruit Wet Nurse"
+artifact_asclepius_recruit_wetnurse_effect_tooltip: "Recruits an excellent wet nurse candidate to your court."
+msg_artifact_asclepius_recruited_wetnurse_title: "Potential Wet Nurse Recruited"
+msg_artifact_asclepius_recruited_wetnurse_desc: "[the_wetnurse.GetFirstName] has been summoned by Asclepius.  [the_wetnurse.GetSheHe|U] would make a good [GetCourtPositionType('wet_nurse_court_position').GetName()]."
+
 god_artifacts_decisions.0021.b: "Heal Me"
 god_artifacts_decisions.0021.c: "Seek Mental Health"
 god_artifacts_decisions.0021.d: "Fix my Genes"
@@ -28,6 +33,8 @@ god_artifacts_decisions.0021.f: "Little Blue Plant Extract?"
 # Heal peeps
 god_artifacts_decisions.0021.g: "Heal Court"
 god_artifacts_decisions.0021.h: "Heal Partner STD's"
+
+
 msg_artifact_asclepius_healed_title: "Be Healed!"
 msg_artifact_asclepius_healed_desc: "[the_patient.GetFirstName] is witness to the healing power of The Rod of Asclepius!"
 

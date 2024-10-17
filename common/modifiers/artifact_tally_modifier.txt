@@ -8,7 +8,7 @@
 	vassal_tax_mult = 0.5
 	monthly_income_mult = 0.5
 
-	monthly_county_control_change_add = 5
+	#monthly_county_control_change_add = 5
 	development_growth_factor = 1.5
 	development_growth = 1.25
 	

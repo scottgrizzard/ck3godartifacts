@@ -6,15 +6,18 @@ artifact_archimedes_tutor = {
 
 	gender_female_chance = 75
 
-	culture = scope:the_tutor_culture
+	#culture = scope:the_tutor_culture
+	culture = scope:the_reader.culture
 	faith = scope:the_reader.faith
 
 	#good tutor traits
-	trait = education_learning_4
-	trait = education_martial_4
-	trait = education_stewardship_4
-	trait = education_diplomacy_4
-	trait = education_intrigue_4
+	trait = education_learning_5
+	trait = education_martial_5
+	trait = education_stewardship_5
+	trait = education_diplomacy_5
+	trait = education_intrigue_5
+	trait = education_martial_prowess_4
+	trait = education_republican_knowledge_4
 
 	trait = scholar
 
@@ -66,7 +69,7 @@ artifact_archimedes_tutor = {
 	intrigue = { 5 15 }
 	stewardship = { 5 15 }
 	learning = { 15 25 }
-	prowess = { 5 15 }
+	prowess = { 15 35 }
 
 	after_creation = {
 

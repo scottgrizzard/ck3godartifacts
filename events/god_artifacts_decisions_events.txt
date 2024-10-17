@@ -109,7 +109,7 @@ god_artifacts_decisions.0011 = {
 		animation = war_attacker
 	}
 	
-	override_background = { event_background = fp1_beached_longships }
+	override_background = { reference = fp1_beached_longships }
 
 	# Give the Piracy Modifier... Time to Go a Viking!
 	option = {
@@ -280,7 +280,7 @@ god_artifacts_decisions.0021 = {
 		animation = personality_content
 	}
 	
-	override_background = { event_background = physicians_study }
+	override_background = { reference = physicians_study }
 
 	# Recruit doctor (create character) artifact_asclepius_recruit_doctor
 	option = {
@@ -291,6 +291,17 @@ god_artifacts_decisions.0021 = {
 		ai_chance = { base = 100 } #Doesn't especially matter.
 
 	}
+
+	# Recruit wet nurse (create character) artifact_asclepius_recruit_wetnurse
+	option = {
+		name = god_artifacts_decisions.0021.j
+
+		artifact_asclepius_recruit_wetnurse_effect = yes
+
+		ai_chance = { base = 100 } #Doesn't especially matter.
+
+	}
+	
 
 	# Heal me (all deseases and injuries) artifact_asclepius_heal_me
 	option = {
@@ -425,7 +436,7 @@ god_artifacts_decisions.0041 = {
 		character = root
 		animation = personality_content
 	}
-	#override_background = { event_background = sitting_room }
+	#override_background = { reference = sitting_room }
 	# Recruit Tutor
 	option = {
 		name = god_artifacts_decisions.0041.a

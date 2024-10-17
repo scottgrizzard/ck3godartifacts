@@ -4,8 +4,8 @@
 	intrigue = 70
 	monthly_intrigue_lifestyle_xp_gain_mult = 2.5
 	
-	max_hostile_schemes_add = 3
-	max_personal_schemes_add = 3
+	max_hostile_schemes_add = 4
+	max_personal_schemes_add = 4
 	hostile_scheme_resistance_add = 50
 
 	owned_personal_scheme_success_chance_add = 50

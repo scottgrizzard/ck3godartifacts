@@ -1,9 +1,0 @@
-﻿l_english:
-
-perseus_shield_artifact_name: "Shield of Perseus"
-perseus_shield_artifact_desc: "The posessor of this shield, forged by Athena, can make a claim to be the descendants of the gods."
-
-artifact_use_perseus_decision: "Grasp the Shield of perseus"
-artifact_use_perseus_decision_desc: "While Perseus, the brave son of Jupiter,\nsurrounded at the feast by Cepheus' lords,\nnarrated this, a raging multitude\nwith sudden outcry filled the royal courts—\nnot with the clamours of a wedding feast\nbut boisterous rage, portentous of dread war.\n\n- Ovid, Metamorphoses"
-artifact_use_perseus_decision_tooltip: "The snakes want to talk to you."
-artifact_use_perseus_decision_confirm: "Talk to the snakes."

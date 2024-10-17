@@ -8,7 +8,7 @@ artifact_tally_teach_me_trigger = {
 		OR = {
 			AND = { #since you cannot teach someone under 16
 				age >= 16 #TODO change all references to age to a refernce to game variable, just in case someone has a mod that changes adult age.
-				NOT = { has_trait = education_stewardship_4 }
+				NOT = { has_trait = education_stewardship_5 }
 			}
 			NOT = { has_trait = administrative_court_2 }
 			stewardship <= 99
@@ -24,9 +24,9 @@ artifact_tally_improve_steward_trigger = {
 		# get steward
 		cp:councillor_steward = {
 			OR = {
-				NOT = { has_trait = education_stewardship_4 }
+				NOT = { has_trait = education_stewardship_5 }
 				NOT = { has_trait = administrative_court_2 }
-				intrigue <= 99
+				stewardship <= 99
 			}
 		}
 	}

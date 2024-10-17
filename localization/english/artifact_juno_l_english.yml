@@ -6,7 +6,6 @@ artifact_juno_diadem_desc: "A simple crown of gold, elaborately engraved in Gree
 artifact_use_juno_crown_decision: "Polish Juno's Diadem"
 artifact_use_juno_crown_decision_desc: ""
 artifact_use_juno_crown_decision_tooltip: ""
-artifact_use_juno_crown_decision_tooltip: ""
 artifact_use_juno_crown_decision_confirm: "Yes, rub the crown."
 
 artifact_juno_decision.01.title: "Juno Speaks to me as I Polish"

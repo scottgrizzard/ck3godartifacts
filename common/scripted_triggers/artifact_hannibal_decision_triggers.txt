@@ -2,7 +2,7 @@
 artifact_hannibal_teach_me_trigger = {
 	scope:the_starer = {
 		OR = {
-			NOT = { has_trait = education_martial_4 }
+			NOT = { has_trait = education_martial_5 }
 			NOT = { has_trait = logistician }
 			NOT = { has_trait = military_engineer }
 			NOT = { has_trait = aggressive_attacker }
@@ -88,7 +88,7 @@ artifact_hannibal_improve_marshal_trigger = {
 		exists = cp:councillor_marshal
 		cp:councillor_marshal = {
 			OR = {
-				NOT = { has_trait = education_martial_4 }
+				NOT = { has_trait = education_martial_5 }
 				NOT = { has_trait = logistician }
 				NOT = { has_trait = military_engineer }
 				NOT = { has_trait = aggressive_attacker }

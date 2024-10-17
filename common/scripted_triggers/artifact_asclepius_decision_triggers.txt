@@ -97,6 +97,10 @@ artifact_asclepius_heal_me_trigger = {
 			has_trait = sickly
 			has_trait = blind
 			has_trait = ill
+
+			has_trait = measles
+			has_trait = dysentery
+			has_trait = ergotism
 		}
 	}
 }
@@ -130,6 +134,10 @@ artifact_asclepius_heal_court_trigger = {
 				has_trait = sickly
 				has_trait = blind
 				has_trait = ill
+
+				has_trait = measles
+				has_trait = dysentery
+				has_trait = ergotism
 			}
 		}
 	} 

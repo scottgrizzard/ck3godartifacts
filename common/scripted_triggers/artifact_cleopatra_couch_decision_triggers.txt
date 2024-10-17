@@ -13,7 +13,7 @@ artifact_cleopatra_teach_me_trigger = {
 		OR = {
 			AND = { #since you cannot teach someone under 16
 				age >= 16 #TODO change all references to age to a refernce to game variable, just in case someone has a mod that changes adult age.
-				NOT = { has_trait = education_intrigue_4 }
+				NOT = { has_trait = education_intrigue_5 }
 			}
 			NOT = { has_trait = intrigue_court_2 }
 			intrigue <= 99
@@ -29,7 +29,7 @@ artifact_cleopatra_improve_spymaster_trigger = {
 		# get spymaster
 		cp:councillor_spymaster = {
 			OR = {
-				NOT = { has_trait = education_intrigue_4 }
+				NOT = { has_trait = education_intrigue_5 }
 				NOT = { has_trait = intrigue_court_2 }
 				intrigue <= 99
 			}

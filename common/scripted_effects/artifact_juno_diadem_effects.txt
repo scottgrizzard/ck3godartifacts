@@ -391,3 +391,7 @@ artifact_juno_recruit_gardener_effect = {
 	}
 
 } # end artifact_juno_recruit_gardener_effect
+
+#artifact_juno_improve_spouse_effect = {
+#
+#}

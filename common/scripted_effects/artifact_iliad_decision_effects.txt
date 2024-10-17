@@ -91,50 +91,24 @@ artifact_iliad_scroll_teach_me_effect = {
 			50 = {
 				trigger = {
 					age >= 16
-					NOT = { has_trait = education_diplomacy_1 }
-					NOT = { has_trait = education_diplomacy_2 }
-					NOT = { has_trait = education_diplomacy_3 }
-					NOT = { has_trait = education_diplomacy_4 }
+					NOT = { has_trait = education_diplomacy }
 				}
 				add_trait = education_diplomacy_1
 			}
 			40 = {
 				trigger = {
 					age >= 16
-					has_trait = education_diplomacy_1 
+					has_trait = education_diplomacy
+					NOT = { has_trait = education_diplomacy_5 } 
 				}
-				# this forces you to see education_diplomacy_2 gain in the tooltip, even though you have an opposite trait right now.
-				add_trait_force_tooltip = education_diplomacy_2
-				hidden_effect = { 
-					remove_trait = education_diplomacy_1
-					add_trait = education_diplomacy_2
+				change_trait_rank = {
+					trait = education_diplomacy
+					rank = 1
+					max = 5
 				}
-			}
-			30 = {
-				trigger = {
-					age >= 16
-					has_trait = education_diplomacy_2 
-				}
-				add_trait_force_tooltip = education_diplomacy_3 
-				hidden_effect = { 
-					remove_trait = education_diplomacy_2 
-					add_trait = education_diplomacy_3
-				}
-			}			
-			20 = {
-				trigger = {
-					age >= 16
-					has_trait = education_diplomacy_3 
-				}
-				add_trait_force_tooltip = education_diplomacy_4 
-				hidden_effect = { 
-					remove_trait = education_diplomacy_3 
-					add_trait = education_diplomacy_4
-				}
-				
 			}
 			10 = {
-				trigger = { diplomacy < 99 }
+				trigger = { diplomacy < 100 }
 				send_interface_toast = {
 					title = artifact_iliad_scroll_decision
 					scope:the_reader = {
@@ -186,12 +160,9 @@ artifact_iliad_improve_chancellor_effect = {
 		# get chancellor
 		cp:councillor_chancellor = {
 			random_list = {
-				500 = {
+				50 = {
 					trigger = {
-						NOT = { has_trait = education_diplomacy_4 }
-						NOT = { has_trait = education_diplomacy_3 }
-						NOT = { has_trait = education_diplomacy_2 }
-						NOT = { has_trait = education_diplomacy_1 }
+						NOT = { has_trait = education_diplomacy }
 					}
 					scope:the_reader = {
 						send_interface_toast = {
@@ -204,57 +175,27 @@ artifact_iliad_improve_chancellor_effect = {
 					}
 					
 				}
-				400 = {
+				40 = {
 					trigger = {
-						has_trait = education_diplomacy_1 
+						has_trait = education_diplomacy
+						NOT = { has_trait = education_diplomacy_5 }
 					}
-					# can you put a custom tooltip here about upgrading your martial education?
-					add_trait_force_tooltip = education_diplomacy_2 
-					hidden_effect = { remove_trait = education_diplomacy_1 }
 					scope:the_reader = {
 						send_interface_toast = {
 							title = artifact_iliad_scroll_decision
 							left_icon = cp:councillor_chancellor
 							cp:councillor_chancellor = {
-								add_trait = education_diplomacy_2
+								change_trait_rank = {
+									trait = education_diplomacy
+									rank = 1
+									max = 5
+								}
 							}
 						}
 					}
 				}
-				300 = {
-					trigger = {
-						has_trait = education_diplomacy_2 
-					}
-					add_trait_force_tooltip = education_diplomacy_3 
-					hidden_effect = { remove_trait = education_diplomacy_2 }
-					scope:the_reader = {
-						send_interface_toast = {
-							title = artifact_iliad_scroll_decision
-							left_icon = cp:councillor_chancellor
-							cp:councillor_chancellor = {
-								add_trait = education_diplomacy_3
-							}
-						}
-					}
-				}			
-				200 = {
-					trigger = {
-						has_trait = education_diplomacy_3 
-					}
-					add_trait_force_tooltip = education_diplomacy_4
-					hidden_effect = { remove_trait = education_diplomacy_3 }
-					scope:the_reader = {
-						send_interface_toast = {
-							title = artifact_iliad_scroll_decision
-							left_icon = cp:councillor_chancellor
-							cp:councillor_chancellor = {
-								add_trait = education_diplomacy_4
-							}
-						}
-					}
-				}
-				100 = {
-					trigger = { diplomacy < 99 }
+				10 = {
+					trigger = { diplomacy < 100 }
 					scope:the_reader = {
 						send_interface_toast = {
 							title = artifact_iliad_scroll_decision
@@ -265,7 +206,7 @@ artifact_iliad_improve_chancellor_effect = {
 						}
 					}
 				}
-				100 = { 
+				10 = { 
 					trigger = { 
 						NOT = { has_trait = diplomatic_court_1 }
 						NOT = { has_trait = diplomatic_court_2 }
@@ -281,7 +222,7 @@ artifact_iliad_improve_chancellor_effect = {
 						}
 					}										
 				}
-				100 = { 
+				10 = { 
 					trigger = { has_trait = diplomatic_court_1 }
 					add_trait_force_tooltip = diplomatic_court_2
 					hidden_effect = {
@@ -297,7 +238,7 @@ artifact_iliad_improve_chancellor_effect = {
 						}
 					}									
 				}
-				100 = {
+				10 = {
 					trigger = {
 						NOT = { has_trait = diplomat }
 					}
