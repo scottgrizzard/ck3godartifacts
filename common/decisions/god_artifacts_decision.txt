@@ -8,8 +8,9 @@
 #	create events for each artifact.
 
 generate_god_artifacts_decision = {
-	picture = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
-
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
 	major = yes
 	ai_check_interval = 0
 
@@ -335,8 +336,9 @@ generate_god_artifacts_decision = {
 } # end generate_god_artifacts_decision
 
 steal_god_artifacts_decision = {
-	picture = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
-
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
 	major = yes
 	ai_check_interval = 0
 

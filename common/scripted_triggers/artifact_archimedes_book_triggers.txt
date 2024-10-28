@@ -84,6 +84,9 @@ artifact_archimedes_book_build_glass_trigger = {
 		any_sub_realm_county = {
 			holder = scope:the_reader # must be mine
 			any_county_province = {
+				## also make sure there is no special building that this will displace, and
+				# check to make sure there is a holding it can be built in 
+				# (ie... a castle ... not a tribe)
 				NOT = { has_building_or_higher = special_greenhouse_01 }
 			}
 		}
@@ -94,20 +97,7 @@ artifact_archimedes_book_develop_university_areas_trigger = {
 	scope:the_reader = {
 		any_sub_realm_county = {
 			development_level < 40
-			OR = { # one of the counties with a university barony
-				this = title:c_fes
-				this = title:c_cairo
-				this = title:c_bologna
-				this = title:c_salamanca
-				this = title:c_madrid
-				this = title:c_oxfordshire
-				this = title:c_cambridgeshire
-				this = title:c_padua
-				this = title:c_siena
-				this = title:c_coimbra
-				this = title:c_napoli
-				this = title:c_tirakka
-			}
+			has_university_building_trigger = yes
 		}
 	}
 }

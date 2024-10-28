@@ -1,7 +1,10 @@
 ﻿artifact_archimedes_decision = {
-	picture = "gfx/interface/illustrations/decisions/fp1_decision_forge_jomsvikings.dds"
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp1_decision_forge_jomsvikings.dds"
+	}
 
 	ai_check_interval = 0
+	ai_goal = no
 
 	desc = artifact_archimedes_decision_desc
 	selection_tooltip = artifact_archimedes_decision_tooltip

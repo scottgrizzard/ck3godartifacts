@@ -43,4 +43,10 @@
 	pursue_efficiency = 2.00
 
 	levy_reinforcement_rate = 2.00
+
+	owned_legend_spread_mult = 25
+
+	advantage = 50
+	maa_toughness_mult = 1.00
+	martial_scheme_phase_duration = -50
 }

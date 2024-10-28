@@ -2,7 +2,9 @@
 #  @author Scott Grizzard <scott@scottgrizzard.com>
 
 artifact_use_cleopatra_couch_decision = {
-	picture = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
 
 	ai_check_interval = 0
 

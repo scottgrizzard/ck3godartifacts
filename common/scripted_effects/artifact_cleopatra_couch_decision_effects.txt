@@ -455,6 +455,16 @@ artifact_cleopatra_remove_court_rivalries_effect = {
 				}
 				remove_relation_potential_rival = scope:dude				
 			} # end every_relation
+			every_relation = {
+				type = nemesis
+				limit = {
+					OR = {
+						is_courtier_of = scope:the_artifact_user
+						is_vassal_or_below_of = scope:the_artifact_user
+					}
+				}
+				remove_relation_nemesis = scope:dude				
+			} # end every_relation`
 		} # end every_courtier
 		
 		every_vassal_or_below = {
@@ -478,7 +488,17 @@ artifact_cleopatra_remove_court_rivalries_effect = {
 					}
 				}
 				remove_relation_potential_rival = scope:dude				
-			} # end every_relation			
+			} # end every_relation
+			every_relation = {
+				type = nemesis
+				limit = {
+					OR = {
+						is_courtier_of = scope:the_artifact_user
+						is_vassal_or_below_of = scope:the_artifact_user
+					}
+				}
+				remove_relation_nemesis = scope:dude				
+			} # end every_relation				
 		} # every_vassal_or_below
 
 	} # scope:the_artifact_user

@@ -2,9 +2,12 @@
 #  @author Scott Grizzard <scott@scottgrizzard.com>
 
 consult_rod_of_asclepius = {
-	picture = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
 
 	ai_check_interval = 0
+	ai_goal = no
 
 	desc = consult_rod_of_asclepius_desc
 	selection_tooltip = consult_rod_of_asclepius_tooltip

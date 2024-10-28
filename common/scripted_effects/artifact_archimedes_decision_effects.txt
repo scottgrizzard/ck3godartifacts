@@ -428,6 +428,7 @@ artifact_archimedes_book_build_glass_effect = {
 			limit = {
 				holder = scope:the_reader # must be mine
 				any_county_province = {
+					holder = scope:the_reader
 					#is_county_capital = yes # must be capital barony of county
 					NOT = { has_building_or_higher = special_greenhouse_01 }
 					NOT = { has_special_building_slot = yes }
@@ -435,13 +436,13 @@ artifact_archimedes_book_build_glass_effect = {
 			}
 			random_county_province = {
 				limit = { 
+					holder = scope:the_reader # must be mine
 					NOT = { has_building_or_higher = special_greenhouse_01 }
 					NOT = { has_special_building_slot = yes }			
-			}
+				}
 				set_variable = { name = variable_greenhouse value = yes }
-				add_province_modifier = extra_building_slot
- 
-				add_building = special_greenhouse_01
+				add_special_building_slot = special_greenhouse_01
+				add_special_building = special_greenhouse_01
 			}
 		}
 	}
@@ -453,20 +454,7 @@ artifact_archimedes_book_develop_university_areas_effect = {
 			if = {
 				limit = {
 					development_level < 40
-					OR = { # one of the counties with a university barony
-						this = title:c_fes
-						this = title:c_cairo
-						this = title:c_bologna
-						this = title:c_salamanca
-						this = title:c_madrid
-						this = title:c_oxfordshire
-						this = title:c_cambridgeshire
-						this = title:c_padua
-						this = title:c_siena
-						this = title:c_coimbra
-						this = title:c_napoli
-						this = title:c_tirakka
-					}
+					has_university_building_trigger = yes
 				}
 				# Add 10 to development level
 				change_development_level = minor_development_level_gain

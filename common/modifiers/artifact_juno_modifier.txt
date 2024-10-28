@@ -4,8 +4,12 @@
 	stewardship = 30
 	monthly_stewardship_lifestyle_xp_gain_mult = 1.5
 
-	domain_limit = 100
-	vassal_limit = 500
+	faith_creation_piety_cost_mult = -0.95
+	faith_conversion_piety_cost_mult = -0.95
+	holy_order_hire_cost_mult = -0.95
+
+	title_creation_cost_mult = -0.95
+
 	#vassal_opinion = 20
 	domain_tax_mult = 1.5
 	vassal_tax_mult = 1.0
@@ -22,10 +26,15 @@
 	development_growth_factor = 1.5
 	development_growth = 1.25
 	
-	build_gold_cost = -0.85
-	holding_build_gold_cost = -0.85
-	build_speed = -0.85
-	holding_build_gold_cost = -0.85
+	build_gold_cost = -0.95
+	holding_build_gold_cost = -0.95
+	build_speed = -0.95
+	holding_build_gold_cost = -0.95
 
+	owned_legend_spread_mult = 20
+	diplomacy_scheme_phase_duration = -50
+	owned_personal_scheme_success_chance_add = 50
+	owned_hostile_scheme_success_chance_add = 50
+	owned_political_scheme_success_chance_add = 50
 	#flag = can_improve_capital_decision
 }
