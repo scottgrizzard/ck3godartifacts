@@ -12,6 +12,7 @@ generate_god_artifacts_decision = {
 		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
 	}
 	major = yes
+	decision_group_type = artifactdecisions
 	ai_check_interval = 0
 
 	desc = generate_god_artifacts_decision_desc
@@ -340,6 +341,7 @@ steal_god_artifacts_decision = {
 		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
 	}
 	major = yes
+	decision_group_type = artifactdecisions
 	ai_check_interval = 0
 
 	desc = steal_god_artifacts_decision_desc

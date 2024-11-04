@@ -26,7 +26,7 @@ wave_jolly_roger_decision = {
 
 	desc = wave_jolly_roger_decision_desc
 	selection_tooltip = wave_jolly_roger_decision_tooltip
-
+	decision_group_type = artifactdecisions
 	is_shown = {
 		any_character_artifact = {
 			has_artifact_modifier = artifact_jollyroger_modifier

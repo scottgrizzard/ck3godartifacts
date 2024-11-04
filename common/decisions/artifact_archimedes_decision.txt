@@ -5,7 +5,7 @@
 
 	ai_check_interval = 0
 	ai_goal = no
-
+	decision_group_type = artifactdecisions
 	desc = artifact_archimedes_decision_desc
 	selection_tooltip = artifact_archimedes_decision_tooltip
 

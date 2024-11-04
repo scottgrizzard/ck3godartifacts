@@ -6,7 +6,7 @@ artifact_use_juno_crown_decision = {
 		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
 	}
 	ai_check_interval = 0
-
+	decision_group_type = artifactdecisions
 	desc = artifact_use_juno_crown_decision_desc
 	selection_tooltip = artifact_use_juno_crown_decision_tooltip
 

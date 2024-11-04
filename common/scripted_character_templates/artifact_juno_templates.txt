@@ -399,8 +399,12 @@ artifact_juno_chief_eunuch = {
 	faith = scope:the_artifact_user.faith
 
 	# Good Eunuch Traits
-	trait = education_diplomacy_4
-	trait = eunuch
+	trait = education_diplomacy_5
+	random_traits_list = {
+		count = 1
+		beardless_eunuch = {}
+		eunuch_1 = {}
+	}
 		
 	trait = gregarious
 	trait = loyal

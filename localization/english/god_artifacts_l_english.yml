@@ -14,3 +14,5 @@ steal_god_artifacts_decision_confirm: "Reclaim Artifacts"
 # All of the requirements should be replaced with hidden conditions.
 any_character_artifact: "Any of your artifacts"
 has_artifact_modifier: "has the modifier"
+
+decision_group_type_artifactdecisions: "Artifact Decisions"
