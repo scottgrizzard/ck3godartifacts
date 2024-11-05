@@ -1,14 +1,14 @@
 ﻿# Template for general recruited by hannibal's skill
 # needs scope:the_tutor_culture to be defined.
-# needs scope:the_reader to be defined
+# needs scope:the_artifact_user to be defined
 artifact_archimedes_tutor = {
 	age = { 16 25 }
 
 	gender_female_chance = 75
 
 	#culture = scope:the_tutor_culture
-	culture = scope:the_reader.culture
-	faith = scope:the_reader.faith
+	culture = scope:the_artifact_user.culture
+	faith = scope:the_artifact_user.faith
 
 	#good tutor traits
 	trait = education_learning_5
@@ -77,10 +77,10 @@ artifact_archimedes_tutor = {
 		if = {
 			limit = {
 				NOT = {
-					knows_language_of_culture = scope:the_reader.culture
+					knows_language_of_culture = scope:the_artifact_user.culture
 				}
 			}
-			learn_language_of_culture = scope:the_reader.culture
+			learn_language_of_culture = scope:the_artifact_user.culture
 		}
 		if = {
 			limit = {

@@ -17,7 +17,7 @@ artifact_hannibal_decision.01 = {
 
 	theme = war
 	left_portrait = {
-		character = root
+		character = scope:the_artifact_user
 		animation = personality_content
 	}
 

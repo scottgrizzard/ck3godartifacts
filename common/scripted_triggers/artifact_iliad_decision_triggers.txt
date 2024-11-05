@@ -2,16 +2,16 @@
 #	someone will manage to cycle through them all.
 artifact_iliad_scroll_increase_cultural_acceptance_trigger = {
 	any_culture_global = {
-		NOT = { this = scope:the_reader.culture }
+		NOT = { this = scope:the_artifact_user.culture }
 		cultural_acceptance = {
-			target = scope:the_reader.culture
+			target = scope:the_artifact_user.culture
 			value < 100
 		}
 	}
 }
 
 artifact_iliad_scroll_finish_convert_culture_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		# get steward
 		exists = cp:councillor_steward
 		cp:councillor_steward = {
@@ -21,7 +21,7 @@ artifact_iliad_scroll_finish_convert_culture_trigger = {
 }
 
 artifact_iliad_scroll_teach_me_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		OR = {
 			NOT = { has_trait = education_diplomacy_5 }
 			NOT = { has_trait = diplomatic_court_2 }
@@ -34,7 +34,7 @@ artifact_iliad_scroll_teach_me_trigger = {
 } # end artifact_iliad_scroll_teach_me_trigger
 
 artifact_iliad_improve_chancellor_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		cp:councillor_chancellor = {
 			OR = {
 				NOT = { has_trait = education_diplomacy_5 }
@@ -47,14 +47,14 @@ artifact_iliad_improve_chancellor_trigger = {
 } # end artifact_iliad_improve_chancellor_trigger
 
 artifact_iliad_reset_epic_cooldown_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		is_decision_on_cooldown = commission_epic_decision
 	}
 } # end artifact_iliad_reset_epic_cooldown_trigger
 
 # It appears we cannot check for interaction cooldowns...
 #artifact_iliad_reset_challenge_duel_cooldown_trigger = {
-#	scope:the_reader = {
+#	scope:the_artifact_user = {
 #		OR = {
 #			
 #		}

@@ -44,7 +44,7 @@ artifact_archimedes_book_recruit_tutor_effect = {
 		# Grab a culture for the doctor
 		#	This should favor close cultures, cultures with compassion, and cultures
 		#	with herbalists
-		scope:the_reader = {
+		scope:the_artifact_user = {
 			every_sub_realm_county = {
 				this.culture = {
 					add_to_list = nearby_cultures	
@@ -85,15 +85,15 @@ artifact_archimedes_book_recruit_tutor_effect = {
 		clear_variable_list = nearby_cultures
 
 		create_character = {
-			#location = scope:the_reader.capital_province
+			#location = scope:the_artifact_user.capital_province
 			template = artifact_archimedes_tutor		
 			save_scope_as = the_tutor
-			employer = scope:the_reader
+			employer = scope:the_artifact_user
 			dynasty = none
 		} # End create character
 		
 		scope:the_tutor = {
-			set_relation_friend = scope:the_reader
+			set_relation_friend = scope:the_artifact_user
 		}
 	} # end hidden_effect
 
@@ -107,7 +107,7 @@ artifact_archimedes_book_recruit_tutor_effect = {
 
 artifact_archimedes_book_teach_me_effect = {
 
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		if = {
 			limit = {
 				has_trait = intellect_bad_3
@@ -215,7 +215,7 @@ artifact_archimedes_book_teach_me_effect = {
 					trigger = { learning < 100 }
 					send_interface_toast = {
 						title = artifact_archimedes_decision
-						scope:the_reader = {
+						scope:the_artifact_user = {
 							add_learning_skill = 10
 						}
 					}					
@@ -230,7 +230,7 @@ artifact_archimedes_book_teach_me_effect = {
 					}
 					send_interface_toast = {
 						title = artifact_archimedes_decision
-						scope:the_reader = {
+						scope:the_artifact_user = {
 							add_learning_lifestyle_perk_points = 1
 						}
 					}
@@ -245,7 +245,7 @@ artifact_archimedes_book_teach_me_effect = {
 
 # Trebuchets and Crossbows
 artifact_archimedes_book_toy_army_effect = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		spawn_army = {
 			levies = 0
 			
@@ -261,7 +261,7 @@ artifact_archimedes_book_toy_army_effect = {
 				type = chu_ko_nu
 				stacks = 5
 			}	
-			location = scope:the_reader.capital_province
+			location = scope:the_artifact_user.capital_province
 			name = archimedes_troops.1
 
 			uses_supply = no
@@ -271,7 +271,7 @@ artifact_archimedes_book_toy_army_effect = {
 }
 
 artifact_archimedes_book_build_walls_effect = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		every_sub_realm_county = {
 			every_county_province = {
 				# Tribals first
@@ -378,7 +378,7 @@ artifact_archimedes_book_build_walls_effect = {
 }
 
 artifact_archimedes_book_build_mines_effect = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		every_sub_realm_county = {
 			every_county_province = {	
 				if = {
@@ -423,12 +423,12 @@ artifact_archimedes_book_build_mines_effect = {
 }
 
 artifact_archimedes_book_build_glass_effect = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		random_sub_realm_county = {
 			limit = {
-				holder = scope:the_reader # must be mine
+				holder = scope:the_artifact_user # must be mine  this line is fine
 				any_county_province = {
-					holder = scope:the_reader
+					province_owner = scope:the_artifact_user # I want this to only allow me as the barron, but it is throwing a scope error.  holder only applies to titles.
 					#is_county_capital = yes # must be capital barony of county
 					NOT = { has_building_or_higher = special_greenhouse_01 }
 					NOT = { has_special_building_slot = yes }
@@ -436,7 +436,7 @@ artifact_archimedes_book_build_glass_effect = {
 			}
 			random_county_province = {
 				limit = { 
-					holder = scope:the_reader # must be mine
+					province_owner = scope:the_artifact_user # must be mine
 					NOT = { has_building_or_higher = special_greenhouse_01 }
 					NOT = { has_special_building_slot = yes }			
 				}
@@ -449,7 +449,7 @@ artifact_archimedes_book_build_glass_effect = {
 }
 
 artifact_archimedes_book_develop_university_areas_effect = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		every_sub_realm_county = {
 			if = {
 				limit = {

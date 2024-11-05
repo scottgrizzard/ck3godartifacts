@@ -1,6 +1,6 @@
 ﻿# Make sure we don't already have all the military traits
 artifact_hannibal_teach_me_trigger = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		OR = {
 			NOT = { has_trait = education_martial_5 }
 			NOT = { has_trait = logistician }
@@ -31,7 +31,7 @@ artifact_hannibal_teach_me_trigger = {
 }
 
 artifact_hannibal_build_camps_trigger = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		any_sub_realm_county = {
 			any_county_province = {
 				OR = {
@@ -84,7 +84,7 @@ artifact_hannibal_build_camps_trigger = {
 }
 
 artifact_hannibal_improve_marshal_trigger = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		exists = cp:councillor_marshal
 		cp:councillor_marshal = {
 			OR = {
@@ -116,7 +116,7 @@ artifact_hannibal_improve_marshal_trigger = {
 
 # Finish increase control
 artifact_hannibal_marshal_finish_trigger = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		exists = cp:councillor_marshal
 		cp:councillor_marshal = {
 			is_performing_council_task = task_increase_control

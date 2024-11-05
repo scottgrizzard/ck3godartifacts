@@ -1,11 +1,11 @@
 ﻿# Template for general recruited by hannibal's skill
 # needs scope:the_general_culture to be defined.
-# needs scope:the_starer to be defined
+# needs scope:the_artifact_user to be defined
 artifact_hannibal_general = {
 	age = { 16 25 }
 
 	culture = scope:the_recruit_culture
-	faith = scope:the_starer.faith
+	faith = scope:the_artifact_user.faith
 
 	#good general traits
 
@@ -139,7 +139,7 @@ artifact_hannibal_general = {
 		if = {
 			limit = {
 				NOT = {
-					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:the_starer }
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:the_artifact_user }
 				}
 			}
 			add_trait = shieldmaiden
@@ -149,10 +149,10 @@ artifact_hannibal_general = {
 		if = {
 			limit = {
 				NOT = {
-					knows_language_of_culture = scope:the_starer.culture
+					knows_language_of_culture = scope:the_artifact_user.culture
 				}
 			}
-			learn_language_of_culture = scope:the_starer.culture
+			learn_language_of_culture = scope:the_artifact_user.culture
 		}
 
 		if = {

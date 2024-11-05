@@ -167,7 +167,7 @@ artifact_cleopatra_improve_spymaster_effect = {
 						has_trait = education_intrigue
 						NOT = { has_trait = education_intrigue_5 }
 					}
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_use_cleopatra_couch_decision
 							left_icon = cp:councillor_spymaster

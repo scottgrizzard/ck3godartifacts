@@ -1,6 +1,6 @@
 ﻿# Template for poet recruited by iliad
 # needs scope:the_poet_culture to be defined.
-# needs scope:the_reader to be defined
+# needs scope:the_artifact_user to be defined
 artifact_juno_food_taster = {
 	age = { 16 25 }
 

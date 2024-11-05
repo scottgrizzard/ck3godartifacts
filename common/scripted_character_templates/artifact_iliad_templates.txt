@@ -1,13 +1,13 @@
 ﻿# Template for poet recruited by iliad
 # needs scope:the_poet_culture to be defined.
-# needs scope:the_reader to be defined
+# needs scope:the_artifact_user to be defined
 artifact_iliad_poet = {
 	age = { 16 25 }
 
 	gender_female_chance = 75
 
 	culture = scope:the_poet_culture
-	faith = scope:the_reader.faith
+	faith = scope:the_artifact_user.faith
 
 	#good poet traits
 	random_traits_list = {
@@ -65,10 +65,10 @@ artifact_iliad_poet = {
 		if = {
 			limit = {
 				NOT = {
-					knows_language_of_culture = scope:the_reader.culture
+					knows_language_of_culture = scope:the_artifact_user.culture
 				}
 			}
-			learn_language_of_culture = scope:the_reader.culture
+			learn_language_of_culture = scope:the_artifact_user.culture
 		}
 		if = {
 			limit = {
@@ -162,14 +162,14 @@ artifact_iliad_poet = {
 ### Quester
 # Creates a person to go on an adventure (with inspiration)
 # needs scope:the_quester_culture to be defined.
-# needs scope:the_reader to be defined
+# needs scope:the_artifact_user to be defined
 artifact_iliad_quester = {
 	age = { 16 25 }
 
 	gender_female_chance = 75
 
 	culture = scope:the_quester_culture
-	faith = scope:the_reader.faith
+	faith = scope:the_artifact_user.faith
 
 	#good adventure inspiration traits
 	random_traits_list = {
@@ -237,10 +237,10 @@ artifact_iliad_quester = {
 		if = {
 			limit = {
 				NOT = {
-					knows_language_of_culture = scope:the_reader.culture
+					knows_language_of_culture = scope:the_artifact_user.culture
 				}
 			}
-			learn_language_of_culture = scope:the_reader.culture
+			learn_language_of_culture = scope:the_artifact_user.culture
 		}
 		if = {
 			limit = {

@@ -1,5 +1,5 @@
 ﻿artifact_archimedes_book_teach_me_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		OR = {
 			NOT = { has_trait = intellect_good_3 }
 			NOT = { has_trait = shrewd }
@@ -14,7 +14,7 @@
 }
 
 artifact_archimedes_book_build_walls_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		any_sub_realm_county = {
 			any_county_province = {
 				OR = {
@@ -58,7 +58,7 @@ artifact_archimedes_book_build_walls_trigger = {
 }
 
 artifact_archimedes_book_build_mines_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		any_sub_realm_county = {
 			any_county_province = {
 				OR = {
@@ -80,10 +80,11 @@ artifact_archimedes_book_build_mines_trigger = {
 
 
 artifact_archimedes_book_build_glass_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		any_sub_realm_county = {
-			holder = scope:the_reader # must be mine
+			holder = scope:the_artifact_user # must be mine
 			any_county_province = {
+				province_owner = scope:the_artifact_user # must be mine
 				## also make sure there is no special building that this will displace, and
 				# check to make sure there is a holding it can be built in 
 				# (ie... a castle ... not a tribe)
@@ -94,10 +95,12 @@ artifact_archimedes_book_build_glass_trigger = {
 }
 
 artifact_archimedes_book_develop_university_areas_trigger = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		any_sub_realm_county = {
 			development_level < 40
-			has_university_building_trigger = yes
+			any_county_province = { 
+				has_university_building_trigger = yes
+			}
 		}
 	}
 }

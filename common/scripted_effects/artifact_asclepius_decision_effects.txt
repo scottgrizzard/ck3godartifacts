@@ -76,7 +76,7 @@ artifact_asclepius_recruit_doctor_effect = {
 		# Grab a culture for the doctor
 		#	This should favor close cultures, cultures with compassion, and cultures
 		#	with herbalists
-		scope:the_starer = {
+		scope:the_artifact_user = {
 			every_sub_realm_county = {
 				this.culture = {
 					add_to_list = nearby_cultures	
@@ -88,7 +88,7 @@ artifact_asclepius_recruit_doctor_effect = {
 					add_to_list = nearby_cultures
 				}
 			}
-		} # end scope:the_starer
+		} # end scope:the_artifact_user
 		every_culture_global = {
 			limit = {
 				OR = {
@@ -107,21 +107,21 @@ artifact_asclepius_recruit_doctor_effect = {
 		clear_variable_list = nearby_cultures
 		
 		create_character = {
-			#location = scope:the_starer.capital_province
+			#location = scope:the_artifact_user.capital_province
 			template = artifact_asclepius_doctor
 			save_scope_as = the_doctor
-			employer = scope:the_starer
+			employer = scope:the_artifact_user
 			dynasty = none
 		}
 
 		scope:the_doctor = {
 			#make my friend
-			set_relation_friend = scope:the_starer
+			set_relation_friend = scope:the_artifact_user
 		}		
 	} #end hidden_effect
 
 	# send a toast
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		send_interface_toast = {
 			type = character_arrived
 			title = msg_artifact_asclepius_recruited_doctor_title
@@ -140,7 +140,7 @@ artifact_asclepius_recruit_wetnurse_effect = {
 		# Grab a culture for the wet nurse
 		#	This should favor close cultures, cultures with compassion, and cultures
 		#	with herbalists
-		scope:the_starer = {
+		scope:the_artifact_user = {
 			every_sub_realm_county = {
 				this.culture = {
 					add_to_list = nearby_cultures	
@@ -152,7 +152,7 @@ artifact_asclepius_recruit_wetnurse_effect = {
 					add_to_list = nearby_cultures
 				}
 			}
-		} # end scope:the_starer
+		} # end scope:the_artifact_user
 		every_culture_global = {
 			limit = {
 				OR = {
@@ -171,21 +171,21 @@ artifact_asclepius_recruit_wetnurse_effect = {
 		clear_variable_list = nearby_cultures
 		
 		create_character = {
-			#location = scope:the_starer.capital_province
+			#location = scope:the_artifact_user.capital_province
 			template = artifact_asclepius_wetnurse
 			save_scope_as = the_wetnurse
-			employer = scope:the_starer
+			employer = scope:the_artifact_user
 			dynasty = none
 		}
 
 		scope:the_wetnurse = {
 			#make my friend
-			set_relation_friend = scope:the_starer
+			set_relation_friend = scope:the_artifact_user
 		}		
 	} #end hidden_effect
 
 	# send a toast
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		send_interface_toast = {
 			type = character_arrived
 			title = msg_artifact_asclepius_recruited_wetnurse_title
@@ -198,7 +198,7 @@ artifact_asclepius_recruit_wetnurse_effect = {
 # Make pure blooded / remove some bad genes
 # Should only be availible if you have one of the bad genes, or do not have pure blood.
 artifact_asclepius_fix_genes_effect = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		random_list = {
 			10 = {
 				trigger = { has_trait = clubfooted }
@@ -258,7 +258,7 @@ artifact_asclepius_fix_genes_effect = {
 
 # Adds one level of good physique
 artifact_asclepius_pump_me_up_effect = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		if = {
 			limit = { has_trait = weak }
 			remove_trait = weak
@@ -308,7 +308,7 @@ artifact_asclepius_pump_me_up_effect = {
 
 # add fecund (little blue pill)
 artifact_asclepius_like_rabbits_effect = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		if = {
 			limit = { has_trait = infertile }
 			remove_trait = infertile
@@ -329,7 +329,7 @@ artifact_asclepius_like_rabbits_effect = {
 
 # take prozac (happy pills)
 artifact_asclepius_take_prozac_effect = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		random_list = {
 			10 = {
 				trigger = { has_trait = drunkard }
@@ -423,7 +423,7 @@ artifact_asclepius_take_prozac_effect = {
 }
 
 artifact_asclepius_heal_me_effect = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		random_list = {
 			10 = {
 				trigger = { has_trait = pneumonic }
@@ -639,14 +639,14 @@ artifact_asclepius_heal_me_effect = {
 }
 
 artifact_asclepius_heal_court_effect = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		every_courtier_or_guest = {
 			save_scope_as = the_patient
 			# Always remove stds
 			if = {
 				limit = { has_trait = great_pox }
 				
-				scope:the_starer = {
+				scope:the_artifact_user = {
 					send_interface_toast = {
 						type = event_court_physician_good
 						title = msg_artifact_asclepius_healed_title
@@ -661,7 +661,7 @@ artifact_asclepius_heal_court_effect = {
 			}
 			if = {
 				limit = { has_trait = early_great_pox }
-				scope:the_starer = {
+				scope:the_artifact_user = {
 					send_interface_toast = {
 						type = event_court_physician_good
 						title = msg_artifact_asclepius_healed_title
@@ -676,7 +676,7 @@ artifact_asclepius_heal_court_effect = {
 			}
 			if = {
 				limit = { has_trait = lovers_pox }
-				scope:the_starer = {
+				scope:the_artifact_user = {
 					send_interface_toast = {
 						type = event_court_physician_good
 						title = msg_artifact_asclepius_healed_title
@@ -691,7 +691,7 @@ artifact_asclepius_heal_court_effect = {
 			}
 			if = {
 				limit = { has_trait = leper }
-				scope:the_starer = {
+				scope:the_artifact_user = {
 					send_interface_toast = {
 						type = event_court_physician_good
 						title = msg_artifact_asclepius_healed_title
@@ -710,7 +710,7 @@ artifact_asclepius_heal_court_effect = {
 			random_list = {
 				10 = {
 					trigger = { has_trait = pneumonic }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -726,7 +726,7 @@ artifact_asclepius_heal_court_effect = {
 
 				10 = {
 					trigger = { has_trait = measles }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -741,7 +741,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = dysentery }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -756,7 +756,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = ergotism }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -772,7 +772,7 @@ artifact_asclepius_heal_court_effect = {
 
 				10 = {
 					trigger = { has_trait = wounded_1 }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -797,7 +797,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = wounded_2 }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -823,7 +823,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = wounded_3 }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -849,7 +849,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = maimed }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -873,7 +873,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = one_eyed }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -897,7 +897,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = one_legged }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -921,7 +921,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = disfigured }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -945,7 +945,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = infirm }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -960,7 +960,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = incapable }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -984,7 +984,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = gout_ridden }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -999,7 +999,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = consumption }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -1014,7 +1014,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = cancer }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -1030,7 +1030,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = typhus }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -1046,7 +1046,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = bubonic_plague }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -1062,7 +1062,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = smallpox }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -1078,7 +1078,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = sickly }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -1093,7 +1093,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = blind }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -1108,7 +1108,7 @@ artifact_asclepius_heal_court_effect = {
 				}
 				10 = {
 					trigger = { has_trait = ill }
-					scope:the_starer = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							type = event_court_physician_good
 							title = msg_artifact_asclepius_healed_title
@@ -1130,7 +1130,7 @@ artifact_asclepius_heal_court_effect = {
 artifact_asclepius_heal_stds_effect = {
 	# Instead of running this on and on, build a list... and include
 	#  consorts of lovers on it.
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		every_consort = {
 			add_to_list = peeps_to_heal
 		}
@@ -1140,7 +1140,7 @@ artifact_asclepius_heal_stds_effect = {
 
 			every_consort = {  #all your lover's consorts
 				limit = {
-					NOT = { this = scope:the_starer }
+					NOT = { this = scope:the_artifact_user }
 				}
 				add_to_list = peeps_to_heal
 			}
@@ -1151,7 +1151,7 @@ artifact_asclepius_heal_stds_effect = {
 
 			every_consort = {  #all your lover's consorts
 				limit = {
-					NOT = { this = scope:the_starer }
+					NOT = { this = scope:the_artifact_user }
 				}
 				add_to_list = peeps_to_heal
 			}
@@ -1163,7 +1163,7 @@ artifact_asclepius_heal_stds_effect = {
 		save_scope_as = the_patient
 		if = {
 			limit = { has_trait = great_pox }
-			scope:the_starer = {
+			scope:the_artifact_user = {
 				send_interface_toast = {
 					type = event_court_physician_good
 					title = msg_artifact_asclepius_healed_title
@@ -1178,7 +1178,7 @@ artifact_asclepius_heal_stds_effect = {
 		}
 		if = {
 			limit = { has_trait = early_great_pox }
-			scope:the_starer = {
+			scope:the_artifact_user = {
 				send_interface_toast = {
 					type = event_court_physician_good
 					title = msg_artifact_asclepius_healed_title
@@ -1193,7 +1193,7 @@ artifact_asclepius_heal_stds_effect = {
 		}
 		if = {
 			limit = { has_trait = lovers_pox }
-			scope:the_starer = {
+			scope:the_artifact_user = {
 				send_interface_toast = {
 					type = event_court_physician_good
 					title = msg_artifact_asclepius_healed_title
@@ -1208,7 +1208,7 @@ artifact_asclepius_heal_stds_effect = {
 		}
 		if = {
 			limit = { has_trait = leper }
-			scope:the_starer = {
+			scope:the_artifact_user = {
 				send_interface_toast = {
 					type = event_court_physician_good
 					title = msg_artifact_asclepius_healed_title
@@ -1225,7 +1225,7 @@ artifact_asclepius_heal_stds_effect = {
 }
 
 artifact_asclepius_teach_me_effect = {
-	scope:the_starer = {
+	scope:the_artifact_user = {
 		if = {
 			limit = { NOT = { has_trait = lifestyle_herbalist } }
 			add_trait = lifestyle_herbalist

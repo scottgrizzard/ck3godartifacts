@@ -16,7 +16,7 @@ msg_artifact_iliad_recruited_poet_title: "Potential Poet Recruited"
 msg_artifact_iliad_recruited_poet_desc: "[the_poet.GetFirstName] has heard the Iliad's call.  [the_poet.GetSheHe|U] would make a good [GetCourtPositionType('court_poet_court_position').GetName()]."
 msg_artifact_iliad_improve_cultural_acceptance_title: "Improved Cultural Relations"
 msg_artifact_iliad_improve_cultural_acceptance_tooltip: "Relations with that guy's culture have improved."
-msg_artifact_iliad_improve_cultural_acceptance_desc: "Mutual respect and understanding between the [the_reader_culture.GetName] and the [target_culture.GetName] cultures has dramatically improved."
+msg_artifact_iliad_improve_cultural_acceptance_desc: "Mutual respect and understanding between the [the_artifact_user_culture.GetName] and the [target_culture.GetName] cultures has dramatically improved."
 artifact_iliad_decision.01.title: "Listen to the Grand Poet"
 #TODO replace with a cycle of quotes, like jolly roger does
 artifact_iliad_decision.01.desc: "Hateful to me as the gates of Hades is that man who hides one thing in his heart and speaks another."

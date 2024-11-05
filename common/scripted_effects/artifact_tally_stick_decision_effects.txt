@@ -249,7 +249,7 @@ artifact_tally_recruit_seneschal_effect = {
 		clear_variable_list = nearby_cultures
 
 		create_character = {
-			#location = scope:the_reader.capital_province
+			#location = scope:the_artifact_user.capital_province
 			template = artifact_tally_seneschal		
 			save_scope_as = the_recruit
 			employer = scope:the_artifact_user

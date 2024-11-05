@@ -26,7 +26,7 @@ artifact_iliad_scroll_decision = {
 	effect = {
 		custom_tooltip = artifact_iliad_scroll_decision_effect_tooltip
 		hidden_effect = {
-			save_scope_as = the_reader
+			save_scope_as = the_artifact_user
 
 			trigger_event = { id = artifact_iliad_decision.01 }			
 		}

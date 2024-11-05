@@ -27,7 +27,7 @@ consult_rod_of_asclepius = {
 
 	effect = {
 		custom_tooltip = artifact_asclepius_decision_effect_tooltip
-		save_scope_as = the_starer
+		save_scope_as = the_artifact_user
 
 		trigger_event = { id = god_artifacts_decisions.0021 }
 	}

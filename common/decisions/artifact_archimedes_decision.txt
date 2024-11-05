@@ -23,7 +23,7 @@
 
 	effect = {
 		custom_tooltip = artifact_archimedes_decision_effect_tooltip
-		save_scope_as = the_reader
+		save_scope_as = the_artifact_user
 		trigger_event = { id = god_artifacts_decisions.0041 }
 	}
 

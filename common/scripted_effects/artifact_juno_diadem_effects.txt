@@ -377,7 +377,7 @@ artifact_juno_recruit_gardener_effect = {
 			dynasty = none
 		}
 
-		scope:the_high_almoner = {
+		scope:the_recruit = {
 			set_relation_friend = scope:the_artifact_user
 		}
 	} #end hidden_effect

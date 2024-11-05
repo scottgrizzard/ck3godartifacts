@@ -51,19 +51,19 @@ artifact_iliad_scroll_recruit_poet_effect = {
 		}
 
 		create_character = {
-			#location = scope:the_reader.capital_province
+			#location = scope:the_artifact_user.capital_province
 			template = artifact_iliad_poet
 			save_scope_as = the_poet
-			employer = scope:the_reader
+			employer = scope:the_artifact_user
 			dynasty = none
 		}
 
 		scope:the_poet = {
-			set_relation_friend = scope:the_reader
+			set_relation_friend = scope:the_artifact_user
 		}
 	} # end hidden effect
 
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		send_interface_toast = {
 			type = character_arrived
 			title = msg_artifact_iliad_recruited_poet_title
@@ -76,7 +76,7 @@ artifact_iliad_scroll_recruit_poet_effect = {
 artifact_iliad_scroll_finish_convert_culture_effect = {
 	custom_tooltip = artifact_iliad_scroll_finish_convert_culture_effect_tooltip
 
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		# get steward
 		cp:councillor_steward = {
 			finish_council_task = yes
@@ -86,7 +86,7 @@ artifact_iliad_scroll_finish_convert_culture_effect = {
 
 # Improve my diplomacy skill
 artifact_iliad_scroll_teach_me_effect = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		random_list = {
 			50 = {
 				trigger = {
@@ -111,7 +111,7 @@ artifact_iliad_scroll_teach_me_effect = {
 				trigger = { diplomacy < 100 }
 				send_interface_toast = {
 					title = artifact_iliad_scroll_decision
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						add_diplomacy_skill = 10
 					}
 				}	
@@ -142,7 +142,7 @@ artifact_iliad_scroll_teach_me_effect = {
 				}
 				send_interface_toast = {
 					title = artifact_iliad_scroll_decision
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						add_diplomacy_lifestyle_perk_points = 1
 					}
 				}
@@ -156,7 +156,7 @@ artifact_iliad_scroll_teach_me_effect = {
 artifact_iliad_improve_chancellor_effect = {
 	# add chancellor, or add a chancellor effect
 	
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		# get chancellor
 		cp:councillor_chancellor = {
 			random_list = {
@@ -164,7 +164,7 @@ artifact_iliad_improve_chancellor_effect = {
 					trigger = {
 						NOT = { has_trait = education_diplomacy }
 					}
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_iliad_scroll_decision
 							left_icon = cp:councillor_chancellor
@@ -180,7 +180,7 @@ artifact_iliad_improve_chancellor_effect = {
 						has_trait = education_diplomacy
 						NOT = { has_trait = education_diplomacy_5 }
 					}
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_iliad_scroll_decision
 							left_icon = cp:councillor_chancellor
@@ -196,7 +196,7 @@ artifact_iliad_improve_chancellor_effect = {
 				}
 				10 = {
 					trigger = { diplomacy < 100 }
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_iliad_scroll_decision
 							left_icon = cp:councillor_chancellor
@@ -212,7 +212,7 @@ artifact_iliad_improve_chancellor_effect = {
 						NOT = { has_trait = diplomatic_court_2 }
 					}
 					#add_trait_force_tooltip = diplomatic_court_1
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_iliad_scroll_decision
 							left_icon = cp:councillor_chancellor
@@ -228,7 +228,7 @@ artifact_iliad_improve_chancellor_effect = {
 					hidden_effect = {
 						remove_trait = diplomatic_court_1
 					}
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_iliad_scroll_decision
 							left_icon = cp:councillor_chancellor
@@ -242,7 +242,7 @@ artifact_iliad_improve_chancellor_effect = {
 					trigger = {
 						NOT = { has_trait = diplomat }
 					}
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						send_interface_toast = {
 							title = artifact_iliad_scroll_decision
 							left_icon = cp:councillor_chancellor
@@ -254,11 +254,11 @@ artifact_iliad_improve_chancellor_effect = {
 				}
 			} # end random_list
 		} # end cp:councillor_chancellor
-	} # end scope:the_reader
+	} # end scope:the_artifact_user
 } # end artifact_iliad_improve_chancellor_effect
 
 artifact_iliad_reset_epic_cooldown_effect = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		remove_decision_cooldown = commission_epic_decision
 	}
 } #end artifact_iliad_reset_epic_cooldown_effect
@@ -267,7 +267,7 @@ artifact_iliad_reset_challenge_duel_cooldown_effect = {
 	
 	custom_tooltip = artifact_iliad_reset_challenge_duel_cooldown_effect_tooltip
 	
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		remove_interaction_cooldown = challenge_for_artifact_interaction
 		remove_interaction_cooldown = challenge_to_single_combat_interaction
 		remove_interaction_cooldown = challenge_to_trial_by_combat_interaction
@@ -278,18 +278,18 @@ artifact_iliad_reset_challenge_duel_cooldown_effect = {
 
 # Set a random culture's acceptance to 100
 artifact_iliad_scroll_increase_cultural_acceptance_effect = {
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		culture = {
-			save_scope_as = the_reader_culture # For localization
+			save_scope_as = the_artifact_user_culture # For localization
 		}
 		# If one of our realm's cultures is not 100, do that one
 		if = {
 			limit = {
 				any_sub_realm_county = {
-					NOT = { culture = scope:the_reader.culture }
+					NOT = { culture = scope:the_artifact_user.culture }
 					culture = {
 						cultural_acceptance = {
-							target = scope:the_reader.culture
+							target = scope:the_artifact_user.culture
 							value < 100
 						}
 					}
@@ -298,22 +298,22 @@ artifact_iliad_scroll_increase_cultural_acceptance_effect = {
 			random_sub_realm_county = {
 				# current acceptance is not yet 100
 				limit = {
-					NOT = { culture = scope:the_reader.culture }
+					NOT = { culture = scope:the_artifact_user.culture }
 					culture = {
 						cultural_acceptance = {
-							target = scope:the_reader.culture
+							target = scope:the_artifact_user.culture
 							value < 100
 						}
 					}
 				}
 				culture = {
 					save_scope_as = target_culture
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						send_interface_message = {
 							type = iliad_cultural_acceptance_msg
 							title = msg_artifact_iliad_improve_cultural_acceptance_title
 							right_icon = scope:target_culture.culture_head	
-							left_icon = scope:the_reader
+							left_icon = scope:the_artifact_user
 							desc = msg_artifact_iliad_improve_cultural_acceptance_desc
 							culture = {
 								set_cultural_acceptance = {
@@ -330,10 +330,10 @@ artifact_iliad_scroll_increase_cultural_acceptance_effect = {
 		else_if = {
 			limit = {
 				any_character_to_title_neighboring_and_across_water_county = {
-					NOT = { culture = scope:the_reader.culture }
+					NOT = { culture = scope:the_artifact_user.culture }
 					culture = {
 						cultural_acceptance = {
-							target = scope:the_reader.culture
+							target = scope:the_artifact_user.culture
 							value < 100
 						}
 					}
@@ -341,22 +341,22 @@ artifact_iliad_scroll_increase_cultural_acceptance_effect = {
 			}
 			random_character_to_title_neighboring_and_across_water_county = {
 				limit = {
-					NOT = { culture = scope:the_reader.culture }
+					NOT = { culture = scope:the_artifact_user.culture }
 					culture = {
 						cultural_acceptance = {
-							target = scope:the_reader.culture
+							target = scope:the_artifact_user.culture
 							value < 100
 						}
 					}
 				}
 				culture = {
 					save_scope_as = target_culture
-					scope:the_reader = {
+					scope:the_artifact_user = {
 						send_interface_message = {
 							type = iliad_cultural_acceptance_msg
 							title = msg_artifact_iliad_improve_cultural_acceptance_title
 							right_icon = scope:target_culture.culture_head
-							left_icon = scope:the_reader
+							left_icon = scope:the_artifact_user
 							desc = msg_artifact_iliad_improve_cultural_acceptance_desc
 							tooltip = msg_artifact_iliad_improve_cultural_acceptance_desc
 							culture = {
@@ -375,19 +375,19 @@ artifact_iliad_scroll_increase_cultural_acceptance_effect = {
 		else = {
 			random_culture_global = {
 				limit = {
-					NOT = { this = scope:the_reader.culture }
+					NOT = { this = scope:the_artifact_user.culture }
 					cultural_acceptance = {
-						target = scope:the_reader.culture
+						target = scope:the_artifact_user.culture
 						value < 100
 					}
 				}
 				save_scope_as = target_culture
-				scope:the_reader = {
+				scope:the_artifact_user = {
 					send_interface_message = {
 						type = iliad_cultural_acceptance_msg
 						title = msg_artifact_iliad_improve_cultural_acceptance_title
 						right_icon = scope:target_culture.culture_head	
-						left_icon = scope:the_reader
+						left_icon = scope:the_artifact_user
 						desc = msg_artifact_iliad_improve_cultural_acceptance_desc
 						tooltip = msg_artifact_iliad_improve_cultural_acceptance_desc
 						culture = {
@@ -400,7 +400,7 @@ artifact_iliad_scroll_increase_cultural_acceptance_effect = {
 				}
 			}
 		} # end else
-	} # end scope:the_reader
+	} # end scope:the_artifact_user
 } # end artifact_iliad_scroll_increase_cultural_acceptance_effect
 
 # Recruit inspired adventurer
@@ -426,19 +426,19 @@ artifact_iliad_scroll_recruit_quester_effect = {
 		} #end random_culture_global
 
 		create_character = {
-			#location = scope:the_reader.capital_province
+			#location = scope:the_artifact_user.capital_province
 			template = artifact_iliad_quester
 			save_scope_as = the_quester
-			employer = scope:the_reader
+			employer = scope:the_artifact_user
 			dynasty = none
 		}
 
 		scope:the_quester = {
-			set_relation_friend = scope:the_reader
+			set_relation_friend = scope:the_artifact_user
 		}
 	} # end hidden effect
 
-	scope:the_reader = {
+	scope:the_artifact_user = {
 		send_interface_toast = {
 			type = character_arrived
 			title = msg_artifact_iliad_recruited_quester_title
