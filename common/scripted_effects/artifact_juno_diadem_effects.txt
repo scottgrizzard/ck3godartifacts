@@ -325,18 +325,20 @@ artifact_juno_recruit_high_almoner_effect = {
 	custom_tooltip = artifact_juno_recruit_high_almoner_effect_tooltip
 
 	hidden_effect = {
-		95 = {
-			random_culture_global = {
-				limit = { has_cultural_parameter = devoted_trait_bonuses }
-			}
-			save_scope_as = the_high_almoner_culture
-		}
-		5 = {
-			scope:the_artifact_user.culture = {
+		random_list = {
+			95 = {
+				random_culture_global = {
+					limit = { has_cultural_parameter = devoted_trait_bonuses }
+				}
 				save_scope_as = the_high_almoner_culture
 			}
+			5 = {
+				scope:the_artifact_user.culture = {
+					save_scope_as = the_high_almoner_culture
+				}
+			}
 		}
-		
+			
 		create_character = {
 			template = artifact_juno_high_almoner
 			save_scope_as = the_high_almoner

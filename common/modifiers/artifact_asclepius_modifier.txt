@@ -21,7 +21,7 @@
 	epidemic_resistance = 55
 
 	# Medical knowledge can be used for other purposes
-	murder_scheme_power_mult = 2.25
+	#murder_scheme_power_mult = 2.25
 
 	#flag = can_abandon_hooks_interaction
 
