@@ -16,6 +16,7 @@ artifact_tally_decision.01.tooltip: "Rub your fingers on the notches."
 
 artifact_tally_decision.01.a: "Teach Me Stewardship"
 artifact_tally_decision.01.b: "Improve My Steward"
+artifact_tally_improve_steward_effect_tt: "Improves my Steward"
 
 artifact_tally_decision.01.c: "Recruit [GetCourtPositionType('seneschal_court_position').GetName()|U]"
 artifact_tally_recruit_seneschal_effect_tooltip: "Recruits a courtier that would make an excellent [GetCourtPositionType('seneschal_court_position').GetName()]."

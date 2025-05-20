@@ -37,3 +37,6 @@ artifact_perseus_decision.01.h: "Clear Weeds"
 artifact_perseus_decision.01.i: "Claim Artifacts"
 
 artifact_perseus_decision.01.j: "Reset Runestone Cooldown"
+
+artifact_perseus_claim_artifacts_trigger_custom_tooltip: "I have a haunting fear that someone, somewhere, has a cool artifact."
+artifact_perseus_dyn_make_loyal_trigger_tt: "Someone in my dynasty is not loyal yet."

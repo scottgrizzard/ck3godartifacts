@@ -27,6 +27,7 @@ artifact_cleopatra_teach_me_trigger = {
 artifact_cleopatra_improve_spymaster_trigger = {
 	scope:the_artifact_user = {
 		# get spymaster
+		exists = scope:the_artifact_user.cp:councillor_spymaster
 		cp:councillor_spymaster = {
 			OR = {
 				NOT = { has_trait = education_intrigue_5 }

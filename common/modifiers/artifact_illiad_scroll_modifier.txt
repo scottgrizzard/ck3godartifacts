@@ -2,6 +2,9 @@
 	#languages, diplomacy, and reach
 	diplomacy = 70
 	monthly_diplomacy_lifestyle_xp_gain_mult = 2.5
+	monthly_intrigue_lifestyle_xp_gain_mult = 2.5
+	monthly_lifestyle_xp_gain_mult = 2.5
+	monthly_wanderer_lifestyle_xp_gain_mult = 2.5
 	diplomatic_range_mult = 2.25
 	learn_language_scheme_phase_duration_add = -200
 	max_learn_language_schemes_add = 10

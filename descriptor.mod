@@ -5,5 +5,5 @@ tags={
 }
 name="God Artifacts"
 supported_version="1.14.*"
-path="mod/cheatartifacts"
+path="C:/Users/scott/Documents/Paradox Interactive/Crusader Kings III/mod/cheatartifacts"
 remote_file_id="2886198939"

@@ -181,7 +181,7 @@ artifact_juno_cup_bearer = {
 		beauty_good_2 = {}
 		physique_good_1 = {}
 		physique_good_2 = {}
-		reveler_1 = {}
+		#reveler_1 = {}
 	}
 
 	# give some nice base stats
@@ -280,7 +280,7 @@ artifact_juno_lady_in_waiting = {
 		scarred = {}
 		shrewd = {}
 		fecund = {}
-		reveler_1 = {}
+		#reveler_1 = {}
 		intellect_good_1 = {}
 		intellect_good_2 = {}
 		intellect_good_3 = {}
@@ -423,7 +423,7 @@ artifact_juno_chief_eunuch = {
 		scarred = {}
 		shrewd = {}
 		fecund = {}
-		reveler_1 = {}
+		#reveler_1 = {}
 		poet = {}
 		lifestyle_gardener = {}
 		whole_of_body = {}

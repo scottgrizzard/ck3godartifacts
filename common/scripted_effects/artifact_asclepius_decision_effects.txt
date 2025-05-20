@@ -318,8 +318,12 @@ artifact_asclepius_like_rabbits_effect = {
 			remove_trait = impotent
 		}
 		else_if = {
-			limit = { has_trait = eunuch }
-			remove_trait = eunuch
+			limit = { has_trait = eunuch_1 }
+			remove_trait = eunuch_1
+		}
+		else_if = {
+			limit = { has_trait = beardless_eunuch }
+			remove_trait = beardless_eunuch
 		}
 		else = {
 			add_trait = fecund

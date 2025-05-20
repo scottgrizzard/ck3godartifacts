@@ -2,7 +2,6 @@
 	#Cleopatra's Chaise Longue
 	icon = intrigue_positive
 	intrigue = 70
-	monthly_intrigue_lifestyle_xp_gain_mult = 2.5
 	
 	max_hostile_schemes_add = 4
 	max_personal_schemes_add = 4

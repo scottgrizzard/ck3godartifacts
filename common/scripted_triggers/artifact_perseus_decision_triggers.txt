@@ -40,17 +40,21 @@ artifact_perseus_dyn_stress_relief_trigger = {
 artifact_perseus_dyn_make_loyal_trigger = {
 	scope:the_artifact_user = {
 		this.dynasty = {
-			any_dynasty_member = {
-				save_temporary_scope_as = dude
-				NOT = { this = scope:the_artifact_user }  # not me
-				scope:the_artifact_user = {
-					NOT = { has_hook = scope:dude }
-					can_add_hook = {
-						target = scope:dude
-						type = loyalty_hook
-					}
-				} # end scope:the_artifact_user
-			} # end every_dynasty_member
+			custom_tooltip = {
+				text = artifact_perseus_dyn_make_loyal_trigger_tt
+				
+				any_dynasty_member = {
+					save_temporary_scope_as = dude
+					NOT = { this = scope:the_artifact_user }  # not me
+					scope:the_artifact_user = {
+						NOT = { has_hook = scope:dude }
+						can_add_hook = {
+							target = scope:dude
+							type = loyalty_hook
+						}
+					} # end scope:the_artifact_user
+				} # end every_dynasty_member
+			} # end custom_tooltip
 		} # end this.dynasty
 	} # end scope:the_artifact_user
 } # artifact_perseus_dyn_make_loyal_trigger
@@ -88,13 +92,16 @@ artifact_perseus_dyn_clear_weeds_trigger = {
 
 
 artifact_perseus_claim_artifacts_trigger = {
-	any_artifact = {
-		NOT = { artifact_owner.dynasty = scope:the_artifact_user.dynasty }
-		save_temporary_scope_as = this_artifact
-		artifact_rarity > 3
-		
-		scope:the_artifact_user = {
-			NOT = { has_artifact_claim = scope:this_artifact }
+	custom_tooltip = {
+		text = artifact_perseus_claim_artifacts_trigger_custom_tooltip
+		any_artifact = {
+			NOT = { artifact_owner.dynasty = scope:the_artifact_user.dynasty }
+			save_temporary_scope_as = this_artifact
+			artifact_rarity > 3
+			
+			scope:the_artifact_user = {
+				NOT = { has_artifact_claim = scope:this_artifact }
+			}
 		}
 	}
 } # end artifact_perseus_claim_artifacts_trigger

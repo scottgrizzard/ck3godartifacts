@@ -141,7 +141,7 @@ artifact_tally_teach_me_effect = {
 } # end artifact_tally_teach_me_effect
 
 artifact_tally_improve_steward_effect = {
-	custom_tooltip = artifact_tally_improve_steward_effect_tooltip
+	custom_tooltip = artifact_tally_improve_steward_effect_tt
 	
 	scope:the_artifact_user = {
 		# get steward

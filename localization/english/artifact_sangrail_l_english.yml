@@ -9,7 +9,7 @@ artifact_use_sangrail_decision_confirm: "Drink from the Cup."
 
 artifact_sangrail_decision.01: "Drink from the Cup"
 artifact_sangrail_decision.01.title: "Drink from the Cup"
-artifact_sangrail_decision.01.desc: "\"The manner of cutting is as follows. At the top of the tally a cut is made, the thickness of the palm of the hand, to represent a thousand pounds; then a hundred pounds by a cut the breadth of a thumb; twenty pounds, the breadth of the little finger; a single pound, the width of a swollen barleycorn; a shilling rather narrower; then a penny is marked by a single cut without removing any wood.\"\nRichard FitzNeal, Dialogue Concerning the Exchequer"
+artifact_sangrail_decision.01.desc: "The Holy Grail Awaits"
 artifact_sangrail_decision.01.tooltip: "Drink from the Cup."
 
 
