@@ -32,6 +32,16 @@ artifact_iliad_decision.01 = {
 		ai_chance = { base = 100 } #Doesn't especially matter.			
 	}
 
+	# Improve my wandering
+	option = {
+		name = artifact_iliad_decision.01.c
+		trigger = {
+			artifact_iliad_scroll_teach_me_travel_trigger = yes
+		}
+		artifact_iliad_scroll_teach_me_travel_effect = yes
+		ai_chance = { base = 100 } #Doesn't especially matter.			
+	}
+
 	# Finish convert culture
 	option = {
 		name = artifact_iliad_decision.01.d

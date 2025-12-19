@@ -33,6 +33,16 @@ artifact_iliad_scroll_teach_me_trigger = {
 	}
 } # end artifact_iliad_scroll_teach_me_trigger
 
+artifact_iliad_scroll_teach_me_travel_trigger = {
+	scope:the_artifact_user = {
+		OR = {
+			NOT = { has_perk = wayfarer_perk }
+			NOT = { has_perk = surveyor_perk }
+			NOT = { has_perk = voyager_perk }
+		}
+	}
+} # end artifact_iliad_scroll_teach_me_trigger
+
 artifact_iliad_improve_chancellor_trigger = {
 	scope:the_artifact_user = {
 		cp:councillor_chancellor = {

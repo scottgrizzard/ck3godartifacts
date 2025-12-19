@@ -152,6 +152,31 @@ artifact_iliad_scroll_teach_me_effect = {
 	}
 } # End artifact_iliad_scroll_teach_me_effect
 
+# Improve my diplomacy skill
+artifact_iliad_scroll_teach_me_travel_effect = {
+	scope:the_artifact_user = {
+		random_list = {
+			20 = {
+				trigger = {
+					OR = {
+						NOT = { has_perk = wayfarer_perk }
+						NOT = { has_perk = surveyor_perk }
+						NOT = { has_perk = voyager_perk }
+					}
+				}
+				send_interface_toast = {
+					title = artifact_iliad_scroll_decision
+					scope:the_artifact_user = {
+						add_wanderer_lifestyle_perk_points = 1
+					}
+				}
+			}
+		} # End random_list
+		force_character_skill_recalculation = yes
+	}
+} # End artifact_iliad_scroll_teach_me_travel_effect
+
+
 # Improve my Chanceller
 artifact_iliad_improve_chancellor_effect = {
 	# add chancellor, or add a chancellor effect

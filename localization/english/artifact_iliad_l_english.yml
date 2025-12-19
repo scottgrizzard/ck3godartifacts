@@ -26,6 +26,8 @@ artifact_iliad_scroll_recruit_poet_effect_tooltip: "Recruits a courtier that wou
 
 artifact_iliad_decision.01.b: "Improve My Diplomacy Skill"
 
+artifact_iliad_decision.01.c: "Improve My Wandering"
+
 artifact_iliad_decision.01.d: "Finish Convert Culture"
 artifact_iliad_scroll_finish_convert_culture_effect_tooltip: "Steward will finish the current task."
 

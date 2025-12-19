@@ -18,7 +18,7 @@
         },
         "editor.insertSpaces": false,
         "editor.acceptSuggestionOnEnter": "on",
-        "editor.hover.enabled": true
+        "editor.hover.enabled": "on"
     },
     "[yaml]": {
         "editor.insertSpaces": true,
