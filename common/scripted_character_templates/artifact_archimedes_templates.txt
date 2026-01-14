@@ -4,7 +4,7 @@
 artifact_archimedes_tutor = {
 	age = { 16 25 }
 
-	gender_female_chance = 75
+	gender_female_chance = 85
 
 	#culture = scope:the_tutor_culture
 	culture = scope:the_artifact_user.culture
@@ -51,7 +51,7 @@ artifact_archimedes_tutor = {
 		compassionate = {}
 		forgiving = {}
 		athletic = {}
-		poet = {}
+		lifestyle_poet = {}
 		beauty_good_1 = {}
 		physique_good_1 = {}
 		lifestyle_mystic = {}

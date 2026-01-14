@@ -454,7 +454,7 @@ artifact_archimedes_book_develop_university_areas_effect = {
 			if = {
 				limit = {
 					development_level < 40
-					has_university_building_trigger = yes
+					building_university_requirement = yes
 				}
 				# Add 10 to development level
 				change_development_level = minor_development_level_gain

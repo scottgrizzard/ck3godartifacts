@@ -78,7 +78,7 @@ artifact_hannibal_general = {
 		vengeful = {}
 		athletic = {}
 		forgiving = {}
-		poet = {}
+		lifestyle_poet = {}
 		adventurer = {}
 	}
 

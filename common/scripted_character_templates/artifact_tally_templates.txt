@@ -3,7 +3,7 @@
 artifact_tally_seneschal = {
 	age = { 16 18 }
 
-	gender_female_chance = 75
+	gender_female_chance = 100
 
 	culture = scope:the_recruit_culture
 	faith = scope:the_artifact_user.faith
@@ -39,7 +39,7 @@ artifact_tally_seneschal = {
 		cynical = {}
 		honest = {}
 		#just = {}
-		poet = {}
+		lifestyle_poet = {}
 		journaller = {}
 		gregarious = {}
 		diplomat = {}

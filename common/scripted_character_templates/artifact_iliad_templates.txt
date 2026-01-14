@@ -21,7 +21,7 @@ artifact_iliad_poet = {
 
 	trait = scholarly_court_2
 
-	trait = poet
+	trait = lifestyle_poet
 
 	#some random traits
 	random_traits_list = {
@@ -217,7 +217,7 @@ artifact_iliad_quester = {
 		compassionate = {}
 		forgiving = {}
 		athletic = {}
-		poet = {}
+		lifestyle_poet = {}
 		beauty_good_1 = {}
 		beauty_good_2 = {}
 		physique_good_1 = {}

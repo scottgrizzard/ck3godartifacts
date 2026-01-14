@@ -571,7 +571,9 @@ artifact_asclepius_heal_me_effect = {
 				}
 			10 = {
 				trigger = { has_trait = consumption }
-				remove_trait = consumption
+				recover_from_disease_effect = { DISEASE = consumption } 	
+				remove_disease_treatment_effect = yes
+				remove_trait_force_tooltip = consumption
 			}
 			10 = {
 				trigger = { has_trait = cancer }
