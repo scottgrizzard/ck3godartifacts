@@ -18,8 +18,10 @@ artifact_iliad_scroll_create_effect = {
 
 		rarity = illustrious
 		visuals = indian_book
-		type = miscellaneous
-
+		#type = miscellaneous
+		type = journal
+		## Type changed to journal
+		
 		history = {
 			type = created_before_history
 			date = 100.1.1

@@ -60,7 +60,33 @@ artifact_sangrail_finish_convert_religion_effect = {
 		}
 	}
 }
+artifact_sangrail_convert_realm_effect = {
+	custom_tooltip = artifact_sangrail_convert_realm_effect_tooltip
 
+	scope:the_artifact_user = {
+		# Loop through all counties, convert to religion
+		every_sub_realm_county = {
+			if = { #convert if not converted
+				limit = {
+					NOT = { faith = scope:the_artifact_user.faith }
+				}
+				set_county_faith = scope:the_artifact_user.faith
+			}
+		}
+	}
+}
+
+## Won't someone rid me of this meddlesome priest?
+artifact_sangrail_kill_priest_effect = {
+	custom_tooltip = artifact_sangrail_kill_priest_effect_tooltip
+
+	scope:the_artifact_user = {
+		# get bishop
+		cp:councillor_court_chaplain = {
+			kill_character = yes
+		}
+	}
+}
 # Improve my Bishop
 artifact_sangrail_improve_bishop_effect = {
 	# add chancellor, or add a chancellor effect
